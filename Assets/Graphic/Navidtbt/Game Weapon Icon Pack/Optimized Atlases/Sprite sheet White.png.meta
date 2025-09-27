@@ -1,9 +1,17 @@
 fileFormatVersion: 2
-guid: 7d14fe165a6225e499757a3668bbe881
+guid: 92a4fe653152e9244b4849b9dba1c92b
+AssetOrigin:
+  serializedVersion: 1
+  productId: 287096
+  packageName: Gun Icons Package
+  packageVersion: 1.0.0
+  assetPath: Assets/Navidtbt/Game Weapon Icon Pack/Optimized Atlases/Sprite sheet
+    White.png
+  uploadId: 674624
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
-  serializedVersion: 12
+  serializedVersion: 13
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -67,7 +75,7 @@ TextureImporter:
   swizzle: 50462976
   cookieLightType: 0
   platformSettings:
-  - serializedVersion: 3
+  - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -80,7 +88,7 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 3
+  - serializedVersion: 4
     buildTarget: Standalone
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -93,7 +101,7 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 3
+  - serializedVersion: 4
     buildTarget: Server
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -110,7 +118,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Sprite sheet Coral_0
+      name: Sprite sheet White_0
       rect:
         serializedVersion: 2
         x: 0
@@ -120,18 +128,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6396ebd172a1a8b49bae856b4d9d1952
-      internalID: -1158928872
+      spriteID: d18957213d09b2a45a9b6346441e0258
+      internalID: 80174111
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_1
+      name: Sprite sheet White_1
       rect:
         serializedVersion: 2
         x: 256
@@ -141,18 +150,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b4d5bb2ab3ef5dd4987feb2c79c5c07e
-      internalID: 1529970334
+      spriteID: 25bfbbbc6d290f241b397c987bf2b0f6
+      internalID: 1436512622
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_2
+      name: Sprite sheet White_2
       rect:
         serializedVersion: 2
         x: 512
@@ -162,18 +172,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f822c27b08be51944aa11d2b46e82bb5
-      internalID: 1014362755
+      spriteID: 98d9d6931861d69478f3a334811009dc
+      internalID: -1979265249
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_3
+      name: Sprite sheet White_3
       rect:
         serializedVersion: 2
         x: 768
@@ -183,18 +194,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 998bd032f05f5e14db30762ae7f479f6
-      internalID: 1078230669
+      spriteID: 6978ab186c56bfc43887bdcce32dd575
+      internalID: 2039867649
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_4
+      name: Sprite sheet White_4
       rect:
         serializedVersion: 2
         x: 1024
@@ -204,18 +216,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e40cefe181013264d84cb567564cded8
-      internalID: 2091044154
+      spriteID: 325311837fcb71740a73682206ac1368
+      internalID: 1296039536
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_5
+      name: Sprite sheet White_5
       rect:
         serializedVersion: 2
         x: 1280
@@ -225,18 +238,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 525eb68e01774e24d936013a2e038191
-      internalID: 1018619842
+      spriteID: 1db04c560748e934bb348fe280be27f1
+      internalID: 807343106
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_6
+      name: Sprite sheet White_6
       rect:
         serializedVersion: 2
         x: 1536
@@ -246,18 +260,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 70bc5337d04e6324f8462a50319f7438
-      internalID: 285148302
+      spriteID: 3d75e320d7e12e74ca14a20567045105
+      internalID: 870321632
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_7
+      name: Sprite sheet White_7
       rect:
         serializedVersion: 2
         x: 1792
@@ -267,18 +282,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0028b7904a373404895a3f40bf24d39c
-      internalID: 1207826599
+      spriteID: 06234c8cc3f4f2a4a8ec3ed5b041b82c
+      internalID: -738649755
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_8
+      name: Sprite sheet White_8
       rect:
         serializedVersion: 2
         x: 0
@@ -288,18 +304,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ab739ef2bfbccfb4cab3a83fb2c37ea1
-      internalID: -1678741586
+      spriteID: 075505a44b966884d80a2b254bbb8dcb
+      internalID: 1821818961
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_9
+      name: Sprite sheet White_9
       rect:
         serializedVersion: 2
         x: 256
@@ -309,18 +326,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f527446f2d552834aa829a44aa201831
-      internalID: -464373679
+      spriteID: 035372cfd3857f74598803d7d8d8d453
+      internalID: 1891682625
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_10
+      name: Sprite sheet White_10
       rect:
         serializedVersion: 2
         x: 512
@@ -330,18 +348,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 08fe0eea4bd28c748b884fdba72fc459
-      internalID: -2024868586
+      spriteID: c5e04e0b5bc274641921767512296adb
+      internalID: -376480667
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_11
+      name: Sprite sheet White_11
       rect:
         serializedVersion: 2
         x: 768
@@ -351,18 +370,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6425af582e9449d49a66323395cc89e7
-      internalID: 1241283080
+      spriteID: 0671ff7a2cb27734ebb8fc39081200b2
+      internalID: -1106920268
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_12
+      name: Sprite sheet White_12
       rect:
         serializedVersion: 2
         x: 1024
@@ -372,18 +392,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 76384b46ad8acdb41a54e5e13dc4f2a7
-      internalID: -1782620785
+      spriteID: f2a9b52ecf99755488fbcfab8bfc8cb6
+      internalID: 292321255
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_13
+      name: Sprite sheet White_13
       rect:
         serializedVersion: 2
         x: 1280
@@ -393,18 +414,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c624e62b7fffc5d42a4d751b91165e7a
-      internalID: -714703920
+      spriteID: 7b41d97be4f0d824e8b81723f3b137d4
+      internalID: 1643039036
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_14
+      name: Sprite sheet White_14
       rect:
         serializedVersion: 2
         x: 1536
@@ -414,18 +436,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d7a081cf506a5f64fade477963f875dd
-      internalID: -508451567
+      spriteID: fdace8ad1fa12d34eb5418ec1e5d40a6
+      internalID: -1557532715
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_15
+      name: Sprite sheet White_15
       rect:
         serializedVersion: 2
         x: 1792
@@ -435,18 +458,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7fb73b558ff694f499a6475449b35f83
-      internalID: -1023979422
+      spriteID: 2e008e14cdb1d0f42863a50de9c8cf52
+      internalID: 683187554
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_16
+      name: Sprite sheet White_16
       rect:
         serializedVersion: 2
         x: 0
@@ -456,18 +480,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3aa5720c7b76eff49980d37d4729fc83
-      internalID: -1630120991
+      spriteID: dd84f3352211ac040b03f0686496e668
+      internalID: 217534693
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_17
+      name: Sprite sheet White_17
       rect:
         serializedVersion: 2
         x: 256
@@ -477,18 +502,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dea30f18bfd077a48ae853f714eabd62
-      internalID: -602701893
+      spriteID: 0c6be8062d603cb4484959b3605d66c5
+      internalID: 626770832
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_18
+      name: Sprite sheet White_18
       rect:
         serializedVersion: 2
         x: 512
@@ -498,18 +524,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6addb6b21f73c5a449b8fe2e8cb0292b
-      internalID: 90899731
+      spriteID: 9340370e1e42b4f4bbc0dc12442537ad
+      internalID: -1863459577
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_19
+      name: Sprite sheet White_19
       rect:
         serializedVersion: 2
         x: 768
@@ -519,18 +546,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d895189097162ca45af643c792135caa
-      internalID: -1092051944
+      spriteID: 26206315dcde47f429c4ec356fb69c23
+      internalID: -580398477
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_20
+      name: Sprite sheet White_20
       rect:
         serializedVersion: 2
         x: 1024
@@ -540,18 +568,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dc7f565227dc0b443a42ea492da7020a
-      internalID: 1193045278
+      spriteID: 52c711aa409c2454f9604bb56ad196f4
+      internalID: 1039522688
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_21
+      name: Sprite sheet White_21
       rect:
         serializedVersion: 2
         x: 1280
@@ -561,18 +590,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 50e4412e429dd8b42b20cb3c98d6c027
-      internalID: -317097602
+      spriteID: 5315ff3c0a9bb30458ff155283071b24
+      internalID: -1511086784
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_22
+      name: Sprite sheet White_22
       rect:
         serializedVersion: 2
         x: 1536
@@ -582,18 +612,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7608eb035e875b048898e611f86acf7b
-      internalID: 441671545
+      spriteID: f7633c681cd415541ba560de6ecb9526
+      internalID: -1490460263
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_23
+      name: Sprite sheet White_23
       rect:
         serializedVersion: 2
         x: 1792
@@ -603,18 +634,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6beb240bac0576e45bb047cbd31aaacd
-      internalID: -25939936
+      spriteID: 9c811870bb15e2745bca7428fe6ecda1
+      internalID: 212650312
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_24
+      name: Sprite sheet White_24
       rect:
         serializedVersion: 2
         x: 0
@@ -624,18 +656,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7b8ccacd1d93024418e84d780b77b07b
-      internalID: 1088519303
+      spriteID: fa5a6585780c443409da3333e4375019
+      internalID: 1234379130
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_25
+      name: Sprite sheet White_25
       rect:
         serializedVersion: 2
         x: 256
@@ -645,18 +678,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 30c99d0cd11a4924f8c74adb9e7725e7
-      internalID: 1770693296
+      spriteID: f6c5373971351e84d9dcc2481f68a087
+      internalID: -106412908
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_26
+      name: Sprite sheet White_26
       rect:
         serializedVersion: 2
         x: 512
@@ -666,18 +700,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 73b24d91d813c9f4d9057091b5d66859
-      internalID: -125506900
+      spriteID: 661793d5d605e594985cc0e3994f4782
+      internalID: 185873679
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_27
+      name: Sprite sheet White_27
       rect:
         serializedVersion: 2
         x: 768
@@ -687,18 +722,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: de79e0fc7ccf245419be9a04409a512e
-      internalID: 218210751
+      spriteID: 941873092cc152f4c8b3abd3cfad3b90
+      internalID: -96210521
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_28
+      name: Sprite sheet White_28
       rect:
         serializedVersion: 2
         x: 1024
@@ -708,18 +744,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 08c8766c17320e940966705c64f7d279
-      internalID: -1031477617
+      spriteID: 19e751ee0cd5efb40a528888c367e37b
+      internalID: 1247450681
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_29
+      name: Sprite sheet White_29
       rect:
         serializedVersion: 2
         x: 1280
@@ -729,18 +766,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 52de49eda3014974e8317c610af8de92
-      internalID: 682310525
+      spriteID: fefd9fa93fd7f214cb8b1846afa87457
+      internalID: -1834382266
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_30
+      name: Sprite sheet White_30
       rect:
         serializedVersion: 2
         x: 1536
@@ -750,18 +788,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a4b1c702d45c80147a38263dd80e6ad3
-      internalID: 1058272665
+      spriteID: 3f6ee8f2747fc594aadc8ae2514d947c
+      internalID: -2042604377
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_31
+      name: Sprite sheet White_31
       rect:
         serializedVersion: 2
         x: 1792
@@ -771,18 +810,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5c8d55fbafdfbc0409e64195b8c8ecd1
-      internalID: -2114992024
+      spriteID: e117fe67b85179547965c1bd7af3cf08
+      internalID: 826367233
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_32
+      name: Sprite sheet White_32
       rect:
         serializedVersion: 2
         x: 0
@@ -792,18 +832,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5e7c0d9ed00bd7a4eaddb6dc338903aa
-      internalID: 166298969
+      spriteID: 732f8b1663437264da368967e2d0413d
+      internalID: 1041082314
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_33
+      name: Sprite sheet White_33
       rect:
         serializedVersion: 2
         x: 256
@@ -813,18 +854,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d6069715cbc0293439ab7bd22bc93459
-      internalID: 461612808
+      spriteID: ba404a2b4e872ec40bc6b41216064487
+      internalID: 1251856274
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_34
+      name: Sprite sheet White_34
       rect:
         serializedVersion: 2
         x: 512
@@ -834,18 +876,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d8d5c4da2c64bd8469b8823ecdcefd8c
-      internalID: -1296762759
+      spriteID: 130bb096e859d0f41883557da6274349
+      internalID: 462965172
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_35
+      name: Sprite sheet White_35
       rect:
         serializedVersion: 2
         x: 768
@@ -855,18 +898,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3163b7ee1af3f8148a45dbf25977a668
-      internalID: 208417387
+      spriteID: 0d97cfa8c305eb648972133ff564a36f
+      internalID: 937215883
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_36
+      name: Sprite sheet White_36
       rect:
         serializedVersion: 2
         x: 1024
@@ -876,18 +920,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 53537a3b96d843649b3d231e6c8b3ebc
-      internalID: -402256757
+      spriteID: 3364d5ea7dbc6644ca7a6bd5786f524a
+      internalID: -1420955141
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_37
+      name: Sprite sheet White_37
       rect:
         serializedVersion: 2
         x: 1280
@@ -897,18 +942,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 64dde86248fed244293505616e311c71
-      internalID: -1204215498
+      spriteID: d1b23c58a4d3cbb44827c3f3c748ed54
+      internalID: 965352971
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_38
+      name: Sprite sheet White_38
       rect:
         serializedVersion: 2
         x: 1536
@@ -918,18 +964,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7393dac715204e343b27db23dea0a88b
-      internalID: 464890880
+      spriteID: 7ac3cdfddae0be84cb1d500c2a9da2be
+      internalID: 887192536
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_39
+      name: Sprite sheet White_39
       rect:
         serializedVersion: 2
         x: 1792
@@ -939,18 +986,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 57fe0f7c2c5227746a42757c044e27e4
-      internalID: -766285379
+      spriteID: 429ef8577c4008d458a84c7afbac26c9
+      internalID: -1605570315
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_40
+      name: Sprite sheet White_40
       rect:
         serializedVersion: 2
         x: 0
@@ -960,18 +1008,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4b3cba307333d5942b16ed6e4112a659
-      internalID: 2135772565
+      spriteID: 6e10d1da4d3a465469177c15cd2564b0
+      internalID: 41733768
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_41
+      name: Sprite sheet White_41
       rect:
         serializedVersion: 2
         x: 256
@@ -981,18 +1030,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: badfe0c167facfb4bba1b29a82dd9bd9
-      internalID: 1600136846
+      spriteID: cea6adb4810a3634289c26f4a3ec5746
+      internalID: 1570456868
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_42
+      name: Sprite sheet White_42
       rect:
         serializedVersion: 2
         x: 512
@@ -1002,18 +1052,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bfa0659d307fcb446a169e5a2a7dea99
-      internalID: 1600640000
+      spriteID: e735c65748d660941bf571fb323d6376
+      internalID: 1290488812
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_43
+      name: Sprite sheet White_43
       rect:
         serializedVersion: 2
         x: 768
@@ -1023,18 +1074,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bd0cfa7cc3d27ad478b6a860291ad4f1
-      internalID: 821049810
+      spriteID: fd6641bdcf759db439a4480d4daeb639
+      internalID: -75956892
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_44
+      name: Sprite sheet White_44
       rect:
         serializedVersion: 2
         x: 1024
@@ -1044,18 +1096,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 56a636033fa936f4c96a9a0ca2750fbd
-      internalID: 868555796
+      spriteID: 5d3715b15094f844cabb30f73dbb62a6
+      internalID: -1050042597
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_45
+      name: Sprite sheet White_45
       rect:
         serializedVersion: 2
         x: 1280
@@ -1065,18 +1118,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 98af422760546ba4b877de2d4e436819
-      internalID: -407511096
+      spriteID: b95f94d365cb6cb48acab530441eef96
+      internalID: 2136314749
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_46
+      name: Sprite sheet White_46
       rect:
         serializedVersion: 2
         x: 1536
@@ -1086,18 +1140,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f68ad35e3697a904a9ef67dfec0ab559
-      internalID: 1130134748
+      spriteID: b4c5df3cc54794f4a87bc6c5a3dca9ab
+      internalID: 1303292771
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_47
+      name: Sprite sheet White_47
       rect:
         serializedVersion: 2
         x: 1792
@@ -1107,18 +1162,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 64928fa010b0c35438f654e34fa18f8e
-      internalID: 1607453108
+      spriteID: 2f7aa11cf778399409d0bf5307bc5f1e
+      internalID: 2016552157
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_48
+      name: Sprite sheet White_48
       rect:
         serializedVersion: 2
         x: 0
@@ -1128,18 +1184,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 64322733e8763e24b9a20a4a1b477836
-      internalID: 1821537006
+      spriteID: 504c3dc85eef55f43a29493512773eb9
+      internalID: -2075890262
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_49
+      name: Sprite sheet White_49
       rect:
         serializedVersion: 2
         x: 256
@@ -1149,18 +1206,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b577e0fa797e96f4e9a23838d64dba26
-      internalID: -1155920493
+      spriteID: 46ee6802201ae7f4e8541abb274a597a
+      internalID: -1073410526
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_50
+      name: Sprite sheet White_50
       rect:
         serializedVersion: 2
         x: 512
@@ -1170,18 +1228,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7d40245e7ef6f4f44b6e555f7bb65143
-      internalID: 393056831
+      spriteID: ee66f8a49945af04a94b196dfc8895fd
+      internalID: -1253684534
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_51
+      name: Sprite sheet White_51
       rect:
         serializedVersion: 2
         x: 768
@@ -1191,18 +1250,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 49d9e2722631f9c4085c96d83b2033d8
-      internalID: -182473243
+      spriteID: 3e734ec0e3b178641869a78d3d717b63
+      internalID: -443633593
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_52
+      name: Sprite sheet White_52
       rect:
         serializedVersion: 2
         x: 1024
@@ -1212,18 +1272,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4aa6292faa836804fb3f7e6bd1aa6530
-      internalID: 385449496
+      spriteID: 8b1407195871e8f43a80c58229f14640
+      internalID: 88292544
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_53
+      name: Sprite sheet White_53
       rect:
         serializedVersion: 2
         x: 1280
@@ -1233,18 +1294,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 34708a6798fb679439adde3c98a7e15f
-      internalID: -361367992
+      spriteID: 363b1e92b27d5b741a32a11be56d9b78
+      internalID: -647459673
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_54
+      name: Sprite sheet White_54
       rect:
         serializedVersion: 2
         x: 1536
@@ -1254,18 +1316,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 755891b07dfb8ee4b8eb4e254f36adb0
-      internalID: 1047446447
+      spriteID: 045f6769bbef71e499f1fdae1077472c
+      internalID: 1681174127
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_55
+      name: Sprite sheet White_55
       rect:
         serializedVersion: 2
         x: 1792
@@ -1275,18 +1338,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 45a4f42263f1b7e4cac6a6b8efee699a
-      internalID: -197162032
+      spriteID: a54f168cef60adc438ee3908b3cf4105
+      internalID: -68253368
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_56
+      name: Sprite sheet White_56
       rect:
         serializedVersion: 2
         x: 0
@@ -1296,18 +1360,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 895adff6168b74841b0d659ca8b415ee
-      internalID: -1036275922
+      spriteID: b465951ca9d28ca4dbf525f607f96f57
+      internalID: -1368033140
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_57
+      name: Sprite sheet White_57
       rect:
         serializedVersion: 2
         x: 256
@@ -1317,18 +1382,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6a023157038771f428e0273bf40ae833
-      internalID: 1525154107
+      spriteID: c95202cf17f1d274089000ced5e164d5
+      internalID: -1712697992
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_58
+      name: Sprite sheet White_58
       rect:
         serializedVersion: 2
         x: 512
@@ -1338,18 +1404,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e2f997ae5cd089042ae48191706adacc
-      internalID: 1428432342
+      spriteID: e4ce3e76fa645bd4baaa1888b7626cdb
+      internalID: -601057875
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_59
+      name: Sprite sheet White_59
       rect:
         serializedVersion: 2
         x: 768
@@ -1359,18 +1426,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ed958b6b84750e647bdc07bd5fdd22c8
-      internalID: -1380233608
+      spriteID: 59636db4b792b394188b16b91148665c
+      internalID: -1837564906
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_60
+      name: Sprite sheet White_60
       rect:
         serializedVersion: 2
         x: 1024
@@ -1380,18 +1448,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6d71dc233ce851b4fb465985c7d1a442
-      internalID: -2019094030
+      spriteID: ab88dd96f8c923f47a9de60cffedf9c2
+      internalID: 1236272153
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_61
+      name: Sprite sheet White_61
       rect:
         serializedVersion: 2
         x: 1280
@@ -1401,18 +1470,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 616a840826cdecc499346918f2f0aeff
-      internalID: -1296297346
+      spriteID: ca5d4d00eb0b69a42b19cf7e364aa8cf
+      internalID: -1858031637
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_62
+      name: Sprite sheet White_62
       rect:
         serializedVersion: 2
         x: 1536
@@ -1422,18 +1492,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e24d9ae0a1a48584f9dfb19539aa3a26
-      internalID: -1374474124
+      spriteID: 1283e7afded016c47ada80525170f171
+      internalID: -479742290
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Coral_63
+      name: Sprite sheet White_63
       rect:
         serializedVersion: 2
         x: 1792
@@ -1443,17 +1514,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 46c4cdd8c3d099e49824ddd1c1d4b015
-      internalID: -1422909679
+      spriteID: 820385302bad7c8419ef45a99bc7740b
+      internalID: -1955041602
       vertices: []
       indices: 
       edges: []
       weights: []
     outline: []
+    customData: 
     physicsShape: []
     bones: []
     spriteID: 5e97eb03825dee720800000000000000
@@ -1463,81 +1536,75 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
     nameFileIdTable:
-      Sprite sheet Coral_0: -1158928872
-      Sprite sheet Coral_1: 1529970334
-      Sprite sheet Coral_10: -2024868586
-      Sprite sheet Coral_11: 1241283080
-      Sprite sheet Coral_12: -1782620785
-      Sprite sheet Coral_13: -714703920
-      Sprite sheet Coral_14: -508451567
-      Sprite sheet Coral_15: -1023979422
-      Sprite sheet Coral_16: -1630120991
-      Sprite sheet Coral_17: -602701893
-      Sprite sheet Coral_18: 90899731
-      Sprite sheet Coral_19: -1092051944
-      Sprite sheet Coral_2: 1014362755
-      Sprite sheet Coral_20: 1193045278
-      Sprite sheet Coral_21: -317097602
-      Sprite sheet Coral_22: 441671545
-      Sprite sheet Coral_23: -25939936
-      Sprite sheet Coral_24: 1088519303
-      Sprite sheet Coral_25: 1770693296
-      Sprite sheet Coral_26: -125506900
-      Sprite sheet Coral_27: 218210751
-      Sprite sheet Coral_28: -1031477617
-      Sprite sheet Coral_29: 682310525
-      Sprite sheet Coral_3: 1078230669
-      Sprite sheet Coral_30: 1058272665
-      Sprite sheet Coral_31: -2114992024
-      Sprite sheet Coral_32: 166298969
-      Sprite sheet Coral_33: 461612808
-      Sprite sheet Coral_34: -1296762759
-      Sprite sheet Coral_35: 208417387
-      Sprite sheet Coral_36: -402256757
-      Sprite sheet Coral_37: -1204215498
-      Sprite sheet Coral_38: 464890880
-      Sprite sheet Coral_39: -766285379
-      Sprite sheet Coral_4: 2091044154
-      Sprite sheet Coral_40: 2135772565
-      Sprite sheet Coral_41: 1600136846
-      Sprite sheet Coral_42: 1600640000
-      Sprite sheet Coral_43: 821049810
-      Sprite sheet Coral_44: 868555796
-      Sprite sheet Coral_45: -407511096
-      Sprite sheet Coral_46: 1130134748
-      Sprite sheet Coral_47: 1607453108
-      Sprite sheet Coral_48: 1821537006
-      Sprite sheet Coral_49: -1155920493
-      Sprite sheet Coral_5: 1018619842
-      Sprite sheet Coral_50: 393056831
-      Sprite sheet Coral_51: -182473243
-      Sprite sheet Coral_52: 385449496
-      Sprite sheet Coral_53: -361367992
-      Sprite sheet Coral_54: 1047446447
-      Sprite sheet Coral_55: -197162032
-      Sprite sheet Coral_56: -1036275922
-      Sprite sheet Coral_57: 1525154107
-      Sprite sheet Coral_58: 1428432342
-      Sprite sheet Coral_59: -1380233608
-      Sprite sheet Coral_6: 285148302
-      Sprite sheet Coral_60: -2019094030
-      Sprite sheet Coral_61: -1296297346
-      Sprite sheet Coral_62: -1374474124
-      Sprite sheet Coral_63: -1422909679
-      Sprite sheet Coral_7: 1207826599
-      Sprite sheet Coral_8: -1678741586
-      Sprite sheet Coral_9: -464373679
+      Sprite sheet White_0: 80174111
+      Sprite sheet White_1: 1436512622
+      Sprite sheet White_10: -376480667
+      Sprite sheet White_11: -1106920268
+      Sprite sheet White_12: 292321255
+      Sprite sheet White_13: 1643039036
+      Sprite sheet White_14: -1557532715
+      Sprite sheet White_15: 683187554
+      Sprite sheet White_16: 217534693
+      Sprite sheet White_17: 626770832
+      Sprite sheet White_18: -1863459577
+      Sprite sheet White_19: -580398477
+      Sprite sheet White_2: -1979265249
+      Sprite sheet White_20: 1039522688
+      Sprite sheet White_21: -1511086784
+      Sprite sheet White_22: -1490460263
+      Sprite sheet White_23: 212650312
+      Sprite sheet White_24: 1234379130
+      Sprite sheet White_25: -106412908
+      Sprite sheet White_26: 185873679
+      Sprite sheet White_27: -96210521
+      Sprite sheet White_28: 1247450681
+      Sprite sheet White_29: -1834382266
+      Sprite sheet White_3: 2039867649
+      Sprite sheet White_30: -2042604377
+      Sprite sheet White_31: 826367233
+      Sprite sheet White_32: 1041082314
+      Sprite sheet White_33: 1251856274
+      Sprite sheet White_34: 462965172
+      Sprite sheet White_35: 937215883
+      Sprite sheet White_36: -1420955141
+      Sprite sheet White_37: 965352971
+      Sprite sheet White_38: 887192536
+      Sprite sheet White_39: -1605570315
+      Sprite sheet White_4: 1296039536
+      Sprite sheet White_40: 41733768
+      Sprite sheet White_41: 1570456868
+      Sprite sheet White_42: 1290488812
+      Sprite sheet White_43: -75956892
+      Sprite sheet White_44: -1050042597
+      Sprite sheet White_45: 2136314749
+      Sprite sheet White_46: 1303292771
+      Sprite sheet White_47: 2016552157
+      Sprite sheet White_48: -2075890262
+      Sprite sheet White_49: -1073410526
+      Sprite sheet White_5: 807343106
+      Sprite sheet White_50: -1253684534
+      Sprite sheet White_51: -443633593
+      Sprite sheet White_52: 88292544
+      Sprite sheet White_53: -647459673
+      Sprite sheet White_54: 1681174127
+      Sprite sheet White_55: -68253368
+      Sprite sheet White_56: -1368033140
+      Sprite sheet White_57: -1712697992
+      Sprite sheet White_58: -601057875
+      Sprite sheet White_59: -1837564906
+      Sprite sheet White_6: 870321632
+      Sprite sheet White_60: 1236272153
+      Sprite sheet White_61: -1858031637
+      Sprite sheet White_62: -479742290
+      Sprite sheet White_63: -1955041602
+      Sprite sheet White_7: -738649755
+      Sprite sheet White_8: 1821818961
+      Sprite sheet White_9: 1891682625
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 287096
-  packageName: Gun Icons Package
-  packageVersion: 1.0.0
-  assetPath: Assets/Navidtbt/Game Weapon Icon Pack/Optimized Atlases/Sprite sheet
-    Coral.png
-  uploadId: 674624

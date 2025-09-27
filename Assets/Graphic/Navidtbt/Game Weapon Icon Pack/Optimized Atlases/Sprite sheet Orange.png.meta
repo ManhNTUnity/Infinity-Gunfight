@@ -1,9 +1,17 @@
 fileFormatVersion: 2
-guid: 07dd7f595b7594a41846f9fc14a301fe
+guid: 560c856990eaab84cbe964790fd68e2e
+AssetOrigin:
+  serializedVersion: 1
+  productId: 287096
+  packageName: Gun Icons Package
+  packageVersion: 1.0.0
+  assetPath: Assets/Navidtbt/Game Weapon Icon Pack/Optimized Atlases/Sprite sheet
+    Orange.png
+  uploadId: 674624
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
-  serializedVersion: 12
+  serializedVersion: 13
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -67,7 +75,7 @@ TextureImporter:
   swizzle: 50462976
   cookieLightType: 0
   platformSettings:
-  - serializedVersion: 3
+  - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -80,7 +88,7 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 3
+  - serializedVersion: 4
     buildTarget: Standalone
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -93,7 +101,7 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 3
+  - serializedVersion: 4
     buildTarget: Server
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -110,7 +118,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Sprite sheet Green_0
+      name: Sprite sheet Orange_0
       rect:
         serializedVersion: 2
         x: 0
@@ -120,18 +128,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 92bd272bb08deb84ba8cc7eadf4ca153
-      internalID: -1237622860
+      spriteID: 4cb360ec935d38141bc37c7b84b337cb
+      internalID: -1101892816
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_1
+      name: Sprite sheet Orange_1
       rect:
         serializedVersion: 2
         x: 256
@@ -141,18 +150,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3d306cd484b38514bae6b0c35fdb0142
-      internalID: -275973491
+      spriteID: fcd714d1a64b82b44a13b6c735f93e39
+      internalID: -663127186
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_2
+      name: Sprite sheet Orange_2
       rect:
         serializedVersion: 2
         x: 512
@@ -162,18 +172,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fc3ce7bb1d63e5f48ad5754c0b8cfc98
-      internalID: 1346628010
+      spriteID: 6b9afbe6cb7a5cf4c8aa9684417d3804
+      internalID: -309406198
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_3
+      name: Sprite sheet Orange_3
       rect:
         serializedVersion: 2
         x: 768
@@ -183,18 +194,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 95e10ff4be1ff49488551e576ca8c2d4
-      internalID: -1086746944
+      spriteID: 2fbfde4f2a5d63545859e842e08c29a3
+      internalID: -244384153
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_4
+      name: Sprite sheet Orange_4
       rect:
         serializedVersion: 2
         x: 1024
@@ -204,18 +216,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 35786002edd6c794d846cbe7cfc19abd
-      internalID: -613474172
+      spriteID: 6346c110693d31644b0553f8ddaa8f34
+      internalID: -262404271
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_5
+      name: Sprite sheet Orange_5
       rect:
         serializedVersion: 2
         x: 1280
@@ -225,18 +238,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 809cbe6ceee350e4283e309b2daca19e
-      internalID: -233773042
+      spriteID: e59ef33a8e7ec9b40a22a53d3ccb182e
+      internalID: 1469859773
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_6
+      name: Sprite sheet Orange_6
       rect:
         serializedVersion: 2
         x: 1536
@@ -246,18 +260,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f71c9f31080bcad44a270b0e8c98cefc
-      internalID: 1268959263
+      spriteID: 5bc493b9c0d66774680974bed7aaaef0
+      internalID: -2099379474
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_7
+      name: Sprite sheet Orange_7
       rect:
         serializedVersion: 2
         x: 1792
@@ -267,18 +282,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dfa657361e1947b40bbac37264442993
-      internalID: 1919465102
+      spriteID: c821e5807fde0604d94da689734806ed
+      internalID: 1332416893
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_8
+      name: Sprite sheet Orange_8
       rect:
         serializedVersion: 2
         x: 0
@@ -288,18 +304,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b312a6f3472da3547ae1b3a6099dfcb5
-      internalID: 431539224
+      spriteID: 789954ba79b2e7a4b85eed9e80aea78f
+      internalID: -289450141
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_9
+      name: Sprite sheet Orange_9
       rect:
         serializedVersion: 2
         x: 256
@@ -309,18 +326,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b85f81a87588f744f8817e189c129964
-      internalID: 1093957442
+      spriteID: a945af9f51381394e8f1515d990ec1c5
+      internalID: -701819384
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_10
+      name: Sprite sheet Orange_10
       rect:
         serializedVersion: 2
         x: 512
@@ -330,18 +348,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 58101096be6f46243bea2e6765a0b9c2
-      internalID: 2097875467
+      spriteID: 76e14b4426713ce4986531a09a759be8
+      internalID: -1287947979
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_11
+      name: Sprite sheet Orange_11
       rect:
         serializedVersion: 2
         x: 768
@@ -351,18 +370,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6fffff7c6d57e0548a725833d0c2917f
-      internalID: 43255725
+      spriteID: ad1f0d5d0065bd846bad74e2feea50e8
+      internalID: -1723535805
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_12
+      name: Sprite sheet Orange_12
       rect:
         serializedVersion: 2
         x: 1024
@@ -372,18 +392,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e07f8ce404a7d064cadd02f83f43e9de
-      internalID: -585639079
+      spriteID: 8a651506aed180b49b3b25700ae259c6
+      internalID: 517202503
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_13
+      name: Sprite sheet Orange_13
       rect:
         serializedVersion: 2
         x: 1280
@@ -393,18 +414,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 34b783bf5173630488550f0c2be7ad55
-      internalID: 1467697000
+      spriteID: 2dd8a08dc4a24124385aa7af13a408e4
+      internalID: -327887624
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_14
+      name: Sprite sheet Orange_14
       rect:
         serializedVersion: 2
         x: 1536
@@ -414,18 +436,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8684a5f2d4f9ab64fa35248c3a837edc
-      internalID: -790573003
+      spriteID: afbcd1a2fd302f344928f81a9df1364f
+      internalID: -424806240
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_15
+      name: Sprite sheet Orange_15
       rect:
         serializedVersion: 2
         x: 1792
@@ -435,18 +458,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 574dbfb78fbeb8c498b32ec9182b94a7
-      internalID: -1256655539
+      spriteID: 90b969621a3955e4fb9139af4cacd3ba
+      internalID: -1419162629
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_16
+      name: Sprite sheet Orange_16
       rect:
         serializedVersion: 2
         x: 0
@@ -456,18 +480,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 210bf3d73204e254ea3345fca87e1fa4
-      internalID: -1051837099
+      spriteID: a94c0bfdba979774cb10a363148dc163
+      internalID: -1332028028
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_17
+      name: Sprite sheet Orange_17
       rect:
         serializedVersion: 2
         x: 256
@@ -477,18 +502,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 49673d5e486a0a241a6cacd4b9b13d82
-      internalID: -1061712074
+      spriteID: 7b71098ab4646694080ca7c889e04d89
+      internalID: -1186283368
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_18
+      name: Sprite sheet Orange_18
       rect:
         serializedVersion: 2
         x: 512
@@ -498,18 +524,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9dc1d4ca87072c54285c0075a9d1f0fd
-      internalID: -2076992251
+      spriteID: 8e12199b01c6c4d4781b76ff8e7c7f13
+      internalID: 465004571
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_19
+      name: Sprite sheet Orange_19
       rect:
         serializedVersion: 2
         x: 768
@@ -519,18 +546,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8a2eb7f1d7f0d054fa438c62a1264c18
-      internalID: -994521124
+      spriteID: c7646aa4f0c23444888650f9510f4525
+      internalID: 696996150
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_20
+      name: Sprite sheet Orange_20
       rect:
         serializedVersion: 2
         x: 1024
@@ -540,18 +568,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 42c38802bdbbd7a48b91d9e01c85739b
-      internalID: 1890294782
+      spriteID: f5d3945a99ea5c64081c68f00ebb8453
+      internalID: 860007738
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_21
+      name: Sprite sheet Orange_21
       rect:
         serializedVersion: 2
         x: 1280
@@ -561,18 +590,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 44a06b6dbe267db4bb1b278bddee2992
-      internalID: 1479655125
+      spriteID: a434db595b651ee4389baccd66c86e50
+      internalID: 186247694
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_22
+      name: Sprite sheet Orange_22
       rect:
         serializedVersion: 2
         x: 1536
@@ -582,18 +612,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ef2ebb179cf32364f99350fd50dd3ce5
-      internalID: 485692489
+      spriteID: 8804ad1e26f2f504a968ffafd0f0a0ba
+      internalID: -1854713931
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_23
+      name: Sprite sheet Orange_23
       rect:
         serializedVersion: 2
         x: 1792
@@ -603,18 +634,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c26f852008781074598d64663ad8b162
-      internalID: 339705702
+      spriteID: cd297ee5fc511524b9ad19c5af5c181b
+      internalID: -1177998314
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_24
+      name: Sprite sheet Orange_24
       rect:
         serializedVersion: 2
         x: 0
@@ -624,18 +656,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 777fd82333715694e935b4cc71dc86ab
-      internalID: 340979737
+      spriteID: f202039e85f8a994f8ada55e797d23af
+      internalID: -1002951641
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_25
+      name: Sprite sheet Orange_25
       rect:
         serializedVersion: 2
         x: 256
@@ -645,18 +678,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 084f61dc6e570244791d280e7bbcd9fc
-      internalID: 830043474
+      spriteID: a6159a3010b122542b79c3d1639a3968
+      internalID: -406358265
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_26
+      name: Sprite sheet Orange_26
       rect:
         serializedVersion: 2
         x: 512
@@ -666,18 +700,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cd9dc9af3b6ec144cbf05f787d23c7dd
-      internalID: 1661354804
+      spriteID: 0c96e9a0d86db4648bec293c18d6de1b
+      internalID: 1272491164
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_27
+      name: Sprite sheet Orange_27
       rect:
         serializedVersion: 2
         x: 768
@@ -687,18 +722,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ad60588ff7012a747b512d8a08184c59
-      internalID: 1597686566
+      spriteID: 9d668ffa753d5bb4aac0d7b3735a3665
+      internalID: 649609015
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_28
+      name: Sprite sheet Orange_28
       rect:
         serializedVersion: 2
         x: 1024
@@ -708,18 +744,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0f0537b21d69e3146aaa2f22d13bf8e4
-      internalID: 1394131794
+      spriteID: 3c0ade5a10d91af4eb33f9f75418c708
+      internalID: 1975389205
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_29
+      name: Sprite sheet Orange_29
       rect:
         serializedVersion: 2
         x: 1280
@@ -729,18 +766,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: baeec2d7803069f4fb94a17c1eb60204
-      internalID: 2130933525
+      spriteID: a475faba855d9a24b9327ddf9871a0cd
+      internalID: 59733436
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_30
+      name: Sprite sheet Orange_30
       rect:
         serializedVersion: 2
         x: 1536
@@ -750,18 +788,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ae68561ac51a9a84eb0342e84ef7308b
-      internalID: -559858724
+      spriteID: c37eb81f83605d84eb2a67ec23eb2d19
+      internalID: 1397961312
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_31
+      name: Sprite sheet Orange_31
       rect:
         serializedVersion: 2
         x: 1792
@@ -771,18 +810,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e3e936eb9d0da0349a01cea35922cea7
-      internalID: 1689187719
+      spriteID: 5d4b62b89177c9b45acef64db7095236
+      internalID: 952671314
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_32
+      name: Sprite sheet Orange_32
       rect:
         serializedVersion: 2
         x: 0
@@ -792,18 +832,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0bfa11fa2822fc94d98902bcc992797f
-      internalID: 1637219959
+      spriteID: e77e8237b91b0c64db14e56eef905f3a
+      internalID: -1998247318
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_33
+      name: Sprite sheet Orange_33
       rect:
         serializedVersion: 2
         x: 256
@@ -813,18 +854,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7f65c89fb85b3ee4dae44700430cede1
-      internalID: -442743299
+      spriteID: 1a6b20b98a64da640bf85333551f3f02
+      internalID: -963211416
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_34
+      name: Sprite sheet Orange_34
       rect:
         serializedVersion: 2
         x: 512
@@ -834,18 +876,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8271c4c8ab2b8534690668f1c6b857ed
-      internalID: -5168256
+      spriteID: 5a7758fe6d56aca43a203997e07b12aa
+      internalID: -303845690
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_35
+      name: Sprite sheet Orange_35
       rect:
         serializedVersion: 2
         x: 768
@@ -855,18 +898,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4b1b1545f201e0a4bbf0932e9a3bb1eb
-      internalID: 1083370125
+      spriteID: ba01a7abf56ee34438aed890d72411b2
+      internalID: -259189910
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_36
+      name: Sprite sheet Orange_36
       rect:
         serializedVersion: 2
         x: 1024
@@ -876,18 +920,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 58c322cb6fbc1d44c9de5e3ad1112f77
-      internalID: -542013706
+      spriteID: 3335c8e134a1c38448b6f1f5858c9ba1
+      internalID: 1859363480
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_37
+      name: Sprite sheet Orange_37
       rect:
         serializedVersion: 2
         x: 1280
@@ -897,18 +942,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 000a82dcdf97af8469118e045e0eef7b
-      internalID: -1464152602
+      spriteID: 6938063531178c3438ec5c49eae32f3a
+      internalID: 1277643148
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_38
+      name: Sprite sheet Orange_38
       rect:
         serializedVersion: 2
         x: 1536
@@ -918,18 +964,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 978b3d02e6eeaf640b57f189ebdee208
-      internalID: 1611833165
+      spriteID: 0b05a2845cfb1574b9267258a186ca80
+      internalID: 1686964920
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_39
+      name: Sprite sheet Orange_39
       rect:
         serializedVersion: 2
         x: 1792
@@ -939,18 +986,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b4b8c859bf168614c8177cf07e0c1bf6
-      internalID: -748805009
+      spriteID: bd5b7b536dbb4b147bacabe3c642c20a
+      internalID: 967998454
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_40
+      name: Sprite sheet Orange_40
       rect:
         serializedVersion: 2
         x: 0
@@ -960,18 +1008,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6c9c9a898c606524f964530c3b13c9b1
-      internalID: 347083374
+      spriteID: 092fe7eeb8429984eb259558f8aa17d4
+      internalID: -1855118430
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_41
+      name: Sprite sheet Orange_41
       rect:
         serializedVersion: 2
         x: 256
@@ -981,18 +1030,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 092f795f5cc24434c85ce815971df325
-      internalID: -1800590080
+      spriteID: 21ada5cfd722bd747ab5594d9060fd6a
+      internalID: 346214677
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_42
+      name: Sprite sheet Orange_42
       rect:
         serializedVersion: 2
         x: 512
@@ -1002,18 +1052,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b09681f7220253648b4cdf407c64acfe
-      internalID: 861117690
+      spriteID: 34f4dd08911b4ec469ede3210c189a24
+      internalID: -1711592848
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_43
+      name: Sprite sheet Orange_43
       rect:
         serializedVersion: 2
         x: 768
@@ -1023,18 +1074,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 73cf834d437bd484d9483570926d6dba
-      internalID: 691244735
+      spriteID: 9fecf885bde9b324a8e9f7ef120f18bf
+      internalID: -785789859
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_44
+      name: Sprite sheet Orange_44
       rect:
         serializedVersion: 2
         x: 1024
@@ -1044,18 +1096,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0d4cbf5db29062b4b80f47115ccc275d
-      internalID: 573459233
+      spriteID: 3b459313c0a427e468c9077d388babe0
+      internalID: 347879174
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_45
+      name: Sprite sheet Orange_45
       rect:
         serializedVersion: 2
         x: 1280
@@ -1065,18 +1118,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 94ac3339bfb5dfa4c80f9979f2c65fd0
-      internalID: -52764003
+      spriteID: deb75293c64973a4cbc86e71cc75c59d
+      internalID: 22261685
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_46
+      name: Sprite sheet Orange_46
       rect:
         serializedVersion: 2
         x: 1536
@@ -1086,18 +1140,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: acda5374fb2bc2248b4f8f6037df55fd
-      internalID: -592902754
+      spriteID: 52b73fbac3c30a44e9ace2441369ec2d
+      internalID: 1530031818
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_47
+      name: Sprite sheet Orange_47
       rect:
         serializedVersion: 2
         x: 1792
@@ -1107,18 +1162,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7c87aa7c31156a746aa6bbf42942bcc7
-      internalID: -793902748
+      spriteID: 4c3ee6a319dd2f745a2e661ae43a26c6
+      internalID: -1888225158
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_48
+      name: Sprite sheet Orange_48
       rect:
         serializedVersion: 2
         x: 0
@@ -1128,18 +1184,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9f1d94045236e284bb62aac150ee946f
-      internalID: -586813958
+      spriteID: 042db3a44684e084caf14498fccf4235
+      internalID: -1064842793
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_49
+      name: Sprite sheet Orange_49
       rect:
         serializedVersion: 2
         x: 256
@@ -1149,18 +1206,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3c4db3d6d952871428c3a855eb00f4bc
-      internalID: 1680274638
+      spriteID: d5499d7fae5e9844ab150e24fe8b9e73
+      internalID: 1544033094
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_50
+      name: Sprite sheet Orange_50
       rect:
         serializedVersion: 2
         x: 512
@@ -1170,18 +1228,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3f95d8bc086979e44a30ea3e99ef1755
-      internalID: 1686570522
+      spriteID: 00eed5b949521be499347c1a4e06c033
+      internalID: -1804517603
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_51
+      name: Sprite sheet Orange_51
       rect:
         serializedVersion: 2
         x: 768
@@ -1191,18 +1250,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 242a92b37de07f344a26feb50797658a
-      internalID: 795199321
+      spriteID: fb3a56cd79b17e943847780a514d55e1
+      internalID: 1649131390
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_52
+      name: Sprite sheet Orange_52
       rect:
         serializedVersion: 2
         x: 1024
@@ -1212,18 +1272,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 49bb5726699674241a00bae794a6d0fc
-      internalID: 325845510
+      spriteID: 6a1046e8d8385ad40995b965ef422562
+      internalID: 1742495445
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_53
+      name: Sprite sheet Orange_53
       rect:
         serializedVersion: 2
         x: 1280
@@ -1233,18 +1294,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bc100e0447385444fb9d5fb217e42d50
-      internalID: -392924879
+      spriteID: e581f08431a63874a80163b5b92caef0
+      internalID: 1556816388
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_54
+      name: Sprite sheet Orange_54
       rect:
         serializedVersion: 2
         x: 1536
@@ -1254,18 +1316,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f3bb86987d3d430408cdb5bae0df4b03
-      internalID: -2139617654
+      spriteID: edca0a67155f24a499e98d5bbf839654
+      internalID: -974996623
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_55
+      name: Sprite sheet Orange_55
       rect:
         serializedVersion: 2
         x: 1792
@@ -1275,18 +1338,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 674318c2a84019b45b56d73676734f3e
-      internalID: -2130190598
+      spriteID: c3c51a9b55540cf458e2c0ebf6109eea
+      internalID: -527470609
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_56
+      name: Sprite sheet Orange_56
       rect:
         serializedVersion: 2
         x: 0
@@ -1296,18 +1360,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d73365f7c0ca07a4e874dc4fd37dedd0
-      internalID: -2085226002
+      spriteID: 516f5608d0523654ba97de5c3bf2426d
+      internalID: 550948008
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_57
+      name: Sprite sheet Orange_57
       rect:
         serializedVersion: 2
         x: 256
@@ -1317,18 +1382,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 99972b6ca0ecbd045ba9fc30ae606810
-      internalID: 1119410516
+      spriteID: 1b245f1ee0ce6154ab534499ac32dd4f
+      internalID: 1257007427
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_58
+      name: Sprite sheet Orange_58
       rect:
         serializedVersion: 2
         x: 512
@@ -1338,18 +1404,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9dd08d2c6a7953c48bb56b3f9c08f47f
-      internalID: -86526278
+      spriteID: 888af21e95c94864cb2d32d2ee49b349
+      internalID: -1034624605
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_59
+      name: Sprite sheet Orange_59
       rect:
         serializedVersion: 2
         x: 768
@@ -1359,18 +1426,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cd2e7b7ad77bb654ba99edcd8b09809d
-      internalID: 1025474310
+      spriteID: 160670611e45cd94e9fd3b5a9b5e7581
+      internalID: -242794461
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_60
+      name: Sprite sheet Orange_60
       rect:
         serializedVersion: 2
         x: 1024
@@ -1380,18 +1448,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3bd63c75e3fc3504cb0d7be172a1da37
-      internalID: 153929522
+      spriteID: 0d6cf9323794aca418ea7c3683b9ee16
+      internalID: 697878006
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_61
+      name: Sprite sheet Orange_61
       rect:
         serializedVersion: 2
         x: 1280
@@ -1401,18 +1470,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 552924b1e25f90c43a448bdbc8bf478d
-      internalID: -1878956516
+      spriteID: 626b42c8f7c48124d8da36a2985073c1
+      internalID: -1681189735
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_62
+      name: Sprite sheet Orange_62
       rect:
         serializedVersion: 2
         x: 1536
@@ -1422,18 +1492,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 41f50c766d4025846928f9db5e32862e
-      internalID: 861243881
+      spriteID: 43f544127b01adb418e5ee3e32dce0c3
+      internalID: 788697693
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite sheet Green_63
+      name: Sprite sheet Orange_63
       rect:
         serializedVersion: 2
         x: 1792
@@ -1443,17 +1514,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7a361c13f4359f34bb4f4fdd3a3be9a8
-      internalID: 616438832
+      spriteID: 80509803971908045a21d912d100a691
+      internalID: 512705669
       vertices: []
       indices: 
       edges: []
       weights: []
     outline: []
+    customData: 
     physicsShape: []
     bones: []
     spriteID: 5e97eb03825dee720800000000000000
@@ -1463,81 +1536,75 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
     nameFileIdTable:
-      Sprite sheet Green_0: -1237622860
-      Sprite sheet Green_1: -275973491
-      Sprite sheet Green_10: 2097875467
-      Sprite sheet Green_11: 43255725
-      Sprite sheet Green_12: -585639079
-      Sprite sheet Green_13: 1467697000
-      Sprite sheet Green_14: -790573003
-      Sprite sheet Green_15: -1256655539
-      Sprite sheet Green_16: -1051837099
-      Sprite sheet Green_17: -1061712074
-      Sprite sheet Green_18: -2076992251
-      Sprite sheet Green_19: -994521124
-      Sprite sheet Green_2: 1346628010
-      Sprite sheet Green_20: 1890294782
-      Sprite sheet Green_21: 1479655125
-      Sprite sheet Green_22: 485692489
-      Sprite sheet Green_23: 339705702
-      Sprite sheet Green_24: 340979737
-      Sprite sheet Green_25: 830043474
-      Sprite sheet Green_26: 1661354804
-      Sprite sheet Green_27: 1597686566
-      Sprite sheet Green_28: 1394131794
-      Sprite sheet Green_29: 2130933525
-      Sprite sheet Green_3: -1086746944
-      Sprite sheet Green_30: -559858724
-      Sprite sheet Green_31: 1689187719
-      Sprite sheet Green_32: 1637219959
-      Sprite sheet Green_33: -442743299
-      Sprite sheet Green_34: -5168256
-      Sprite sheet Green_35: 1083370125
-      Sprite sheet Green_36: -542013706
-      Sprite sheet Green_37: -1464152602
-      Sprite sheet Green_38: 1611833165
-      Sprite sheet Green_39: -748805009
-      Sprite sheet Green_4: -613474172
-      Sprite sheet Green_40: 347083374
-      Sprite sheet Green_41: -1800590080
-      Sprite sheet Green_42: 861117690
-      Sprite sheet Green_43: 691244735
-      Sprite sheet Green_44: 573459233
-      Sprite sheet Green_45: -52764003
-      Sprite sheet Green_46: -592902754
-      Sprite sheet Green_47: -793902748
-      Sprite sheet Green_48: -586813958
-      Sprite sheet Green_49: 1680274638
-      Sprite sheet Green_5: -233773042
-      Sprite sheet Green_50: 1686570522
-      Sprite sheet Green_51: 795199321
-      Sprite sheet Green_52: 325845510
-      Sprite sheet Green_53: -392924879
-      Sprite sheet Green_54: -2139617654
-      Sprite sheet Green_55: -2130190598
-      Sprite sheet Green_56: -2085226002
-      Sprite sheet Green_57: 1119410516
-      Sprite sheet Green_58: -86526278
-      Sprite sheet Green_59: 1025474310
-      Sprite sheet Green_6: 1268959263
-      Sprite sheet Green_60: 153929522
-      Sprite sheet Green_61: -1878956516
-      Sprite sheet Green_62: 861243881
-      Sprite sheet Green_63: 616438832
-      Sprite sheet Green_7: 1919465102
-      Sprite sheet Green_8: 431539224
-      Sprite sheet Green_9: 1093957442
+      Sprite sheet Orange_0: -1101892816
+      Sprite sheet Orange_1: -663127186
+      Sprite sheet Orange_10: -1287947979
+      Sprite sheet Orange_11: -1723535805
+      Sprite sheet Orange_12: 517202503
+      Sprite sheet Orange_13: -327887624
+      Sprite sheet Orange_14: -424806240
+      Sprite sheet Orange_15: -1419162629
+      Sprite sheet Orange_16: -1332028028
+      Sprite sheet Orange_17: -1186283368
+      Sprite sheet Orange_18: 465004571
+      Sprite sheet Orange_19: 696996150
+      Sprite sheet Orange_2: -309406198
+      Sprite sheet Orange_20: 860007738
+      Sprite sheet Orange_21: 186247694
+      Sprite sheet Orange_22: -1854713931
+      Sprite sheet Orange_23: -1177998314
+      Sprite sheet Orange_24: -1002951641
+      Sprite sheet Orange_25: -406358265
+      Sprite sheet Orange_26: 1272491164
+      Sprite sheet Orange_27: 649609015
+      Sprite sheet Orange_28: 1975389205
+      Sprite sheet Orange_29: 59733436
+      Sprite sheet Orange_3: -244384153
+      Sprite sheet Orange_30: 1397961312
+      Sprite sheet Orange_31: 952671314
+      Sprite sheet Orange_32: -1998247318
+      Sprite sheet Orange_33: -963211416
+      Sprite sheet Orange_34: -303845690
+      Sprite sheet Orange_35: -259189910
+      Sprite sheet Orange_36: 1859363480
+      Sprite sheet Orange_37: 1277643148
+      Sprite sheet Orange_38: 1686964920
+      Sprite sheet Orange_39: 967998454
+      Sprite sheet Orange_4: -262404271
+      Sprite sheet Orange_40: -1855118430
+      Sprite sheet Orange_41: 346214677
+      Sprite sheet Orange_42: -1711592848
+      Sprite sheet Orange_43: -785789859
+      Sprite sheet Orange_44: 347879174
+      Sprite sheet Orange_45: 22261685
+      Sprite sheet Orange_46: 1530031818
+      Sprite sheet Orange_47: -1888225158
+      Sprite sheet Orange_48: -1064842793
+      Sprite sheet Orange_49: 1544033094
+      Sprite sheet Orange_5: 1469859773
+      Sprite sheet Orange_50: -1804517603
+      Sprite sheet Orange_51: 1649131390
+      Sprite sheet Orange_52: 1742495445
+      Sprite sheet Orange_53: 1556816388
+      Sprite sheet Orange_54: -974996623
+      Sprite sheet Orange_55: -527470609
+      Sprite sheet Orange_56: 550948008
+      Sprite sheet Orange_57: 1257007427
+      Sprite sheet Orange_58: -1034624605
+      Sprite sheet Orange_59: -242794461
+      Sprite sheet Orange_6: -2099379474
+      Sprite sheet Orange_60: 697878006
+      Sprite sheet Orange_61: -1681189735
+      Sprite sheet Orange_62: 788697693
+      Sprite sheet Orange_63: 512705669
+      Sprite sheet Orange_7: 1332416893
+      Sprite sheet Orange_8: -289450141
+      Sprite sheet Orange_9: -701819384
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 287096
-  packageName: Gun Icons Package
-  packageVersion: 1.0.0
-  assetPath: Assets/Navidtbt/Game Weapon Icon Pack/Optimized Atlases/Sprite sheet
-    Green.png
-  uploadId: 674624
