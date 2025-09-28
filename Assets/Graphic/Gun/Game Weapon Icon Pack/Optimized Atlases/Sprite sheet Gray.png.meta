@@ -192,7 +192,7 @@ TextureImporter:
         width: 256
         height: 248
       alignment: 9
-      pivot: {x: 0.43208885, y: 0.4713637}
+      pivot: {x: 0.51157594, y: 0.49361444}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -649,12 +649,12 @@ TextureImporter:
       name: Sprite sheet Gray_24
       rect:
         serializedVersion: 2
-        x: 0
+        x: 3
         y: 1024
-        width: 256
+        width: 253
         height: 256
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      alignment: 9
+      pivot: {x: 0.4239181, y: 0.46383095}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []

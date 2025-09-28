@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public abstract class PlayerState : EntityState
 {
@@ -16,6 +16,10 @@ public abstract class PlayerState : EntityState
     public override void Update()
     {
         base.Update();
+        // Kiểm tra cooldown trước khi dash
+        if (input.Player.Dash.WasCompletedThisFrame() && Time.time >= player.lastDashTime + player.dashCooldown)
+        {
+            stateMachine.ChangeState(player.dashState);
+        }
     }
-
 }

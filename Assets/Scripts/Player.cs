@@ -1,4 +1,4 @@
-using Unity.IO.LowLevel.Unsafe;
+﻿using Unity.IO.LowLevel.Unsafe;
 using UnityEngine;
 
 public class Player : Entity
@@ -7,11 +7,14 @@ public class Player : Entity
 
     public idle_Player idleState { get; private set; }
     public move_Player moveState { get; private set; }
+    public dash_Player dashState { get; private set; }
     [Header("Inputs")]
 
     public Vector2 moveInput;
     public float moveSpeed = 5f;
 
+    public float lastDashTime = -Mathf.Infinity; // Thời điểm dash lần cuối
+    public float dashCooldown = 1f; // Thời gian hồi dash (giây)
 
     protected override void Awake()
     {
@@ -20,6 +23,7 @@ public class Player : Entity
         input = new InputSystem_Actions();
         idleState = new idle_Player(this, stateMachine, "idle");
         moveState = new move_Player(this, stateMachine, "move");
+        dashState = new dash_Player(this, stateMachine, "dash");
     }
     protected override void Start()
     {

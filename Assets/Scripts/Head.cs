@@ -1,27 +1,31 @@
-﻿using UnityEngine;
+﻿    using UnityEngine;
 
-public class Head : Gun
-{
-    override public void Update()
+    public class Head : Gun
     {
-        base.Update();
-    }
-
-    public override void RotateEntity(float angle)
-    {
-        if (angle < -90 || angle > 90)
+        public override void Update()
         {
-            rotateOffset = 180f;
-
-            transform.localScale = new Vector3(-3, 3, 3); // Lật ngang
+            base.Update();
         }
-        else
+
+        public override void RotateEntity(float angle)
         {
-            rotateOffset = 0f;
-            transform.localScale = new Vector3(3, 3, 3); // Bình thường
+            bool flip = angle < -90f || angle > 90f;
+            float newOffset = flip ? 160f : 20f;
+            Vector3 newScale = flip ? new Vector3(-3, 3, 3) : new Vector3(3, 3, 3);
+
+            if (rotateOffset != newOffset)
+                rotateOffset = newOffset;
+            if (transform.localScale != newScale)
+                transform.localScale = newScale;
+
+            // Xoay đầu theo góc cụ thể         
+            if (angle < -30f && angle > -150f)
+            {
+                transform.rotation = Quaternion.Euler(0, 0, flip ? 20f : -20f);
+            }
+            else if (angle < 170f && angle > 10f)
+            {
+                transform.rotation = Quaternion.Euler(0, 0, flip ? -25f : 25f);
+            }
         }
     }
-
-
-
-}

@@ -8,6 +8,8 @@ public abstract class EntityState
     protected Animator anim;
     protected Rigidbody2D rb;
 
+    public float timeInGame;
+
     public EntityState(StateMachine stateMachine, string animBoolName)
     {
         this.stateMachine = stateMachine;
@@ -23,7 +25,7 @@ public abstract class EntityState
 
     public virtual void Update()
     {
-
+        timeInGame += Time.deltaTime;
     }
 
     public virtual void Exit()

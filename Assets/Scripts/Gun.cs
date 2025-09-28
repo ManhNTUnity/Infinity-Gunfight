@@ -19,34 +19,31 @@ public class Gun : MonoBehaviour
 
     public virtual void RotateGun()
     {
-        if (Input.mousePosition.x < 0 || Input.mousePosition.x > Screen.width ||
-            Input.mousePosition.y < 0 || Input.mousePosition.y > Screen.height)
+        Vector3 mousePos = Input.mousePosition;
+        if (mousePos.x < 0 || mousePos.x > Screen.width ||
+            mousePos.y < 0 || mousePos.y > Screen.height)
         {
             return;
         }
 
-        Vector3 mouseScreenPosition = Input.mousePosition;
-        mouseScreenPosition.z = Mathf.Abs(Camera.main.transform.position.z - transform.position.z);
-        Vector3 mouseWorldPosition = Camera.main.ScreenToWorldPoint(mouseScreenPosition);
-        Vector3 displacement = mouseWorldPosition - transform.position;
-        float angle = Mathf.Atan2(displacement.y, displacement.x) * Mathf.Rad2Deg;
+        mousePos.z = Mathf.Abs(Camera.main.transform.position.z - transform.position.z);
+        Vector3 mouseWorldPos = Camera.main.ScreenToWorldPoint(mousePos);
+        Vector3 dir = mouseWorldPos - transform.position;
+        float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+
         transform.rotation = Quaternion.Euler(0, 0, angle + rotateOffset);
         RotateEntity(angle);
-        // Lật theo trục Y (localScale.x) khi góc vượt quá 90 hoặc nhỏ hơn -90
-
     }
 
     public virtual void RotateEntity(float angle)
     {
-        if (angle < -90 || angle > 90)
-        {
-            rotateOffset = 215f;
-            transform.localScale = new Vector3(-3, 3, 3); // Lật ngang
-        }
-        else
-        {
-            rotateOffset = -35f;
-            transform.localScale = new Vector3(3, 3, 3); // Bình thường
-        }
+        bool flip = angle < -90f || angle > 90f;
+        float newOffset = flip ? 210f : -30f;
+        Vector3 newScale = flip ? new Vector3(-3, 3, 3) : new Vector3(3, 3, 3);
+
+        if (rotateOffset != newOffset)
+            rotateOffset = newOffset;
+        if (transform.localScale != newScale)
+            transform.localScale = newScale;
     }
 }
