@@ -14,7 +14,7 @@ public class dash_Player : PlayerState
         base.Enter();
         player.lastDashTime = Time.time; // Đánh dấu thời điểm dash
         timeLasted = timeInGame;
-        Debug.Log("Dashing");
+        //Debug.Log("Dashing");
     }
     public override void Update()
     {

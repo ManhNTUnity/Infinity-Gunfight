@@ -9,11 +9,15 @@ public class Bullet : MonoBehaviour
 
     public Vector2 directionBullet;
     public SpawnBullet spawnBullet;
+    private RotationEntity rotationEntity;
+    private Player player;
 
-   
+
     public virtual void Awake()
     {
         spawnBullet = FindAnyObjectByType<SpawnBullet>();
+        rotationEntity = FindAnyObjectByType<RotationEntity>();
+        player = FindAnyObjectByType<Player>();
     }
 
     public virtual void Start()
@@ -34,13 +38,38 @@ public class Bullet : MonoBehaviour
 
     public void InitDirection()
     {
-        Vector3 mouseScreenPosition = Input.mousePosition;
         Vector3 spawnPos = spawnBullet.positionSpawn.position;
-        Vector3 mouseWorldPosition = Camera.main.ScreenToWorldPoint(
-            new Vector3(mouseScreenPosition.x, mouseScreenPosition.y, spawnPos.z - Camera.main.transform.position.z)
-        );
         Vector2 from = new Vector2(spawnPos.x, spawnPos.y);
-        Vector2 to = new Vector2(mouseWorldPosition.x, mouseWorldPosition.y);
+        Vector2 to;
+
+        // Kiểm tra xem có enemy không (từ RotationEntity)
+        if (rotationEntity != null && rotationEntity.GetComponent<RotationEntity>().nearestEnemy != null)
+        {
+            // Có enemy: bắn theo hướng enemy
+            Transform nearestEnemy = rotationEntity.GetComponent<RotationEntity>().nearestEnemy;
+            to = new Vector2(nearestEnemy.position.x, nearestEnemy.position.y);
+        }
+        else if (player != null)
+        {
+            // Không có enemy: bắn theo hướng di chuyển của player
+            if (player.moveInput.x > 0)
+                to = from + Vector2.right;
+            else if (player.moveInput.x < 0)
+                to = from + Vector2.left;
+            else
+            {
+                // Không có input: bắn theo rotation hiện tại của gun
+                Vector3 gunForward = spawnBullet.positionSpawn.right;
+                to = from + new Vector2(gunForward.x, gunForward.y);
+            }
+        }
+        else
+        {
+            // Fallback: bắn theo rotation của gun
+            Vector3 gunForward = spawnBullet.positionSpawn.right;
+            to = from + new Vector2(gunForward.x, gunForward.y);
+        }
+
         directionBullet = (to - from).normalized;
     }
 
@@ -49,4 +78,4 @@ public class Bullet : MonoBehaviour
         obj.SetActive(false);
         spawnBullet.pool.Add(obj);
     }
-}   
+}
