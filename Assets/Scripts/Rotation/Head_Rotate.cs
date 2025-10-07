@@ -10,7 +10,7 @@
         public override void RotateEntity(float angle)
         {
             bool flip = angle < -90f || angle > 90f;
-            float newOffset = flip ? 160f : 20f;
+            float newOffset = flip ? 170f : 10f;
             Vector3 newScale = flip ? new Vector3(-3, 3, 3) : new Vector3(3, 3, 3);
 
             if (rotateOffset != newOffset)

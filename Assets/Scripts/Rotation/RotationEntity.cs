@@ -1,33 +1,62 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class RotationEntity : MonoBehaviour
 {
+    //[SerializeField] private float radius = 10f;
+    [SerializeField] private LayerMask targetLayer;
+
+    [Header("Detection Info")]
+    private Collider2D[] enemiesList; // Danh sách enemies được phát hiện (public)
+    private Transform nearestEnemy; // Enemy gần nhất
+
+    [Header("Tag Settings")]
+    [SerializeField] private bool useTagFilter = false; // Bật/tắt lọc theo tag
+    [SerializeField] private string enemyTag = "Enemy"; // Tag để lọc (nếu bật)
+
+    [Header("Player Reference")]
+    private Player player; // Reference đến Player để lấy moveInput
+
     public float rotateOffset;
-    public InputSystem_Actions input;
+
+    public Transform checkEnemy;
 
     public virtual void Awake()
     {
-        input = new InputSystem_Actions();
-        input.Enable();
+        player = GetComponentInParent<Player>();
+
+        if (player == null)
+        {
+            Debug.LogError("RotationEntity: Player component not found!");
+        }
     }
 
     public virtual void Update()
     {
+        DetectEnemy();
         RotateGun();
     }
 
     public virtual void RotateGun()
     {
-        Vector3 mousePos = Input.mousePosition;
-        if (mousePos.x < 0 || mousePos.x > Screen.width ||
-            mousePos.y < 0 || mousePos.y > Screen.height)
+        Vector3 mousePos;
+
+        // Kiểm tra null trước khi sử dụng
+        if (nearestEnemy == null)
         {
-            return;
+            // Sử dụng moveInput từ Player
+            if (player != null && player.moveInput.x > 0)
+                mousePos = transform.position + Vector3.right;
+            else if (player != null && player.moveInput.x < 0)
+                mousePos = transform.position + Vector3.left;
+            else
+                return; // Không có input, giữ nguyên rotation
+        }
+        else
+        {
+            mousePos = nearestEnemy.position;
         }
 
-        mousePos.z = Mathf.Abs(Camera.main.transform.position.z - transform.position.z);
-        Vector3 mouseWorldPos = Camera.main.ScreenToWorldPoint(mousePos);
-        Vector3 dir = mouseWorldPos - transform.position;
+        Vector3 dir = mousePos - transform.position;
         float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
 
         transform.rotation = Quaternion.Euler(0, 0, angle + rotateOffset);
@@ -44,5 +73,51 @@ public class RotationEntity : MonoBehaviour
             rotateOffset = newOffset;
         if (transform.localScale != newScale)
             transform.localScale = newScale;
+    }
+
+    private void DetectEnemy()
+    {
+        enemiesList = Physics2D.OverlapCircleAll(checkEnemy.position, 10f, targetLayer);
+
+        if (enemiesList.Length <= 0)
+        {
+            nearestEnemy = null;
+            return;
+        }
+
+        // Tìm enemy gần nhất
+        float minDistance = Mathf.Infinity;
+        Transform closest = null;
+
+        foreach (var enemy in enemiesList)
+        {
+            if (enemy == null) continue;
+
+            // Chỉ kiểm tra tag nếu useTagFilter = true
+            if (useTagFilter && !enemy.CompareTag(enemyTag))
+                continue;
+
+            float distance = Vector2.Distance(checkEnemy.position, enemy.transform.position);
+            if (distance < minDistance)
+            {
+                minDistance = distance;
+                closest = enemy.transform;
+            }
+        }
+
+        nearestEnemy = closest;
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(checkEnemy.position, 10f);
+
+        // Vẽ line đến enemy gần nhất
+        if (nearestEnemy != null)
+        {
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawLine(checkEnemy.position, nearestEnemy.position);
+        }
     }
 }

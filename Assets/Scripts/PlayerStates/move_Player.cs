@@ -10,7 +10,7 @@ public class move_Player : PlayerState
     public override void Update()
     {
         base.Update();
-        player.SetVelocity(player.moveInput.x * player.moveSpeed, player.moveInput.y  * player.moveSpeed    );
+        player.SetVelocity(player.moveInput.x * player.moveSpeed, player.moveInput.y  * player.moveSpeed);
         if (player.moveInput.x == 0 &&   player.moveInput.y == 0)
             stateMachine.ChangeState(player.idleState);
     }

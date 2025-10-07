@@ -1,0 +1,8 @@
+Cách dùng component:
+- Gán component lên nhân vật chính
+- trên enemy phải có:
+	+ Collider
+	+ LayerMask = Enemy
+	+ Tag = Enemy
+
+- tùy chỉnh bán kính detect để phù hợp hơn với gameplay.
