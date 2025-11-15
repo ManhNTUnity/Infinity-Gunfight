@@ -6,7 +6,7 @@ public class RotationEntity : MonoBehaviour
     [SerializeField] private LayerMask targetLayer;
 
     [Header("Detection Info")]
-    private Collider2D[] enemiesList; // Danh sách enemies được phát hiện (public)
+    public Collider2D[] enemiesList; // Danh sách enemies được phát hiện (public)
     public Transform nearestEnemy { get; private set; } // ← Thay đổi thành public property
 
     [Header("Tag Settings")]
@@ -14,7 +14,7 @@ public class RotationEntity : MonoBehaviour
     [SerializeField] private string enemyTag = "Enemy"; // Tag để lọc (nếu bật)
 
     [Header("Player Reference")]
-    private Player player; // Reference đến Player để lấy moveInput
+    protected Player player; // Reference đến Player để lấy moveInput
 
     public float rotateOffset;
     public Transform checkEnemy;

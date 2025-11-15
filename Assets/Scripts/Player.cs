@@ -8,8 +8,9 @@ public class Player : Entity
     public idle_Player idleState { get; private set; }
     public move_Player moveState { get; private set; }
     public dash_Player dashState { get; private set; }
+    public throwBomb_Player throwBombState { get; private set; }
+    
     [Header("Inputs")]
-
     public Vector2 moveInput;
     public float moveSpeed = 5f;
 
@@ -24,7 +25,9 @@ public class Player : Entity
         idleState = new idle_Player(this, stateMachine, "idle");
         moveState = new move_Player(this, stateMachine, "move");
         dashState = new dash_Player(this, stateMachine, "dash");
+        throwBombState = new throwBomb_Player(this, stateMachine, "throwBomb");
     }
+    
     protected override void Start()
     {
         base.Start();
@@ -43,6 +46,4 @@ public class Player : Entity
     {
         input.Disable();
     }
-
-
 }

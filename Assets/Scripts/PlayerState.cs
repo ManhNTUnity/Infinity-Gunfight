@@ -21,5 +21,10 @@ public abstract class PlayerState : EntityState
         {
             stateMachine.ChangeState(player.dashState);
         }
+
+        if (input.Player.ThrowBomb.WasCompletedThisFrame())
+        {
+            stateMachine.ChangeState(player.throwBombState);
+        }
     }
 }
