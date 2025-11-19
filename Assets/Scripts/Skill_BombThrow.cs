@@ -11,10 +11,8 @@ public class Skill_BombThrow : MonoBehaviour
 
     [Header("Bomb Settings")]
     [SerializeField] private GameObject bombPrefab; // Prefab của bomb (PHẢI GÁN TRONG INSPECTOR)
-    [SerializeField] private float bombCooldown = 2f;
     
     private Vector2 confirmedDirection;
-    private float lastBombTime = -Mathf.Infinity;
 
     public void Awake()
     {
@@ -82,74 +80,18 @@ public class Skill_BombThrow : MonoBehaviour
 
     public void ThrowBomb()
     {
-        // Kiểm tra cooldown
-        if (Time.time < lastBombTime + bombCooldown)
-        {
-            Debug.LogWarning("Bomb on cooldown! Wait: " + (lastBombTime + bombCooldown - Time.time).ToString("F1") + "s");
-            return;
-        }
-
-        // Kiểm tra prefab
-        if (bombPrefab == null)
-        {
-            Debug.LogError("❌ Bomb prefab is NOT assigned! Please assign it in Inspector!");
-            return;
-        }
-
-        // Kiểm tra dots
-        if (dots == null || dots.Length < 2)
-        {
-            Debug.LogError("Prediction dots not initialized!");
-            return;
-        }
-
-        // Tạo bomb tại vị trí dots[1] (gần player)
         Vector3 spawnPosition = dots[1].position;
         GameObject newBomb = Instantiate(bombPrefab, spawnPosition, Quaternion.identity);
-        
-        // ✅ ĐẢM BẢO BOMB ĐƯỢC ACTIVE
         newBomb.SetActive(true);
-        
-        Debug.Log($"✅ Bomb spawned at: {spawnPosition}, Active: {newBomb.activeSelf}");
-
-        // Lấy vị trí đích (dots cuối cùng) - bomb sẽ destroy khi đến đây
         Vector2 targetPosition = dots[dots.Length - 1].position;
 
-        // Setup bomb với velocity và target
-        BombObject bombScript = newBomb.GetComponent<BombObject>();
-        if (bombScript != null)
-        {
-            Vector2 throwVelocity = GetThrowVelocity();
-            bombScript.Setup(throwVelocity, swordGravity, targetPosition);
-            
-            Debug.Log($"🎯 Bomb thrown! Velocity: {throwVelocity}, Target: {targetPosition}, Gravity: {swordGravity}");
-        }
-        else
-        {
-            Debug.LogWarning("⚠️ BombObject script not found! Using fallback...");
-            
-            // Fallback: chỉ set velocity nếu không có BombObject script
-            Rigidbody2D bombRb = newBomb.GetComponent<Rigidbody2D>();
-            if (bombRb != null)
-            {
-                Vector2 throwVelocity = GetThrowVelocity();
-                bombRb.linearVelocity = throwVelocity;
-                bombRb.gravityScale = swordGravity;
-                
-                Debug.Log($"Fallback: Set velocity {throwVelocity}, gravity {swordGravity}");
-            }
-            else
-            {
-                Debug.LogError("❌ Bomb prefab MUST have Rigidbody2D component!");
-                Debug.LogError("Please add: Rigidbody2D (Dynamic) + CircleCollider2D to your bomb prefab!");
-            }
-            
-            // Tự hủy sau 5 giây
-            Destroy(newBomb, 5f);
-        }
+        Rigidbody2D bombRb = newBomb.GetComponent<Rigidbody2D>();
 
-        // Đặt kỹ năng vào cooldown
-        lastBombTime = Time.time;
+        Vector2 throwVelocity = GetThrowVelocity();
+        bombRb.linearVelocity = throwVelocity; 
+        bombRb.gravityScale = swordGravity;
+
+        Destroy(newBomb, 2f); 
     }
 
     private Vector2 GetThrowVelocity()
@@ -159,14 +101,4 @@ public class Skill_BombThrow : MonoBehaviour
         return velocity;
     }
 
-    public bool IsOnCooldown()
-    {
-        return Time.time < lastBombTime + bombCooldown;
-    }
-
-    public float GetCooldownRemaining()
-    {
-        float remaining = (lastBombTime + bombCooldown) - Time.time;
-        return Mathf.Max(0, remaining);
-    }
 }

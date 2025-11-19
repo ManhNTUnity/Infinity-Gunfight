@@ -25,16 +25,9 @@ public class throwBomb_Player : PlayerState
         Transform gunTransform = player.transform.Find("Gun");
         Transform bombTransform = player.transform.Find("Bomb");
         
-        if (gunTransform != null)
-        {
-            gunObject = gunTransform.gameObject;
-            gunObject.SetActive(false);
-        }
-        else
-        {
-            Debug.LogWarning("Gun object not found as child of Player!");
-        }
-        
+        gunObject = gunTransform.gameObject;
+        gunObject.SetActive(false);
+
         if (bombTransform != null)
         {
             bombObject = bombTransform.gameObject;
@@ -58,7 +51,7 @@ public class throwBomb_Player : PlayerState
         player.SetVelocity(0, 0);
         Vector2 dirToMouse = DirectionToMouse();
         player.HandleFlip(dirToMouse.x);
-        skillManager.PredictTrajectory(dirToMouse);
+        skillManager.PredictTrajectory(dirToMouse); // Cập nhật dự đoán đường bay
         if (input.Player.Attack.WasPerformedThisFrame())
         {
             // throw bomb
