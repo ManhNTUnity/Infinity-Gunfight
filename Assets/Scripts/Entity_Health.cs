@@ -33,8 +33,8 @@ public class Entity_Health : MonoBehaviour
     private void Update()
     {
         UpdateHealthBar();
-        if(currentHealth > 0)
-        ReduceHealth(1f);
+        //if(currentHealth > 0)
+        //ReduceHealth(1f);
     }
 
     //public virtual bool TakeDamage(float damage,float elementalDamage,ElementType element,Transform damageDealer)
