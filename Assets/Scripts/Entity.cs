@@ -50,5 +50,9 @@ public class Entity : MonoBehaviour
         facingDir = facingDir * -1;
     }
 
+    public virtual void EntityDeath()
+    {
+    }
+
 
 }
