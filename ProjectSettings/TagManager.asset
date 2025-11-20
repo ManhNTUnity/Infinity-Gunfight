@@ -52,5 +52,8 @@ TagManager:
   - name: gun
     uniqueID: 3488083059
     locked: 0
+  - name: UI_inGame
+    uniqueID: 4073789903
+    locked: 0
   m_RenderingLayers:
   - Default
