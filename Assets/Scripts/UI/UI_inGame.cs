@@ -129,7 +129,6 @@ public class UI_inGame : MonoBehaviour
         // Chỉ cập nhật khi có SpawnBullet và gun_Text
         if (spawnBullet != null && gun_Text != null)
         {
-            // Hiển thị: "7/7" hoặc "3/7" hoặc "RELOADING..."
             if (spawnBullet.IsReloading)
             {
                 gun_Text.text = "RELOADING";

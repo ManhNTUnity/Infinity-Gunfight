@@ -20,6 +20,7 @@ public class Bullet : MonoBehaviour
         player = FindAnyObjectByType<Player>();
     }
 
+
     public virtual void Start()
     {
         InitDirection();
@@ -33,7 +34,7 @@ public class Bullet : MonoBehaviour
         {
             ReturnObject(gameObject);
         }
-
+        
     }
 
     public void InitDirection()
@@ -52,9 +53,9 @@ public class Bullet : MonoBehaviour
         else if (player != null)
         {
             // Không có enemy: bắn theo hướng di chuyển của player
-            if (player.moveInput.x > 0)
+            if (player.facingDir == 1)
                 to = from + Vector2.right;
-            else if (player.moveInput.x < 0)
+            else if (player.facingDir == -1)
                 to = from + Vector2.left;
             else
             {
@@ -71,6 +72,18 @@ public class Bullet : MonoBehaviour
         }
 
         directionBullet = (to - from).normalized;
+        
+        // ✅ XOAY SPRITE CỦA ĐẠN THEO HƯỚNG BAY
+        RotateBulletSprite();
+    }
+    
+    private void RotateBulletSprite()
+    {
+        // Tính góc quay từ vector hướng bay (directionBullet)
+        float angle = Mathf.Atan2(directionBullet.y, directionBullet.x) * Mathf.Rad2Deg;
+        
+        // Xoay sprite của đạn theo góc tính được
+        transform.rotation = Quaternion.Euler(0f, 0f, angle);
     }
 
     public void ReturnObject(GameObject obj)
@@ -78,4 +91,6 @@ public class Bullet : MonoBehaviour
         obj.SetActive(false);
         spawnBullet.pool.Add(obj);
     }
+
+
 }

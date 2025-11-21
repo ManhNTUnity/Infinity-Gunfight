@@ -11,7 +11,7 @@ public class Entity : MonoBehaviour
 
     protected StateMachine stateMachine;
 
-    private bool facingRight = true;
+    public bool facingRight = true;
     public int facingDir { get; private set; } = 1;
 
     protected virtual void Awake()
