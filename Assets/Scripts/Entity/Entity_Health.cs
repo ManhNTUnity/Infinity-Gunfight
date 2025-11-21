@@ -5,7 +5,6 @@ public class Entity_Health : MonoBehaviour
 {
     private Slider healthBar;
     private Entity entity;
-    public Player player;
 
     [SerializeField] protected float currentHealth;
     [Header("Health regen")]
@@ -19,7 +18,6 @@ public class Entity_Health : MonoBehaviour
     {
         entity = GetComponent<Entity>();
         healthBar = GetComponentInChildren<Slider>();
-        player = GetComponent<Player>();
         SetupHealth();
     }
 
@@ -33,31 +31,7 @@ public class Entity_Health : MonoBehaviour
     private void Update()
     {
         UpdateHealthBar();
-        //if(currentHealth > 0)
-        //ReduceHealth(1f);
     }
-
-    //public virtual bool TakeDamage(float damage,float elementalDamage,ElementType element,Transform damageDealer)
-    //{
-    //    if (isDead || canTakeDamage == false)
-    //        return false;
-
-
-    //    Entity_Stats attackerStats = damageDealer.GetComponent<Entity_Stats>();
-    //    float armorReduction = attackerStats != null ? attackerStats.GetArmorReduction() : 0;
-    //    //float mitigation = entityStats != null ? entityStats.GetArmorMitigation(armorReduction) : 0;
-    //    //float resistance = entityStats != null ? entityStats.GetElementalResistance(element) : 0;
-
-    //    //float physicalDamageTaken = damage * (1 - mitigation);
-    //    //float elementalDamageTaken = elementalDamage * (1 - resistance);
-
-    //    TakeKnockback(damageDealer, physicalDamageTaken);
-    //    ReduceHealth(physicalDamageTaken + elementalDamageTaken);
-
-    //    lastDamageTaken = physicalDamageTaken + elementalDamageTaken;
-
-    //    return true;
-    //}
 
     public void SetCanTakeDamage(bool canTakeDamage) => this.canTakeDamage = canTakeDamage;
 
@@ -67,7 +41,7 @@ public class Entity_Health : MonoBehaviour
         if (canRegenerateHealth == false)
             return;
 
-        float regenAmount = 5f;
+        float regenAmount = 0f;
         IncreaseHealth(regenAmount);
     }
 
@@ -95,7 +69,7 @@ public class Entity_Health : MonoBehaviour
     protected virtual void Die()
     {
         isDead = true;
-        player?.EntityDeath();
+        entity?.EntityDeath();
     }
 
     public float GetHealthPercent() => currentHealth / 100f;

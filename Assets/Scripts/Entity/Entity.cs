@@ -5,6 +5,8 @@ public class Entity : MonoBehaviour
 {
     public event Action OnFlipped;
 
+    [Header("Entity Data")]
+    [SerializeField] protected EntityData entityData; // ? Thêm EntityData
 
     public Animator anim { get; private set; }
     public Rigidbody2D rb { get; private set; }
@@ -20,11 +22,21 @@ public class Entity : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
 
         stateMachine = new StateMachine();
-
-
     }
 
-    protected virtual void Start() { }
+    protected virtual void Start()
+    {
+        // Có th? load data t? EntityData ? ?ây
+        if (entityData != null)
+        {
+            // Ví d?: kh?i t?o HP, Armor t? EntityData
+            Debug.Log($"Entity loaded with MaxHP: {entityData.maxHp}, MaxArmor: {entityData.maxAmor}");
+        }
+        else
+        {
+            Debug.LogWarning("EntityData is not assigned!");
+        }
+    }
 
     protected virtual void Update()
     {
@@ -59,6 +71,4 @@ public class Entity : MonoBehaviour
     public virtual void EntityDeath()
     {
     }
-
-
 }

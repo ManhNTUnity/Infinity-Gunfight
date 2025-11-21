@@ -19,12 +19,31 @@ public class SpawnBullet : MonoBehaviour
     private float reloadStartTime; // Thời điểm bắt đầu nạp
     
     public InputSystem_Actions input;
+    
+    // ✅ CONTAINER CHO TẤT CẢ CÁC VIÊN ĐẠN
+    private Transform bulletContainer;
 
     public void Awake()
     {
         input = new InputSystem_Actions();
         input.Enable();
         pool = new List<GameObject>();
+        
+        // ✅ TẠO GAMEOBJECT CONTAINER ĐỂ CHỨA TẤT CẢ ĐẠN
+        CreateBulletContainer();
+    }
+    
+    private void CreateBulletContainer()
+    {
+        // Tìm container có sẵn hoặc tạo mới
+        GameObject containerObj = GameObject.Find("--- Bullets Container ---");
+        
+        if (containerObj == null)
+        {
+            containerObj = new GameObject("--- Bullets Container ---");
+        }
+        
+        bulletContainer = containerObj.transform;
     }
 
     public void Update()
@@ -93,6 +112,10 @@ public class SpawnBullet : MonoBehaviour
         GameObject bulletNew = GetObject();
         bulletNew.transform.position = positionSpawn.position;
         bulletNew.transform.rotation = positionSpawn.rotation;
+        
+        // ✅ ĐẶT PARENT LÀ BULLET CONTAINER
+        bulletNew.transform.SetParent(bulletContainer);
+        
         var bulletScript = bulletNew.GetComponent<Bullet>();
         if (bulletScript != null)
             bulletScript.InitDirection();
@@ -108,7 +131,11 @@ public class SpawnBullet : MonoBehaviour
             obj.SetActive(true);
             return obj;
         }
-        return Instantiate(prefab);
+        
+        // ✅ KHI TẠO MỚI CŨNG ĐẶT PARENT NGAY
+        GameObject newBullet = Instantiate(prefab);
+        newBullet.transform.SetParent(bulletContainer);
+        return newBullet;
     }
 
     public void ReturnObject(GameObject obj)

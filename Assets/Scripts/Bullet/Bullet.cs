@@ -12,10 +12,9 @@ public class Bullet : MonoBehaviour
     private RotationEntity rotationEntity;
     private Player player;
 
-
     public virtual void Awake()
     {
-        spawnBullet = FindAnyObjectByType<SpawnBullet>();
+        spawnBullet = FindAnyObjectByType<SpawnBullet>(); // Tìm component SpawnBullet trong scene
         rotationEntity = FindAnyObjectByType<RotationEntity>();
         player = FindAnyObjectByType<Player>();
     }
@@ -92,5 +91,5 @@ public class Bullet : MonoBehaviour
         spawnBullet.pool.Add(obj);
     }
 
-
+   
 }
