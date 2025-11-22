@@ -1,3 +1,5 @@
+using NPC;
+
 namespace BehaviorTree
 {
     public class AttackPlayer : Node

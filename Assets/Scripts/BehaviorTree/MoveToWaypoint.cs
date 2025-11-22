@@ -1,3 +1,4 @@
+using NPC;
 using UnityEngine;
 
 namespace BehaviorTree
@@ -13,8 +14,15 @@ namespace BehaviorTree
 
         public override NodeState Tick()
         {
-            Debug.Log("Manh --- MoveToWaypoint");
+            float distance = Vector2.Distance(npc.transform.position, npc.CurrentWaypoint);
+
+            if (distance < 0.1f)
+            {
+                return NodeState.Success;
+            }
+
             npc.MoveTowards(npc.CurrentWaypoint);
+            npc.SetState(EnpcState.Running);
             return NodeState.Running;
         }
     }

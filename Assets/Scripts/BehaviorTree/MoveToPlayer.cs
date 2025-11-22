@@ -1,3 +1,4 @@
+using NPC;
 using UnityEngine;
 
 namespace BehaviorTree
@@ -13,8 +14,16 @@ namespace BehaviorTree
 
         public override NodeState Tick()
         {
-            npc.MoveTowards(npc.player.position);
-            return _state = NodeState.Running;
+            float distance = Vector2.Distance(npc.transform.position, npc.Player.position);
+
+            if (distance < npc.AttackRange * 0.9f)
+            {
+                return NodeState.Success;
+            }
+
+            npc.MoveTowards(npc.Player.position);
+            npc.SetState(EnpcState.Running);
+            return NodeState.Running;
         }
     }
 }
