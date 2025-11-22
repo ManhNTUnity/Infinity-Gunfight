@@ -6,7 +6,7 @@ public class UI_inGame : MonoBehaviour
 {
     [SerializeField] private Slider slider;
     private Entity_Health playerHealth;
-    private Player player;
+    public Player player;
     
     [Header("UI Weapon Display")]
     public GameObject gun_UI;    // UI hiển thị icon gun
@@ -21,7 +21,6 @@ public class UI_inGame : MonoBehaviour
     void Start()
     {
         // Tìm Player và lấy Entity_Health component
-        player = FindAnyObjectByType<Player>();
         if (player != null)
         {
             playerHealth = player.GetComponent<Entity_Health>();

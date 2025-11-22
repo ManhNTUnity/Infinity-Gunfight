@@ -27,9 +27,9 @@ public class Entity_Stat : MonoBehaviour
         return maxHp.GetValue();
     }
 
-    public float GetDamageBullet()
+    public float GetDamageBullet(float damageBullet)
     {
-        float baseDamage = damageBullet.GetValue();
+        float baseDamage = damageBullet;
         float finalDamage = baseDamage * (1 - GetMaxMitigation());
         return finalDamage;
     }
@@ -41,9 +41,7 @@ public class Entity_Stat : MonoBehaviour
         return finalDamage;
     }
 
-    [ContextMenu("Update Default Stats")]
-
-    public void UpdateDefaultStats()
+    public virtual void UpdateDefaultStats()
     {
         if (entityData != null)
         {

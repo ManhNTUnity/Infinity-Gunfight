@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 693566bab6156f84d91e240f29813eb0, type: 3}
   m_Name: Health_item
   m_EditorClassIdentifier: 
-  itemName: Defence_item
-  itemIcon: {fileID: 21300000, guid: 31f663d5216c5144986501bec1b85dee, type: 3}
+  itemName: Health_item
+  itemIcon: {fileID: 8507892795353594101, guid: ea383e67bb7d90c46be6e447342e0383, type: 3}

@@ -7,9 +7,7 @@ public class Entity_Health : MonoBehaviour
     private Entity entity;
 
     [SerializeField] protected float currentHealth;
-    [Header("Health regen")]
-    [SerializeField] private float regenInterval = 1;
-    [SerializeField] private bool canRegenerateHealth = true;
+    
     public float lastDamageTaken { get; private set; }
     public bool isDead { get; private set; }
     protected bool canTakeDamage = true;
@@ -21,11 +19,10 @@ public class Entity_Health : MonoBehaviour
         SetupHealth();
     }
 
-    private void SetupHealth()
+    protected virtual void SetupHealth()
     {
         currentHealth = 100f;
         UpdateHealthBar();
-        InvokeRepeating(nameof(RegenerateHealth), 0, regenInterval);
     }
 
     private void Update()
@@ -34,28 +31,6 @@ public class Entity_Health : MonoBehaviour
     }
 
     public void SetCanTakeDamage(bool canTakeDamage) => this.canTakeDamage = canTakeDamage;
-
-    
-    private void RegenerateHealth()
-    {
-        if (canRegenerateHealth == false)
-            return;
-
-        float regenAmount = 0f;
-        IncreaseHealth(regenAmount);
-    }
-
-    public void IncreaseHealth(float healAmount)
-    {
-        if (isDead)
-            return;
-
-        float newHealth = currentHealth + healAmount;
-        float maxHealth = 100f;
-
-        currentHealth = Mathf.Min(newHealth, maxHealth);
-        UpdateHealthBar();
-    }
 
     public void ReduceHealth(float damage)
     {
@@ -80,7 +55,7 @@ public class Entity_Health : MonoBehaviour
         UpdateHealthBar();
     }
 
-    private void UpdateHealthBar()
+    protected void UpdateHealthBar()
     {
         if (healthBar == null)
             return;

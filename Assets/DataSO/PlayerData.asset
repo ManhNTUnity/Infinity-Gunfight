@@ -16,3 +16,4 @@ MonoBehaviour:
   maxAmor: 10
   damageBullet: 20
   damageBomb: 100
+  cntBomb: 1

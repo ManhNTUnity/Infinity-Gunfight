@@ -7,4 +7,5 @@ public class EntityData : ScriptableObject
     public float maxAmor;
     public float damageBullet;
     public float damageBomb;
+    public float cntBomb;
 }
