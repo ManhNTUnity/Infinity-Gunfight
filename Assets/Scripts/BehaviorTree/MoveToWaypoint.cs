@@ -16,7 +16,7 @@ namespace BehaviorTree
         {
             float distance = Vector2.Distance(npc.transform.position, npc.CurrentWaypoint);
 
-            if (distance < 0.1f)
+            if (distance < 0.5f)
             {
                 return NodeState.Success;
             }

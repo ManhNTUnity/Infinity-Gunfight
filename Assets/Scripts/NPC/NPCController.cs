@@ -19,20 +19,19 @@ namespace NPC
 
         private Node behaviorTree;
 
-        public Vector2 CurrentWaypoint => waypoints[waypointIndex].position;
+        public Vector2 CurrentWaypoint => waypoints != null && waypoints.Length > 0 ? waypoints[waypointIndex].position : transform.position;
         public float Speed => speed;
         public float VisionRange => visionRange;
         public float AttackRange => attackRange;
         public Transform Player => player;
 
         private Rigidbody2D rb;
-        private SpriteRenderer sr;
+        [SerializeField] private SpriteRenderer sr;
         [SerializeField] private SpawnBullet gun;
 
         private void Awake()
         {
             rb = GetComponent<Rigidbody2D>();
-            sr = GetComponent<SpriteRenderer>();
         }
 
         private void Start()
@@ -42,7 +41,7 @@ namespace NPC
 
         private void Update()
         {
-            behaviorTree.Tick();
+            behaviorTree?.Tick();
         }
 
         private void BuildBehaviorTree()
@@ -85,39 +84,52 @@ namespace NPC
             CurrentState = state;
         }
         
-        // Movement
         public void MoveTowards(Vector2 target)
         {
-            Vector2 toTarget = target - rb.position;
-
-            if (toTarget.sqrMagnitude < 0.1f)
-            {
-                rb.linearVelocity = Vector2.zero;
-                return;
-            }
-
-            Vector2 direction = toTarget.normalized;
-            rb.linearVelocity = direction * speed;
+            Vector2 currentPos = rb.position;
+            Vector2 toTarget = target - currentPos;
+            float distance = toTarget.magnitude;
             
-            Flip(rb.linearVelocity.x);
+            float step = speed * Time.deltaTime;
+            
+            if (distance <= step)
+            {
+                rb.MovePosition(target); 
+                
+                StopMoving(); 
+            }
+            else
+            {
+                Vector2 direction = toTarget.normalized;
+                rb.linearVelocity = direction * speed;
+                
+                Flip(rb.linearVelocity.x);
+            }
+        }
+
+        private void StopMoving()
+        {
+            rb.linearVelocity = Vector2.zero;
+            rb.angularVelocity = 0f;
         }
 
         public void Attack()
         {
-            // Put your attack animation or hitbox trigger here
-            gun.ShotingBullet();
-            Debug.Log("Manh --- NPC Attack!");
+            if(gun != null) gun.ShotingBullet();
         }
 
         public void NextWaypoint()
         {
+            if (waypoints.Length == 0) return;
             waypointIndex = (waypointIndex + 1) % waypoints.Length;
         }
         
-        private void Flip(float velocity)
+        private void Flip(float velocityX)
         {
-            Debug.Log($"Manh --- Check velocity: {velocity}");
-            sr.flipX = velocity < 0.01f;
+            if (Mathf.Abs(velocityX) > 0.1f)
+            {
+                sr.flipX = velocityX < 0;
+            }
         }
     }
 }
