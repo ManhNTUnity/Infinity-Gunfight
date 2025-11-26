@@ -13,8 +13,17 @@ namespace BehaviorTree
 
         public override NodeState Tick()
         {
-            npc.Attack();
-            return _state = NodeState.Success;
+            if (npc.IsReadyToShoot())
+            {
+                npc.Attack();
+                return NodeState.Success;
+            }
+
+            if (npc.Gun.IsReloading)
+            {
+                return NodeState.Running;
+            }
+            return _state = NodeState.Running;
         }
     }
 

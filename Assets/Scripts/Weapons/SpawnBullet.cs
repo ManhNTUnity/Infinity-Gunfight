@@ -147,6 +147,38 @@ public class SpawnBullet : MonoBehaviour
         return bulletNew;
     }
 
+    public void NPCShooting(Vector2 targetPosition, bool isBurst = false)
+    {
+        if (isReloading || bulletsCnt <= 0) 
+        {
+            if (bulletsCnt <= 0 && !isBurst) StartReload();
+            return; 
+        }
+
+        SpawnerPrefab(targetPosition);
+        bulletsCnt--; 
+
+        if (bulletsCnt <= 0) StartReload();
+    }
+    
+    public GameObject SpawnerPrefab(Vector3 targetPosition)
+    {
+        GameObject bulletNew = GetObject();
+        bulletNew.transform.position = positionSpawn.position;
+        bulletNew.transform.rotation = positionSpawn.rotation;
+    
+        bulletNew.transform.SetParent(bulletContainer);
+    
+        var bulletScript = bulletNew.GetComponent<Bullet>();
+        if (bulletScript == null) return bulletNew;
+        
+        bulletScript.spawnBullet = this;
+        bulletScript.isNPC = true;
+        bulletScript.npcTargetPostion = targetPosition;
+        bulletScript.InitDirection(targetPosition);
+        return bulletNew;
+    }
+
     public GameObject GetObject()
     {
         if (pool.Count > 0)

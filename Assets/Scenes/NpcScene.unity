@@ -477,6 +477,11 @@ RectTransform:
   m_AnchoredPosition: {x: -2.5674973, y: 0}
   m_SizeDelta: {x: -5.135, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!212 &240365085 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 1460756584972925684, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
+  m_PrefabInstance: {fileID: 1715631946003648744}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &269845492 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 891585661907483471, guid: 3b725fcf4fe479641bda150553703e4f, type: 3}
@@ -7872,10 +7877,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5092762556524019676, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
+      propertyPath: prefab
+      value: 
+      objectReference: {fileID: 410722773607822685, guid: bebada918267a6d43b5e3f700b19ed1e, type: 3}
+    - target: {fileID: 5751642353362408330, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
+      propertyPath: sr
+      value: 
+      objectReference: {fileID: 240365085}
     - target: {fileID: 5751642353362408330, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
       propertyPath: player
       value: 
       objectReference: {fileID: 1862722160}
+    - target: {fileID: 5751642353362408330, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
+      propertyPath: fireRate
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 5751642353362408330, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
       propertyPath: 'waypoints.Array.data[0]'
       value: 

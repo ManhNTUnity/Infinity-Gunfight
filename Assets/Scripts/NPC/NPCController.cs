@@ -11,6 +11,10 @@ namespace NPC
         [SerializeField] private float attackRange;
         [SerializeField] private float speed = 2f;
         
+        // --- Attack ---
+        [SerializeField] private float fireRate;
+        private float lastShotTime;
+        
         [SerializeField] private NPCAnimatorController animatorController;
         public EnpcState CurrentState {get; private set;}
 
@@ -113,9 +117,22 @@ namespace NPC
             rb.angularVelocity = 0f;
         }
 
+        public SpawnBullet Gun => gun;
+        
         public void Attack()
         {
-            if(gun != null) gun.ShotingBullet();
+            if (!IsReadyToShoot()) return;
+            
+            gun?.NPCShooting(player.position);
+            lastShotTime = Time.time;
+        }
+
+        public bool IsReadyToShoot()
+        {
+            var cooldownPassed = Time.time >= lastShotTime + fireRate;
+            var notReloading = (!gun) || !gun.IsReloading;
+
+            return cooldownPassed && notReloading;
         }
 
         public void NextWaypoint()
