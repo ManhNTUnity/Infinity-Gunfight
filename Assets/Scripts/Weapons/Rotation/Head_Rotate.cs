@@ -1,7 +1,10 @@
-﻿    using UnityEngine;
+﻿    using NPC;
+    using UnityEngine;
 
     public class Head_Rotate : RotationEntity
 {
+        [SerializeField] private NPCController npcController;
+        
         public override void Update()
         {
             base.Update();
@@ -18,7 +21,9 @@
             if (transform.localScale != newScale)
                 transform.localScale = newScale;
 
-            // Xoay đầu theo góc cụ thể         
+            npcController?.FlipBodyToLookDirection(flip);
+            
+            // Xoay đầu theo góc cụ thể       
             if (angle < -30f && angle > -150f)
             {
                 transform.rotation = Quaternion.Euler(0, 0, flip ? 20f : -20f);

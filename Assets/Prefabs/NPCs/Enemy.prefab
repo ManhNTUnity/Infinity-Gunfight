@@ -289,7 +289,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   positionSpawn: {fileID: 3422890360090341371}
-  prefab: {fileID: 410722773607822685, guid: e4ddf0518f9addb418d231834256b2c6, type: 3}
+  prefab: {fileID: 410722773607822685, guid: bebada918267a6d43b5e3f700b19ed1e, type: 3}
   pool: []
   bulletsCnt: 7
   maxBullets: 7
@@ -634,11 +634,13 @@ MonoBehaviour:
   visionRange: 12
   attackRange: 8
   speed: 2
+  fireRate: 0.5
   animatorController: {fileID: 259829499323693254}
   waypoints:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
+  sr: {fileID: 1460756584972925684}
   gun: {fileID: 5092762556524019676}
 --- !u!114 &3346161162361072843
 MonoBehaviour:

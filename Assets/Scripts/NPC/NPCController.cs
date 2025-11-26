@@ -148,5 +148,10 @@ namespace NPC
                 sr.flipX = velocityX < 0;
             }
         }
+
+        public void FlipBodyToLookDirection(bool lookLeft)
+        {
+            sr.flipX = lookLeft;
+        }
     }
 }
