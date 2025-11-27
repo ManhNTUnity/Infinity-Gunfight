@@ -17,4 +17,9 @@ public class Bullet_Player : Bullet
             Debug.LogWarning("Bullet_Player: EntityData is not assigned!");
         }
     }
+    public override void OnTriggerEnter2D(Collider2D collision)
+    {
+        base.OnTriggerEnter2D(collision);
+    }
+
 }

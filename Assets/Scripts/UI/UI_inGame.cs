@@ -25,15 +25,6 @@ public class UI_inGame : MonoBehaviour
         {
             playerHealth = player.GetComponent<Entity_Health>();
             
-            if (playerHealth == null)
-            {
-                Debug.LogError("Entity_Health component not found on Player!");
-            }
-            else
-            {
-                Debug.Log("Player health found! Tracking HP...");
-            }
-            
             // Tìm Gun và Bomb thực tế từ Player
             Transform gunTransform = player.transform.Find("Gun");
             if (gunTransform != null)
@@ -48,16 +39,6 @@ public class UI_inGame : MonoBehaviour
                     spawnBullet = gunTransform.GetComponentInChildren<SpawnBullet>();
                 }
                 
-                if (spawnBullet != null)
-                {
-                    Debug.Log("✅ SpawnBullet found! Ammo tracking enabled.");
-                }
-                else
-                {
-                    Debug.LogWarning("⚠️ SpawnBullet component not found!");
-                }
-                
-                Debug.Log("✅ Player Gun found!");
             }
             else
             {
@@ -68,7 +49,6 @@ public class UI_inGame : MonoBehaviour
             if (bombTransform != null)
             {
                 playerBomb = bombTransform.gameObject;
-                Debug.Log("✅ Player Bomb found!");
             }
             else
             {

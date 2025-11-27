@@ -2,7 +2,7 @@
 
 public class RotationEntity : MonoBehaviour
 {
-    //[SerializeField] private float radius = 10f;
+    [SerializeField] private float radiusCheckEnemy = 15f;
     [SerializeField] private LayerMask targetLayer;
 
     [Header("Detection Info")]
@@ -76,7 +76,7 @@ public class RotationEntity : MonoBehaviour
 
     private void DetectEnemy()
     {
-        enemiesList = Physics2D.OverlapCircleAll(checkEnemy.position, 10f, targetLayer);
+        enemiesList = Physics2D.OverlapCircleAll(checkEnemy.position, radiusCheckEnemy, targetLayer);
 
         if (enemiesList.Length <= 0)
         {
@@ -110,7 +110,7 @@ public class RotationEntity : MonoBehaviour
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(checkEnemy.position, 10f);
+        Gizmos.DrawWireSphere(checkEnemy.position, radiusCheckEnemy);
 
         // Vẽ line đến enemy gần nhất
         if (nearestEnemy != null)

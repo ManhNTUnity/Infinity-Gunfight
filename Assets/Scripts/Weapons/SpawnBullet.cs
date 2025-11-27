@@ -23,6 +23,7 @@ public class SpawnBullet : MonoBehaviour
     // ✅ CONTAINER CHO TẤT CẢ CÁC VIÊN ĐẠN
     private Transform bulletContainer;
 
+    public GameObject containerObj;
     public void Awake()
     {
         input = new InputSystem_Actions();
@@ -35,31 +36,22 @@ public class SpawnBullet : MonoBehaviour
     
     private void CreateBulletContainer()
     {
-        // Tìm container có sẵn hoặc tạo mới
-        GameObject containerObj = GameObject.Find("--- Bullets Container ---");
-        
-        if (containerObj == null)
-        {
-            containerObj = new GameObject("--- Bullets Container ---");
-        }
-        
         bulletContainer = containerObj.transform;
     }
 
     public void Update()
     {
+        CanReload();
         if (isReloading)
         {
             // Đang nạp đạn, đợi đủ 2 giây
             if (Time.time >= reloadStartTime + reloadTime)
             {
-                // Nạp đạn xong
                 FinishReload();
             }
             return; // Không thể bắn khi đang reload
         }
         
-        // ✅ BẮN ĐẠN
         if (input.Player.Attack.WasPressedThisFrame())
         {
             if (bulletsCnt > 0)
@@ -76,6 +68,15 @@ public class SpawnBullet : MonoBehaviour
             }
         }
     }
+
+    private void CanReload()
+    {
+        if (input.Player.ReloadBullet.WasCompletedThisFrame() && bulletsCnt != maxBullets)
+        {
+            StartReload();
+        }
+    }
+
 
     private void ShotingBullet()
     {
@@ -103,8 +104,6 @@ public class SpawnBullet : MonoBehaviour
     {
         isReloading = false;
         bulletsCnt = maxBullets; // Nạp đầy đạn
-        
-        //Debug.Log($"✅ Reload complete! Bullets: {bulletsCnt}/{maxBullets}");
     }
 
     public GameObject SpawnerPrefab()
