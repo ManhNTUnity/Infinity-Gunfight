@@ -33,6 +33,15 @@ namespace NPC
         [SerializeField] private SpriteRenderer sr;
         [SerializeField] private SpawnBullet gun;
 
+        [Header("Maneuvering Settings")]
+        [SerializeField] public float orbitRadius = 3.5f; 
+        [SerializeField] public float orbitSpeed = 1.5f;  
+        [SerializeField] public float maneuverDuration = 2f; 
+        [SerializeField] public float chaseThreshold = 1.5f; 
+
+        public float currentOrbitDirection = 1f; 
+        public float maneuverTimer = 0f;
+        
         private void Awake()
         {
             rb = GetComponent<Rigidbody2D>();
@@ -63,12 +72,18 @@ namespace NPC
                 new CanSeePlayer(this),
                 new MoveToPlayer(this)
             });
-
+            
+            var combatActions = new Selector(new List<Node> 
+            { 
+                attackSeq, 
+                new MoveToPlayer(this)
+            });
+            
             // Combat selector
             var combat = new Sequence(new List<Node>
             {
                 new CanSeePlayer(this),
-                new Selector(new List<Node> { attackSeq, chaseSeq })
+                combatActions
             });
 
             // Patrol sequence
@@ -88,27 +103,33 @@ namespace NPC
             CurrentState = state;
         }
         
-        public void MoveTowards(Vector2 target)
+        public void MoveTowards(Vector2 target, float customSpeed = -1f, bool forceStop = true)
         {
+            float actualSpeed = (customSpeed > 0) ? customSpeed : speed;
+    
             Vector2 currentPos = rb.position;
             Vector2 toTarget = target - currentPos;
             float distance = toTarget.magnitude;
-            
-            float step = speed * Time.deltaTime;
-            
-            if (distance <= step)
+    
+            float step = actualSpeed * Time.deltaTime;
+    
+            if (forceStop && distance <= step) 
             {
                 rb.MovePosition(target); 
-                
                 StopMoving(); 
             }
             else
             {
                 Vector2 direction = toTarget.normalized;
-                rb.linearVelocity = direction * speed;
-                
+                rb.linearVelocity = direction * actualSpeed;
+        
                 Flip(rb.linearVelocity.x);
             }
+        }
+
+        public void MoveTowards(Vector2 target)
+        {
+            MoveTowards(target, speed, true); 
         }
 
         private void StopMoving()

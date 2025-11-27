@@ -16,14 +16,14 @@ namespace BehaviorTree
             if (npc.IsReadyToShoot())
             {
                 npc.Attack();
-                return NodeState.Success;
+                return NodeState.Running;
             }
 
             if (npc.Gun.IsReloading)
             {
                 return NodeState.Running;
             }
-            return _state = NodeState.Running;
+            return _state = NodeState.Failure;
         }
     }
 

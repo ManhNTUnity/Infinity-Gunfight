@@ -631,8 +631,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 0}
-  visionRange: 12
-  attackRange: 8
+  visionRange: 15
+  attackRange: 13
   speed: 2
   fireRate: 0.5
   animatorController: {fileID: 259829499323693254}
@@ -642,6 +642,12 @@ MonoBehaviour:
   - {fileID: 0}
   sr: {fileID: 1460756584972925684}
   gun: {fileID: 5092762556524019676}
+  orbitRadius: 8
+  orbitSpeed: 2
+  maneuverDuration: 2
+  chaseThreshold: 1.5
+  currentOrbitDirection: 1
+  maneuverTimer: 0
 --- !u!114 &3346161162361072843
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1050,6 +1056,7 @@ MonoBehaviour:
   enemyTag: Player
   rotateOffset: 0
   checkEnemy: {fileID: 7823220922656723819}
+  npcController: {fileID: 0}
 --- !u!1 &8734661827057267869
 GameObject:
   m_ObjectHideFlags: 0

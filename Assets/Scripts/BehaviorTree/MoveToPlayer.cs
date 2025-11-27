@@ -19,21 +19,53 @@ namespace BehaviorTree
         {
             if (npc.Player == null) return NodeState.Failure;
 
-            float distance = Vector2.Distance(npc.transform.position, npc.Player.position);
-            
-            if (distance < npc.AttackRange * 0.9f)
+            Vector2 npcPosition = npc.transform.position;
+            Vector2 playerPosition = npc.Player.position;
+            float distance = Vector2.Distance(npcPosition, playerPosition);
+
+            float targetRadius = npc.orbitRadius; 
+            float chaseThreshold = npc.chaseThreshold; 
+
+            if (distance > targetRadius + chaseThreshold)
             {
+                npc.maneuverTimer = 0f; 
                 
-                return NodeState.Success;
+                _repathTimer += Time.deltaTime;
+                if (_repathTimer >= _repathInterval)
+                {
+                    npc.MoveTowards(playerPosition); 
+                    _repathTimer = 0f;
+                }
+                return NodeState.Running;
             }
 
-            _repathTimer += Time.deltaTime;
-            if (_repathTimer >= _repathInterval)
+            if (distance < targetRadius - chaseThreshold)
             {
-                npc.MoveTowards(npc.Player.position);
-                _repathTimer = 0f;
+                Vector2 directionAway = (npcPosition - playerPosition).normalized;
+                Vector2 evadeTarget = playerPosition + directionAway * targetRadius;
+                
+                npc.MoveTowards(evadeTarget);
+                npc.maneuverTimer = 0f; 
+                return NodeState.Running;
             }
 
+            npc.maneuverTimer += Time.deltaTime;
+            
+            if (npc.maneuverTimer >= npc.maneuverDuration)
+            {
+                npc.currentOrbitDirection = (Random.Range(0, 2) * 2 - 1); 
+                npc.maneuverTimer = 0f;
+            }
+            
+            Vector2 toPlayer = playerPosition - npcPosition;
+            
+            Vector2 perpendicular = new Vector2(-toPlayer.y, toPlayer.x).normalized;
+            
+            Vector2 orbitDirection = perpendicular * npc.currentOrbitDirection;
+            Vector2 moveTarget = npcPosition + orbitDirection; 
+            
+            npc.MoveTowards(moveTarget, npc.orbitSpeed); 
+            
             npc.SetState(EnpcState.Running);
             return NodeState.Running;
         }
