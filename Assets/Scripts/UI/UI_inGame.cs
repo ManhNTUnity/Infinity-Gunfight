@@ -8,11 +8,13 @@ public class UI_inGame : MonoBehaviour
     private Entity_Health playerHealth;
     public Player player;
     
-    [Header("UI Weapon Display")]
+    [Header("UI Gun Display")]
     public GameObject gun_UI;    // UI hiển thị icon gun
-    public GameObject bomb_UI;   // UI hiển thị icon bomb
     public TextMeshProUGUI gun_Text; // Text hiển thị số đạn (hoặc dùng Text nếu không dùng TMP)
-    
+    [Header("UI Bomb Display")]
+    public GameObject bomb_UI;   // UI hiển thị icon bomb
+    public TextMeshProUGUI bomb_Text; // Text hiển thị số bomb (nếu cần)
+
     [Header("Player Weapon References")]
     private GameObject playerGun;   // Gun thực tế của Player
     private GameObject playerBomb;  // Bomb thực tế của Player
@@ -84,8 +86,8 @@ public class UI_inGame : MonoBehaviour
         // ✅ ĐỒNG BỘ UI VỚI TRẠNG THÁI WEAPON CỦA PLAYER
         SyncWeaponUI();
         
-        // ✅ CẬP NHẬT SỐ ĐẠN
         UpdateAmmoText();
+        UpdateBombText();
     }
     
     private void SyncWeaponUI()
@@ -117,5 +119,24 @@ public class UI_inGame : MonoBehaviour
                 gun_Text.text = $"{spawnBullet.bulletsCnt}/∞";
             }
         }
+        else
+        {
+            Debug.LogWarning("⚠️ SpawnBullet component or gun_Text is missing!");
+        }
     }
+
+    private void UpdateBombText()
+    {
+        // Chỉ cập nhật khi có Bomb_Text
+        if (bomb_Text != null)
+        {
+            bomb_Text.text =  $"{PlayerStat.instance.CntBomb.GetValue()}/∞";
+        }
+        else
+        {
+            Debug.LogWarning("⚠️ SpawnBullet component or gun_Text is missing!");
+        }
+    }
+
+
 }

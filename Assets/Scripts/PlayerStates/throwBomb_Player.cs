@@ -84,6 +84,8 @@ public class throwBomb_Player : PlayerState
         
         // Dừng di chuyển khi thoát state
         player.SetVelocity(0, 0);
+
+        PlayerStat.instance.CntBomb.SetBaseValue(PlayerStat.instance.CntBomb.GetValue() - 1f);
     }
 
     public Vector2 DirectionToMouse()

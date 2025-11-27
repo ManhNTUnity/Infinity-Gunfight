@@ -13,7 +13,7 @@ public class Object_bomb : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("Enemy"))
+        if (collision.CompareTag("Enemy") || collision.CompareTag("Wall") )
         {
             anim.SetBool("bang",true);
             rb.bodyType= RigidbodyType2D.Static;

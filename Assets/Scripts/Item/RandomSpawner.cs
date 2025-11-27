@@ -12,13 +12,7 @@ public class RandomSpawner : MonoBehaviour
     [Header("List Item Spawn")]
     public List<GameObject> activeItems = new List<GameObject>(); // Danh sách items hiện có
     public int maxItemsOnMap = 30; // Số lượng item tối đa trên bản đồ
-
-
-    //void Start()
-    //{
-    //    SpawnItemSafe();
-    //    radItem = Random.Range(0, 3); // Chọn ngẫu như từ 0 đến 2
-    //}
+    public GameObject itemContainer;
 
     void Start()
     {
@@ -45,7 +39,7 @@ public class RandomSpawner : MonoBehaviour
             spawnPos = GetRandomPosition();
             // Kiểm tra xem tại vị trí đó có va chạm với Tường (Obstacle) không
             // 0.5f là bán kính kiểm tra, tùy chỉnh theo kích thước vật phẩm
-            if (!Physics2D.OverlapCircle(spawnPos, 0.5f, obstacleLayer))
+            if (!Physics2D.OverlapCircle(spawnPos, 2f, obstacleLayer)) 
             {
                 validPosition = true;
             }
@@ -56,6 +50,7 @@ public class RandomSpawner : MonoBehaviour
         {
             GameObject newItem = Instantiate(spawnedItems[radItem], spawnPos, Quaternion.identity);
             activeItems.Add(newItem); // ← Thêm vào danh sách tracking
+            newItem.transform.parent = itemContainer.transform;
         }
         else
         {

@@ -8,16 +8,20 @@ public class Entity_Stat : MonoBehaviour
     public Stat maxAmor;
     public Stat damageBullet;
     public Stat damageBomb;
-    public float GetMaxAmor()
+
+    // Update Stats
+    public float UpdateAmor()
     {
         float baseAmor = maxAmor.GetValue();
         float bonusAmor = 10f;
         return baseAmor + bonusAmor;
     }
 
+    // Get Stats
+
     public float GetMaxMitigation()
     {
-        float maxAmorValue = GetMaxAmor();
+        float maxAmorValue = UpdateAmor();
         float mitigation = maxAmorValue / (maxAmorValue + 100f);
         return Mathf.Clamp(mitigation, 0f, 0.5f); // trả về tối đa 50% giảm sát thương
     }

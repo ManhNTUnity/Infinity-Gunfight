@@ -22,7 +22,7 @@ public abstract class PlayerState : EntityState
             stateMachine.ChangeState(player.dashState);
         }
 
-        if (input.Player.ThrowBomb.WasCompletedThisFrame())
+        if (input.Player.ThrowBomb.WasCompletedThisFrame() && PlayerStat.instance.CntBomb.GetValue() > 0 )
         {
             stateMachine.ChangeState(player.throwBombState);
         }
