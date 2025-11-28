@@ -2,11 +2,11 @@ using UnityEngine;
 
 public class EnemyHealth : Entity_Health
 {
-    private Entity_Stat entity_Stat;
+    private Enemy_Stat enemy_Stat;
     protected override void Awake()
     {
         base.Awake();
-        entity_Stat = GetComponent<Entity_Stat>();
+        enemy_Stat = GetComponent<Enemy_Stat>();
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -16,7 +16,7 @@ public class EnemyHealth : Entity_Health
             int damage = Mathf.RoundToInt(playerBullet.damage);
             if (playerBullet != null)
             {
-                ReduceHealth(entity_Stat.GetDamageBullet(damage));
+                ReduceHealth(enemy_Stat.GetDamageBullet(damage));
                 Destroy(collision.gameObject);
             }
         }

@@ -3,8 +3,9 @@ using UnityEngine;
 
 public class Player : Entity
 {
-    public InputSystem_Actions input;
+    public static Player Instance { get; private set; }
 
+    public InputSystem_Actions input;
     public idle_Player idleState { get; private set; }
     public move_Player moveState { get; private set; }
     public dash_Player dashState { get; private set; }

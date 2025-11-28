@@ -66,7 +66,7 @@ public class RotationEntity : MonoBehaviour
     {
         bool flip = angle < -90f || angle > 90f;
         float newOffset = flip ? 210f : -30f;
-        Vector3 newScale = flip ? new Vector3(-3, 3, 3) : new Vector3(3, 3, 3);
+        Vector3 newScale = flip ? new Vector3(-2, 2, 2) : new Vector3(2, 2, 2);
 
         if (rotateOffset != newOffset)
             rotateOffset = newOffset;

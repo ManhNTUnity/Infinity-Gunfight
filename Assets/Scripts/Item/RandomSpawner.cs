@@ -4,27 +4,46 @@ using UnityEngine;
 
 public class RandomSpawner : MonoBehaviour
 {
+    [Header("Spawn Settings")]
     public List<GameObject> spawnedItems = new List<GameObject>();
-    private int radItem;
     public BoxCollider2D spawnArea; // Kéo vùng giới hạn vào đây (dùng BoxCollider2D làm biên)
     public LayerMask obstacleLayer; // Layer của tường/chướng ngại vật
-
-    [Header("List Item Spawn")]
+    
+    [Header("Spawn Configuration")]
+    [SerializeField] private int initialItemCount = 3; // Số item ban đầu
+    [SerializeField] private int maxItemsOnMap = 10; // Số lượng item tối đa
+    [SerializeField] private float spawnInterval = 3f; // Spawn mỗi 3 giây
+    
+    [Header("Runtime Info")]
     public List<GameObject> activeItems = new List<GameObject>(); // Danh sách items hiện có
-    public int maxItemsOnMap = 30; // Số lượng item tối đa trên bản đồ
     public GameObject itemContainer;
 
     void Start()
     {
-        // Spawn đủ 30 items khi bắt đầu gamewd
-        for (int i = 0; i < maxItemsOnMap; i++)
+        // ✅ SPAWN 3 ITEMS BAN ĐẦU
+        for (int i = 0; i < initialItemCount; i++)
         {
-            radItem = Random.Range(0, 3);
             SpawnItemSafe();
         }
+        
+        // ✅ MỖI 3 GIÂY SPAWN THÊM 1 ITEM
+        InvokeRepeating(nameof(SpawnNewItem), spawnInterval, spawnInterval);
+        
+        // Kiểm tra và dọn dẹp items bị destroy mỗi 0.5 giây
+        InvokeRepeating(nameof(CleanupDestroyedItems), 0.5f, 0.5f);
+    }
 
-        // Kiểm tra và thay thế items mỗi 0.5 giây
-        InvokeRepeating(nameof(CheckAndReplaceItems), 0.5f, 0.5f);
+    void SpawnNewItem()
+    {
+        // ✅ KIỂM TRA CHƯA ĐẠT TỐI ĐA THÌ MỚI SPAWN
+        if (activeItems.Count < maxItemsOnMap)
+        {
+            SpawnItemSafe();
+        }
+        else
+        {
+            Debug.Log($"⚠️ Max items reached ({maxItemsOnMap}). Waiting for items to be collected...");
+        }
     }
 
     void SpawnItemSafe()
@@ -38,7 +57,7 @@ public class RandomSpawner : MonoBehaviour
         {
             spawnPos = GetRandomPosition();
             // Kiểm tra xem tại vị trí đó có va chạm với Tường (Obstacle) không
-            // 0.5f là bán kính kiểm tra, tùy chỉnh theo kích thước vật phẩm
+            // 2f là bán kính kiểm tra, tùy chỉnh theo kích thước vật phẩm
             if (!Physics2D.OverlapCircle(spawnPos, 2f, obstacleLayer)) 
             {
                 validPosition = true;
@@ -48,13 +67,22 @@ public class RandomSpawner : MonoBehaviour
 
         if (validPosition)
         {
-            GameObject newItem = Instantiate(spawnedItems[radItem], spawnPos, Quaternion.identity);
-            activeItems.Add(newItem); // ← Thêm vào danh sách tracking
-            newItem.transform.parent = itemContainer.transform;
+            // Chọn ngẫu nhiên item từ list
+            int randomIndex = Random.Range(0, spawnedItems.Count);
+            GameObject newItem = Instantiate(spawnedItems[randomIndex], spawnPos, Quaternion.identity);
+            
+            // Đặt parent vào container
+            if (itemContainer != null)
+            {
+                newItem.transform.SetParent(itemContainer.transform);
+            }
+            
+            // Thêm vào danh sách tracking
+            activeItems.Add(newItem);
         }
         else
         {
-            Debug.LogWarning("Không tìm được vị trí trống để spawn!");
+            Debug.LogWarning("⚠️ Không tìm được vị trí trống để spawn sau 30 lần thử!");
         }
     }
 
@@ -66,17 +94,22 @@ public class RandomSpawner : MonoBehaviour
         return new Vector2(x, y);
     }
 
-
-    void CheckAndReplaceItems()
+    void CleanupDestroyedItems()
     {
         // Xóa các items đã bị destroy khỏi danh sách
+        int beforeCount = activeItems.Count;
         activeItems.RemoveAll(item => item == null);
-
-        // Nếu thiếu items, spawn thêm để đủ 30
-        int missingCount = maxItemsOnMap - activeItems.Count;
-        for (int i = 0; i < missingCount; i++)
+        
+        if (beforeCount != activeItems.Count)
         {
-            SpawnItemSafe();
+            Debug.Log($"🗑️ Cleaned up {beforeCount - activeItems.Count} destroyed items. Current: {activeItems.Count}/{maxItemsOnMap}");
         }
+    }
+    
+    private void OnDestroy()
+    {
+        // Hủy tất cả InvokeRepeating khi object bị destroy
+        CancelInvoke(nameof(SpawnNewItem));
+        CancelInvoke(nameof(CleanupDestroyedItems));
     }
 }

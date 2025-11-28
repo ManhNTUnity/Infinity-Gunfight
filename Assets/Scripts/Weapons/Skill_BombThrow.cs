@@ -75,7 +75,6 @@ public class Skill_BombThrow : MonoBehaviour
     public void ConfirmTrajectory(Vector2 direction)
     {
         confirmedDirection = direction;
-        Debug.Log("Trajectory confirmed with direction: " + direction);
     }
 
     public void ThrowBomb()
@@ -97,7 +96,6 @@ public class Skill_BombThrow : MonoBehaviour
     private Vector2 GetThrowVelocity()
     {
         Vector2 velocity = confirmedDirection * (currentThrowPower * 10);
-        Debug.Log($"Calculated velocity: {velocity} (direction: {confirmedDirection}, power: {currentThrowPower})");
         return velocity;
     }
 

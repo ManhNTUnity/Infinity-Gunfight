@@ -24,6 +24,11 @@ public class SpawnBullet : MonoBehaviour
     private Transform bulletContainer;
 
     public GameObject containerObj;
+
+    [Header("Recoil Settings")]
+    [SerializeField] private float recoilForce = 2f; // Lực giật lùi
+    private Rigidbody2D playerRb; // RigidBody của Player để áp lực giật
+
     public void Awake()
     {
         input = new InputSystem_Actions();
@@ -32,6 +37,9 @@ public class SpawnBullet : MonoBehaviour
         
         // ✅ TẠO GAMEOBJECT CONTAINER ĐỂ CHỨA TẤT CẢ ĐẠN
         CreateBulletContainer();
+
+        // Lấy Rigidbody2D của Player (ở parent)
+        playerRb = GetComponentInParent<Rigidbody2D>();
     }
     
     private void CreateBulletContainer()
@@ -57,6 +65,7 @@ public class SpawnBullet : MonoBehaviour
             if (bulletsCnt > 0)
             {
                 ShotingBullet();
+
             }
             else
             {
@@ -80,15 +89,32 @@ public class SpawnBullet : MonoBehaviour
 
     private void ShotingBullet()
     {
-        SpawnerPrefab();
+        // Spawn bullet và lấy hướng bắn để tính recoil
+        GameObject bulletGo = SpawnerPrefab();
         bulletsCnt--; // Giảm đạn
         
-        //Debug.Log($"🔫 Shot! Bullets left: {bulletsCnt}/{maxBullets}");
+        // Áp lực giật lùi cho Player theo hướng ngược lại hướng đạn
+        var bulletScript = bulletGo != null ? bulletGo.GetComponent<Bullet>() : null;
+        if (bulletScript != null)
+        {
+            ApplyRecoil(-bulletScript.directionBullet);
+        }
         
         // ✅ NẾU HẾT ĐẠN → TỰ ĐỘNG RELOAD
         if (bulletsCnt <= 0)
         {
             StartReload();
+        }
+    }
+
+    private void ApplyRecoil(Vector2 direction)
+    {
+        if (playerRb == null) { playerRb = GetComponentInParent<Rigidbody2D>(); }
+        if (playerRb == null) return;
+
+        if (direction.sqrMagnitude > 0.0001f)
+        {
+            playerRb.AddForce(direction.normalized * recoilForce, ForceMode2D.Impulse);
         }
     }
 

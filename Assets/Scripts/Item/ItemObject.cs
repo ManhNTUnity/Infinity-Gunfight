@@ -33,7 +33,6 @@ public class ItemObject : MonoBehaviour
             {
                 PlayerHealth.instance.BuffHealth();
             }
-            Debug.Log($"Picked up item: {itemData.itemName}");
             Destroy(gameObject);
         }
 
