@@ -11,6 +11,9 @@ public class Entity_Health : MonoBehaviour
     public float lastDamageTaken { get; private set; }
     public bool isDead { get; private set; }
     protected bool canTakeDamage = true;
+    [Header("VFX")]
+    public Entity_VFX entityVFX;
+
 
     protected virtual void Awake()
     {
@@ -34,6 +37,7 @@ public class Entity_Health : MonoBehaviour
 
     public void ReduceHealth(float damage)
     {
+        entityVFX.PlayOnDamageVfx();
         currentHealth = currentHealth - damage;
         UpdateHealthBar();
 

@@ -12,6 +12,10 @@ public class Bullet : MonoBehaviour
     private RotationEntity rotationEntity;
     private Player player;
 
+    [Header("VFX")]
+    public GameObject hitEffect;
+
+
     public virtual void Awake()
     {
         spawnBullet = FindAnyObjectByType<SpawnBullet>(); // Tìm component SpawnBullet trong scene
@@ -91,10 +95,20 @@ public class Bullet : MonoBehaviour
         spawnBullet.pool.Add(obj);
     }
 
-    public virtual void OnTriggerEnter2D(Collider2D collision)
+    public virtual void OnTriggerEnter2D(Collider2D collision) 
     {
-        if (collision.CompareTag("Wall"))
+        if (collision.CompareTag("Wall") || collision.CompareTag("Enemy"))
         {
+            // Tính điểm va chạm gần nhất giữa collider và vị trí viên đạn
+            Vector2 contactPoint = collision.ClosestPoint(transform.position);
+
+            // VFX tại đúng vị trí va chạm
+            if (hitEffect != null)
+            {
+                Instantiate(hitEffect, contactPoint, Quaternion.identity);
+            }
+
+            // Trả đạn về pool sau khi spawn VFX
             ReturnObject(transform.gameObject);
         }
     }

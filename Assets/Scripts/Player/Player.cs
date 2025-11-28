@@ -20,6 +20,9 @@ public class Player : Entity
     public float lastDashTime = -Mathf.Infinity; // Thời điểm dash lần cuối
     public float dashCooldown = 1f; // Thời gian hồi dash (giây)
 
+    [Header("VFX")]
+    public ParticleSystem dust;
+
     protected override void Awake()
     {
         base.Awake();
