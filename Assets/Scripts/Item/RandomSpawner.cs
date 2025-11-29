@@ -58,7 +58,7 @@ public class RandomSpawner : MonoBehaviour
             spawnPos = GetRandomPosition();
             // Kiểm tra xem tại vị trí đó có va chạm với Tường (Obstacle) không
             // 2f là bán kính kiểm tra, tùy chỉnh theo kích thước vật phẩm
-            if (!Physics2D.OverlapCircle(spawnPos, 2f, obstacleLayer)) 
+            if (!Physics2D.OverlapCircle(spawnPos, 3f, obstacleLayer)) 
             {
                 validPosition = true;
             }

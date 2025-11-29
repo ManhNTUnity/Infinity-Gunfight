@@ -22,14 +22,15 @@ public class Entity_Health : MonoBehaviour
         SetupHealth();
     }
 
+    private void Update()
+    {
+        UpdateHealthBar();
+        ColorChanger();
+    }
+
     protected virtual void SetupHealth()
     {
         currentHealth = 100f;
-        UpdateHealthBar();
-    }
-
-    private void Update()
-    {
         UpdateHealthBar();
     }
 
@@ -65,6 +66,28 @@ public class Entity_Health : MonoBehaviour
             return;
 
         healthBar.value = currentHealth / 100f;
+    }
+
+    protected void ColorChanger()
+    {
+        if (healthBar == null)
+            return;
+        Image fill = healthBar.fillRect.GetComponent<Image>();
+        if (fill != null)
+        {
+            if (currentHealth > 70)
+            {
+                fill.color = Color.green;
+            }
+            else if (currentHealth > 30)
+            {
+                fill.color = Color.yellow;
+            }
+            else
+            {
+                fill.color = Color.red;
+            }
+        }
     }
 
 

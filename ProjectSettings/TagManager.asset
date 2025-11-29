@@ -8,6 +8,7 @@ TagManager:
   - Enemy
   - PlayerBullet
   - Wall
+  - FxTemporaire
   layers:
   - Default
   - TransparentFX
@@ -59,6 +60,9 @@ TagManager:
     locked: 0
   - name: gun
     uniqueID: 3488083059
+    locked: 0
+  - name: pre_item
+    uniqueID: 1168318641
     locked: 0
   - name: Item
     uniqueID: 1118460497

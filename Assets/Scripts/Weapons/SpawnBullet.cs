@@ -1,11 +1,16 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using System.Threading;
 using UnityEngine;
 using UnityEngine.Windows;
 using UnityEngine.WSA;
 
 public class SpawnBullet : MonoBehaviour
 {
+    public Animator anim;
+    private Coroutine muzzleflashesCoroutine;
+    private float OnMuzzleFlashesDuration = 0.1f;
+    [Space]
     [SerializeField] public Transform positionSpawn;
     [SerializeField] private GameObject prefab;
     [SerializeField] public List<GameObject> pool;
@@ -14,7 +19,10 @@ public class SpawnBullet : MonoBehaviour
     public int bulletsCnt = 7; // Số đạn hiện tại
     [SerializeField] private int maxBullets = 7; // Số đạn tối đa
     [SerializeField] private float reloadTime = 2f; // Thời gian nạp đạn (2 giây)
-    
+    // Độ lệch (tính bằng độ). Ví dụ: 5 độ
+    public float spreadAngle = 5f;
+    public float randomSpread; 
+
     private bool isReloading = false; // Đang nạp đạn?
     private float reloadStartTime; // Thời điểm bắt đầu nạp
     
@@ -34,7 +42,8 @@ public class SpawnBullet : MonoBehaviour
         input = new InputSystem_Actions();
         input.Enable();
         pool = new List<GameObject>();
-        
+        anim = GetComponent<Animator>();
+
         // ✅ TẠO GAMEOBJECT CONTAINER ĐỂ CHỨA TẤT CẢ ĐẠN
         CreateBulletContainer();
 
@@ -64,8 +73,9 @@ public class SpawnBullet : MonoBehaviour
         {
             if (bulletsCnt > 0)
             {
+                AudioManager.instance.PlaySFX(0); // Phát âm thanh bắn đạn
                 ShotingBullet();
-
+                PlayMuzzleFlashes();
             }
             else
             {
@@ -135,11 +145,19 @@ public class SpawnBullet : MonoBehaviour
     public GameObject SpawnerPrefab()
     {
         GameObject bulletNew = GetObject();
+        if (bulletNew == null)
+        {
+            // Nếu không lấy được object từ pool và prefab null → không thể spawn
+            if (prefab == null) return null;
+            bulletNew = Instantiate(prefab);
+        }
+
         bulletNew.transform.position = positionSpawn.position;
         bulletNew.transform.rotation = positionSpawn.rotation;
         
         // ✅ ĐẶT PARENT LÀ BULLET CONTAINER
-        bulletNew.transform.SetParent(bulletContainer);
+        if (bulletContainer != null)
+            bulletNew.transform.SetParent(bulletContainer);
         
         var bulletScript = bulletNew.GetComponent<Bullet>();
         if (bulletScript != null)
@@ -181,24 +199,57 @@ public class SpawnBullet : MonoBehaviour
 
     public GameObject GetObject()
     {
-        if (pool.Count > 0)
+        // Dọn pool: loại bỏ các entry đã bị destroy/null
+        if (pool != null && pool.Count > 0)
         {
-            GameObject obj = pool[0];
-            pool.RemoveAt(0);
-            obj.SetActive(true);
-            return obj;
+            // Xóa các phần tử null trước
+            for (int i = pool.Count - 1; i >= 0; i--)
+            {
+                if (pool[i] == null)
+                {
+                    pool.RemoveAt(i);
+                }
+            }
+        }
+
+        if (pool != null && pool.Count > 0)
+        {
+            // Lấy phần tử đầu tiên còn hợp lệ
+            GameObject obj = null;
+            while (pool.Count > 0 && obj == null)
+            {
+                obj = pool[0];
+                pool.RemoveAt(0);
+                if (obj == null) { continue; }
+            }
+
+            if (obj != null)
+            {
+                obj.SetActive(true);
+                return obj;
+            }
         }
         
         // ✅ KHI TẠO MỚI CŨNG ĐẶT PARENT NGAY
+        if (prefab == null) return null;
         GameObject newBullet = Instantiate(prefab);
-        newBullet.transform.SetParent(bulletContainer);
+        if (bulletContainer != null)
+            newBullet.transform.SetParent(bulletContainer);
         return newBullet;
     }
 
     public void ReturnObject(GameObject obj)
     {
+        // Không thêm obj đã bị destroy
+        if (obj == null) return;
         obj.SetActive(false);
-        pool.Add(obj);
+        
+        if (pool == null) pool = new List<GameObject>();
+        // Tránh thêm trùng lặp
+        if (!pool.Contains(obj))
+        {
+            pool.Add(obj);
+        }
     }
     
     // ✅ THÊM PROPERTY ĐỂ CHECK TỪ BÊN NGOÀI
@@ -210,5 +261,24 @@ public class SpawnBullet : MonoBehaviour
         
         float elapsed = Time.time - reloadStartTime;
         return Mathf.Clamp01(elapsed / reloadTime);
+    }
+
+
+    public void PlayMuzzleFlashes()
+    {
+        if (muzzleflashesCoroutine != null)
+            StopCoroutine(muzzleflashesCoroutine);
+
+        muzzleflashesCoroutine = StartCoroutine(OnMuzzleFlashesCo());
+    }
+
+    private IEnumerator OnMuzzleFlashesCo()
+    {
+        anim.SetBool("shot", true);
+
+        yield return new WaitForSeconds(OnMuzzleFlashesDuration);
+
+        anim.SetBool("shot", false);
+
     }
 }

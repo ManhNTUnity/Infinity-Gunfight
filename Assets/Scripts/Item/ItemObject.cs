@@ -3,7 +3,6 @@ using UnityEngine;
 public class ItemObject : MonoBehaviour
 {
     private SpriteRenderer sp;
-
     [SerializeField] private ItemData itemData;
 
     void Start()
@@ -19,6 +18,7 @@ public class ItemObject : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        AudioManager.instance.PlaySFX(1);
         if (collision.CompareTag("Player"))
         {
             if (itemData.itemName == "Defence_item")

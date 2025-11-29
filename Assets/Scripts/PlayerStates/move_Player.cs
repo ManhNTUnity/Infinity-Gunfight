@@ -12,6 +12,7 @@ public class move_Player : PlayerState
     {
         base.Enter();
         player.dust.Play();
+        AudioManager.instance.PlaySFX(2);
     }
 
     public override void Update()
@@ -26,6 +27,7 @@ public class move_Player : PlayerState
     {
         base.Exit();
         player.dust.Stop();
+        AudioManager.instance.StopSFX(2);
     }
 }
     

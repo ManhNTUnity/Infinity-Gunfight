@@ -37,18 +37,17 @@ public class die_Player : PlayerState
     public override void Update()
     {
         base.Update();
-        
         // Kiểm tra đã qua 3 giây chưa
         if (Time.time >= deathTime + respawnDelay)
         {
             Respawn();
         }
     }
-    
+
     private void Respawn()
     {
         Debug.Log("Player respawning...");
-        
+        AudioManager.instance.PlaySFX(3); // Phát âm thanh respawn
         // 1️⃣ TELEPORT VỀ VỊ TRÍ (0, 0)
         player.transform.position = new Vector3(0, 0, player.transform.position.z);
         Debug.Log("Player teleported to (0, 0)");

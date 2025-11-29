@@ -77,7 +77,21 @@ public class Bullet : MonoBehaviour
             to = from + new Vector2(gunForward.x, gunForward.y);
         }
 
-        directionBullet = (to - from).normalized;
+        // Hướng cơ bản
+        Vector2 baseDir = (to - from).normalized;
+
+        // Thêm độ lệch ngẫu nhiên theo góc (spread)
+        float spreadAngle = spawnBullet != null ? spawnBullet.spreadAngle : 0f;
+        if (spreadAngle != 0f)
+        {
+            float randomAngle = Random.Range(-spreadAngle, spreadAngle);
+            // Xoay vector hướng theo góc ngẫu nhiên trên trục Z
+            baseDir = (Vector2)(Quaternion.AngleAxis(randomAngle, Vector3.forward) * baseDir);
+        }
+
+        directionBullet = baseDir.normalized;
+        
+        // ✅ XOAY SPRITE CỦA ĐẠN THEO HƯỚNG BAY
         RotateBulletSprite();
     }
 
