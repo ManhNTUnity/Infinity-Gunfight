@@ -129,7 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 104711094}
   - component: {fileID: 104711095}
-  m_Layer: 7
+  m_Layer: 5
   m_Name: Slider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -455,7 +455,7 @@ GameObject:
   - component: {fileID: 159633824}
   - component: {fileID: 159633826}
   - component: {fileID: 159633825}
-  m_Layer: 7
+  m_Layer: 5
   m_Name: Health
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -559,7 +559,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 176672192}
-  m_Layer: 7
+  m_Layer: 5
   m_Name: Fill Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -812,86 +812,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 271468905}
   m_CullTransparentMesh: 1
---- !u!1001 &304219212
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 336921839409538229, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 336921839409538229, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4052338095612612792, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 4.17
-      objectReference: {fileID: 0}
-    - target: {fileID: 4052338095612612792, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 5.69
-      objectReference: {fileID: 0}
-    - target: {fileID: 4052338095612612792, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.025207432
-      objectReference: {fileID: 0}
-    - target: {fileID: 4052338095612612792, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4052338095612612792, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4052338095612612792, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4052338095612612792, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4052338095612612792, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4052338095612612792, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4052338095612612792, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5092762556524019676, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
-      propertyPath: containerObj
-      value: 
-      objectReference: {fileID: 1656360172}
-    - target: {fileID: 5751642353362408330, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 1862722160}
-    - target: {fileID: 6628518205837823646, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
-      propertyPath: m_Name
-      value: Enemy (1)
-      objectReference: {fileID: 0}
-    - target: {fileID: 8335374059261960503, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
-      propertyPath: entityVFX
-      value: 
-      objectReference: {fileID: 773671759}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6628518205837823646, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 773671759}
-  m_SourcePrefab: {fileID: 100100000, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
 --- !u!1 &323775219
 GameObject:
   m_ObjectHideFlags: 0
@@ -968,11 +888,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 323775219}
   m_CullTransparentMesh: 1
---- !u!212 &402646151 stripped
-SpriteRenderer:
-  m_CorrespondingSourceObject: {fileID: 1460756584972925684, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
-  m_PrefabInstance: {fileID: 304219212}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &407648676
 GameObject:
   m_ObjectHideFlags: 0
@@ -1094,7 +1009,7 @@ GameObject:
   - component: {fileID: 448227027}
   - component: {fileID: 448227029}
   - component: {fileID: 448227028}
-  m_Layer: 7
+  m_Layer: 5
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6085,7 +6000,7 @@ GameObject:
   - component: {fileID: 536097491}
   - component: {fileID: 536097493}
   - component: {fileID: 536097492}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: Animator
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6357,7 +6272,7 @@ GameObject:
   - component: {fileID: 656258137}
   - component: {fileID: 656258136}
   - component: {fileID: 656258139}
-  m_Layer: 7
+  m_Layer: 5
   m_Name: HealthBar_UI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6705,28 +6620,6 @@ MonoBehaviour:
   enemyTag: Enemy
   rotateOffset: 0
   checkEnemy: {fileID: 2028197344}
-  npcController: {fileID: 0}
---- !u!1 &773671758 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6628518205837823646, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
-  m_PrefabInstance: {fileID: 304219212}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &773671759
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 773671758}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 130a4cce38366bd498b7129a972da9ea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  srBody: {fileID: 402646151}
-  srHead: {fileID: 941976352}
-  onDamageMaterial: {fileID: 2100000, guid: 8d73cb4504589d6488cd5f7436830570, type: 2}
-  onDamageVfxDuration: 0.2
 --- !u!1 &780009635
 GameObject:
   m_ObjectHideFlags: 0
@@ -6998,7 +6891,7 @@ GameObject:
   m_Component:
   - component: {fileID: 858717801}
   - component: {fileID: 858717802}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: BombSkill_Holder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7191,11 +7084,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!212 &941976352 stripped
-SpriteRenderer:
-  m_CorrespondingSourceObject: {fileID: 4676893641985292952, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
-  m_PrefabInstance: {fileID: 304219212}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &945956631
 GameObject:
   m_ObjectHideFlags: 0
@@ -7229,7 +7117,7 @@ RectTransform:
   m_Father: {fileID: 970161798}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0.099990845, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -7568,7 +7456,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!70 &986152675
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -7818,7 +7706,7 @@ GameObject:
   - component: {fileID: 1004336874}
   - component: {fileID: 1004336875}
   - component: {fileID: 1004336876}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: SpawnPostion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8174,7 +8062,7 @@ GameObject:
   - component: {fileID: 1134344617}
   - component: {fileID: 1134344618}
   - component: {fileID: 1134344619}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: Gun
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12744,7 +12632,7 @@ GameObject:
   - component: {fileID: 1862722163}
   - component: {fileID: 1862722164}
   - component: {fileID: 1862722165}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -13026,7 +12914,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1979060053}
   - component: {fileID: 1979060054}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: Shadown
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13324,7 +13212,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2028197344}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: CheckEnemyPos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13486,7 +13374,7 @@ GameObject:
   - component: {fileID: 2135246049}
   - component: {fileID: 2135246051}
   - component: {fileID: 2135246050}
-  m_Layer: 7
+  m_Layer: 5
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13561,10 +13449,6 @@ PrefabInstance:
     - target: {fileID: 2709274364507501276, guid: 40852a1613003d241a52c5e982146f1c, type: 3}
       propertyPath: m_Name
       value: Bomb
-      objectReference: {fileID: 0}
-    - target: {fileID: 2709274364507501276, guid: 40852a1613003d241a52c5e982146f1c, type: 3}
-      propertyPath: m_Layer
-      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 2709274364507501276, guid: 40852a1613003d241a52c5e982146f1c, type: 3}
       propertyPath: m_IsActive
@@ -13642,7 +13526,6 @@ SceneRoots:
   - {fileID: 1233595164}
   - {fileID: 1862722160}
   - {fileID: 986152679}
-  - {fileID: 304219212}
   - {fileID: 1002986735}
   - {fileID: 407648679}
   - {fileID: 135235128}

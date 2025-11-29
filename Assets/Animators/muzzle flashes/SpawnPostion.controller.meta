@@ -1,8 +1,15 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Animators/muzzle flashes/SpawnPostion.controller.meta
 guid: 24c91f3af88bb1f44aa30949117f7232
 NativeFormatImporter:
   externalObjects: {}
   mainObjectFileID: 9100000
+========
+guid: 6bf22bcc90b6a334cb269532b2b42770
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 7400000
+>>>>>>>> 33f3c28 (sound effect & huong dan):Assets/Animators/muzzle flashes/empty.anim.meta
   userData: 
   assetBundleName: 
   assetBundleVariant: 

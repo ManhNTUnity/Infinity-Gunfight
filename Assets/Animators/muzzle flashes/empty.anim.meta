@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Animators/muzzle flashes/empty.anim.meta
 guid: 6bf22bcc90b6a334cb269532b2b42770
+========
+guid: 5c08e5db633041b439cc7c9aa2d66997
+>>>>>>>> 33f3c28 (sound effect & huong dan):Assets/Animators/muzzle flashes/muzzle flashes.anim.meta
 NativeFormatImporter:
   externalObjects: {}
   mainObjectFileID: 7400000

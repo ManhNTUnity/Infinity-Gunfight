@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Animators/EnemyAnimator.controller.meta
 guid: 02afacce7366b9a458d8c4c4ab17f22c
+========
+guid: 24c91f3af88bb1f44aa30949117f7232
+>>>>>>>> 33f3c28 (sound effect & huong dan):Assets/Animators/muzzle flashes/SpawnPostion.controller.meta
 NativeFormatImporter:
   externalObjects: {}
   mainObjectFileID: 9100000
