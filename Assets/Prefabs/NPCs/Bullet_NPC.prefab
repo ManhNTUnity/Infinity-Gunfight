@@ -76,7 +76,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1089039829
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: -2966200626249415253, guid: 5546e25bd6d072b48af23d1415cf91c2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -106,6 +106,9 @@ MonoBehaviour:
   timeDelayShot: 2
   directionBullet: {x: 0, y: 0}
   spawnBullet: {fileID: 0}
+  isNPC: 0
+  npcTargetPosition: {x: 0, y: 0}
+  hitEffect: {fileID: 5256010638576052616, guid: 31639f70382bfa14384898c3380ca06f, type: 3}
   entityData: {fileID: 11400000, guid: 2e3ad54b29d3b974ca64d0eaff936e5e, type: 2}
 --- !u!70 &1089037339924331623
 CapsuleCollider2D:

@@ -174,7 +174,7 @@ public class SpawnBullet : MonoBehaviour
         
         bulletScript.spawnBullet = this;
         bulletScript.isNPC = true;
-        bulletScript.npcTargetPostion = targetPosition;
+        bulletScript.npcTargetPosition = targetPosition;
         bulletScript.InitDirection(targetPosition);
         return bulletNew;
     }
