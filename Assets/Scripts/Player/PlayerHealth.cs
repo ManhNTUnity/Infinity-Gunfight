@@ -1,10 +1,10 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class PlayerHealth : Entity_Health
 {
     static public PlayerHealth instance;
     [Header("Health regen")]
-    [SerializeField] private float regenInterval = 1;
+    [SerializeField] private float regenInterval = 1; // thời gian giữa các lần hồi máu
     protected override void Awake()
     {
         base.Awake();
@@ -20,7 +20,7 @@ public class PlayerHealth : Entity_Health
 
     public void BuffHealth()
     {
-        InvokeRepeating(nameof(RegenerateHealth), 0, regenInterval);  
+        InvokeRepeating(nameof(RegenerateHealth), 0, regenInterval);  // Bắt đầu hồi máu định kỳ
     }
 
     public void RegenerateHealth()
@@ -37,7 +37,9 @@ public class PlayerHealth : Entity_Health
         float newHealth = currentHealth + healAmount;
         float maxHealth = 100f;
 
-        currentHealth = Mathf.Min(newHealth, maxHealth);
+        currentHealth = Mathf.Min(newHealth, maxHealth); // Đảm bảo không vượt quá máu tối đa
         UpdateHealthBar();
+        if(currentHealth == maxHealth)
+            CancelInvoke("RegenerateHealth");
     }
 }

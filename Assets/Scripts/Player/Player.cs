@@ -18,7 +18,7 @@ public class Player : Entity
     public float moveSpeed = 5f;
 
     public float lastDashTime = -Mathf.Infinity; // Thời điểm dash lần cuối
-    public float dashCooldown = 1f; // Thời gian hồi dash (giây)
+    public float dashCooldown = 0.3f; // Thời gian hồi dash (giây)
 
     [Header("VFX")]
     public ParticleSystem dust;

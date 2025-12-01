@@ -19,7 +19,14 @@ public class dash_Player : PlayerState
     public override void Update()
     {
         base.Update();
-        player.SetVelocity(player.moveInput.x * dashSpeed, player.moveInput.y * dashSpeed);
+        if(player.moveInput.x == 0 && player.moveInput.y == 0)
+        {
+            player.SetVelocity(player.facingDir * dashSpeed, 0);
+        }
+        else
+        {
+            player.SetVelocity(player.moveInput.x * dashSpeed, player.moveInput.y * dashSpeed);
+        }
         if (timeInGame >= timeLasted + 0.3f)
         {
            stateMachine.ChangeState(player.idleState);

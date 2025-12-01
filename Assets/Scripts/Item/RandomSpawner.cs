@@ -1,4 +1,4 @@
-﻿using NUnit.Framework;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,8 +6,6 @@ public class RandomSpawner : MonoBehaviour
 {
     [Header("Spawn Settings")]
     public List<GameObject> spawnedItems = new List<GameObject>();
-    public BoxCollider2D spawnArea; // Kéo vùng giới hạn vào đây (dùng BoxCollider2D làm biên)
-    public LayerMask obstacleLayer; // Layer của tường/chướng ngại vật
     
     [Header("Spawn Configuration")]
     [SerializeField] private int initialItemCount = 3; // Số item ban đầu
@@ -18,98 +16,107 @@ public class RandomSpawner : MonoBehaviour
     public List<GameObject> activeItems = new List<GameObject>(); // Danh sách items hiện có
     public GameObject itemContainer;
 
-    void Start()
+    private List<Transform> spawnPoints = new List<Transform>(); // Các vị trí spawn
+    private float nextSpawnTime;
+
+    private void Start()
     {
-        // ✅ SPAWN 3 ITEMS BAN ĐẦU
+        // Load các vị trí spawn từ children của transform này
+        LoadSpawnPoints();
+
+        if (spawnPoints.Count == 0)
+        {
+            Debug.LogWarning("⚠️ No spawn points found! Add child GameObjects to define spawn locations.");
+            return;
+        }
+
+        if (spawnedItems.Count == 0)
+        {
+            Debug.LogWarning("⚠️ No items in spawnedItems list! Add item prefabs to spawn.");
+            return;
+        }
+
+        // Spawn số lượng item ban đầu
         for (int i = 0; i < initialItemCount; i++)
         {
-            SpawnItemSafe();
+            SpawnRandomItem();
         }
-        
-        // ✅ MỖI 3 GIÂY SPAWN THÊM 1 ITEM
-        InvokeRepeating(nameof(SpawnNewItem), spawnInterval, spawnInterval);
-        
-        // Kiểm tra và dọn dẹp items bị destroy mỗi 0.5 giây
-        InvokeRepeating(nameof(CleanupDestroyedItems), 0.5f, 0.5f);
+
+        // Thiết lập thời gian spawn tiếp theo
+        nextSpawnTime = Time.time + spawnInterval;
     }
 
-    void SpawnNewItem()
+    private void Update()
     {
-        // ✅ KIỂM TRA CHƯA ĐẠT TỐI ĐA THÌ MỚI SPAWN
-        if (activeItems.Count < maxItemsOnMap)
+        // Dọn dẹp danh sách activeItems (loại bỏ items đã bị destroy)
+        CleanUpActiveItems();
+
+        // Kiểm tra xem có đủ điều kiện spawn không
+        if (Time.time >= nextSpawnTime && activeItems.Count < maxItemsOnMap)
         {
-            SpawnItemSafe();
-        }
-        else
-        {
-            Debug.Log($"⚠️ Max items reached ({maxItemsOnMap}). Waiting for items to be collected...");
+            SpawnRandomItem();
+            nextSpawnTime = Time.time + spawnInterval;
         }
     }
 
-    void SpawnItemSafe()
+    private void LoadSpawnPoints()
     {
-        Vector2 spawnPos = Vector2.zero; // vị trí spawn tạm thời
-        bool validPosition = false; // cờ kiểm tra vị trí hợp lệ
-        int attempts = 0; // biến đếm số lần thử
+        spawnPoints.Clear();
 
-        // Thử tìm vị trí hợp lệ tối đa 30 lần để tránh treo game
-        while (!validPosition && attempts < 30)
+        // Lấy tất cả các transform con
+        foreach (Transform child in transform)
         {
-            spawnPos = GetRandomPosition();
-            // Kiểm tra xem tại vị trí đó có va chạm với Tường (Obstacle) không
-            // 2f là bán kính kiểm tra, tùy chỉnh theo kích thước vật phẩm
-            if (!Physics2D.OverlapCircle(spawnPos, 3f, obstacleLayer)) 
+            spawnPoints.Add(child);
+        }
+
+        Debug.Log($"✅ Loaded {spawnPoints.Count} spawn points.");
+    }
+
+    private void SpawnRandomItem()
+    {
+        if (spawnPoints.Count == 0 || spawnedItems.Count == 0)
+            return;
+
+        // Chọn ngẫu nhiên vị trí spawn
+        Transform randomSpawnPoint = spawnPoints[Random.Range(0, spawnPoints.Count)];
+
+        // Chọn ngẫu nhiên item prefab
+        GameObject randomItemPrefab = spawnedItems[Random.Range(0, spawnedItems.Count)];
+
+        // Spawn item
+        GameObject newItem = Instantiate(randomItemPrefab, randomSpawnPoint.position, Quaternion.identity);
+
+        // Đặt parent nếu có container
+        if (itemContainer != null)
+        {
+            newItem.transform.SetParent(itemContainer.transform);
+        }
+
+        // Thêm vào danh sách items đang active
+        activeItems.Add(newItem);
+
+        Debug.Log($"🎁 Spawned {randomItemPrefab.name} at {randomSpawnPoint.name}. Total items: {activeItems.Count}/{maxItemsOnMap}");
+    }
+
+    private void CleanUpActiveItems()
+    {
+        // Loại bỏ các items đã bị destroy (ví dụ khi Player nhặt)
+        for (int i = activeItems.Count - 1; i >= 0; i--)
+        {
+            if (activeItems[i] == null)
             {
-                validPosition = true;
+                activeItems.RemoveAt(i);
             }
-            attempts++;
-        }
-
-        if (validPosition)
-        {
-            // Chọn ngẫu nhiên item từ list
-            int randomIndex = Random.Range(0, spawnedItems.Count);
-            GameObject newItem = Instantiate(spawnedItems[randomIndex], spawnPos, Quaternion.identity);
-            
-            // Đặt parent vào container
-            if (itemContainer != null)
-            {
-                newItem.transform.SetParent(itemContainer.transform);
-            }
-            
-            // Thêm vào danh sách tracking
-            activeItems.Add(newItem);
-        }
-        else
-        {
-            Debug.LogWarning("⚠️ Không tìm được vị trí trống để spawn sau 30 lần thử!");
         }
     }
 
-    Vector2 GetRandomPosition()
+    // Optional: Vẽ gizmos để hiển thị spawn points trong editor
+    private void OnDrawGizmos()
     {
-        Bounds bounds = spawnArea.bounds;
-        float x = Random.Range(bounds.min.x, bounds.max.x); // Lấy vị trí x ngẫu nhiên trong vùng
-        float y = Random.Range(bounds.min.y, bounds.max.y); // Lấy vị trí y ngẫu nhiên trong vùng
-        return new Vector2(x, y);
-    }
-
-    void CleanupDestroyedItems()
-    {
-        // Xóa các items đã bị destroy khỏi danh sách
-        int beforeCount = activeItems.Count;
-        activeItems.RemoveAll(item => item == null);
-        
-        if (beforeCount != activeItems.Count)
+        Gizmos.color = Color.green;
+        foreach (Transform child in transform)
         {
-            Debug.Log($"🗑️ Cleaned up {beforeCount - activeItems.Count} destroyed items. Current: {activeItems.Count}/{maxItemsOnMap}");
+            Gizmos.DrawWireSphere(child.position, 0.3f);
         }
-    }
-    
-    private void OnDestroy()
-    {
-        // Hủy tất cả InvokeRepeating khi object bị destroy
-        CancelInvoke(nameof(SpawnNewItem));
-        CancelInvoke(nameof(CleanupDestroyedItems));
     }
 }

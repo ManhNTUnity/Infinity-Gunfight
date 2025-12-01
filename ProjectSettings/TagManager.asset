@@ -9,6 +9,7 @@ TagManager:
   - PlayerBullet
   - Wall
   - FxTemporaire
+  - Undefined
   layers:
   - Default
   - TransparentFX
@@ -19,7 +20,7 @@ TagManager:
   - Enemy
   - Player
   - Wall
-  - 
+  - inviroment
   - 
   - 
   - 
@@ -69,6 +70,9 @@ TagManager:
     locked: 0
   - name: UI_inGame
     uniqueID: 4073789903
+    locked: 0
+  - name: inviroment
+    uniqueID: 3522634293
     locked: 0
   m_RenderingLayers:
   - Default
