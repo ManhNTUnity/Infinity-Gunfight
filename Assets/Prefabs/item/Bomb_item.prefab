@@ -19837,7 +19837,7 @@ SpriteRenderer:
   m_SortingLayerID: -221177393
   m_SortingLayer: 8
   m_SortingOrder: 0
-  m_Sprite: {fileID: -5806436021909996587, guid: e3de3d887c23bf24a870a2b682ae7044, type: 3}
+  m_Sprite: {fileID: 8070230787666532381, guid: 7b10bc1c20487224293786341f6c30a6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -19897,4 +19897,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0592cec3751c9e439c07959ca5e5bb3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemData: {fileID: 11400000, guid: 861f68b0f517f2a4987bf6bfb403ba09, type: 2}
+  itemData: {fileID: 11400000, guid: c404c1cd74d6465469e3367ade813a38, type: 2}

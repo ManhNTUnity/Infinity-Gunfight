@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Bomb_item
   m_EditorClassIdentifier: 
   itemName: Bomb_item
-  itemIcon: {fileID: 1606563159, guid: 44598c3ae2f46924b99046f2f3300073, type: 3}
+  itemIcon: {fileID: 8070230787666532381, guid: 7b10bc1c20487224293786341f6c30a6, type: 3}

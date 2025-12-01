@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Defence_item
   m_EditorClassIdentifier: 
   itemName: Defence_item
-  itemIcon: {fileID: -5806436021909996587, guid: e3de3d887c23bf24a870a2b682ae7044, type: 3}
+  itemIcon: {fileID: 7334428869227227388, guid: bb087d2cce6c18d43bd5c978fcfb1ed2, type: 3}
