@@ -94,8 +94,6 @@ public class RandomSpawner : MonoBehaviour
 
         // Thêm vào danh sách items đang active
         activeItems.Add(newItem);
-
-        Debug.Log($"🎁 Spawned {randomItemPrefab.name} at {randomSpawnPoint.name}. Total items: {activeItems.Count}/{maxItemsOnMap}");
     }
 
     private void CleanUpActiveItems()

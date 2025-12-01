@@ -1,10 +1,12 @@
 ﻿using UnityEngine;
+using UnityEngine.UI;
 
 public class PlayerHealth : Entity_Health
 {
     static public PlayerHealth instance;
     [Header("Health regen")]
     [SerializeField] private float regenInterval = 1; // thời gian giữa các lần hồi máu
+    
     protected override void Awake()
     {
         base.Awake();
@@ -16,6 +18,12 @@ public class PlayerHealth : Entity_Health
         {
             Destroy(gameObject);
         }
+    }
+
+    protected override void Update()
+    {
+        base.Update();
+        ColorChanger();
     }
 
     public void BuffHealth()
@@ -41,5 +49,30 @@ public class PlayerHealth : Entity_Health
         UpdateHealthBar();
         if(currentHealth == maxHealth)
             CancelInvoke("RegenerateHealth");
+    }
+
+    public void ColorChanger()
+    {
+        Slider healthBar = GetComponentInChildren<Slider>();
+        if (healthBar == null)
+            return;
+
+        Image fill = healthBar.fillRect.GetComponent<Image>();
+
+        if (fill != null)
+        {
+            if (currentHealth > 70)
+            {
+                fill.color = Color.green;
+            }
+            else if (currentHealth > 30)
+            {
+                fill.color = Color.yellow;
+            }
+            else
+            {
+                fill.color = Color.red;
+            }
+        }
     }
 }

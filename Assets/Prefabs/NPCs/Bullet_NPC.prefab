@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6192335575834723992}
   - component: {fileID: 5438668386292066426}
   - component: {fileID: -2611785163427594591}
-  - component: {fileID: 1089037339924331623}
+  - component: {fileID: 5851525456866129957}
   m_Layer: 0
   m_Name: Bullet_NPC
   m_TagString: Undefined
@@ -78,7 +78,7 @@ SpriteRenderer:
   m_SortingLayerID: 1089039829
   m_SortingLayer: 4
   m_SortingOrder: 0
-  m_Sprite: {fileID: -2966200626249415253, guid: 5546e25bd6d072b48af23d1415cf91c2, type: 3}
+  m_Sprite: {fileID: -6270953770400647376, guid: a17a589bfcc35de468167567d643d08d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -110,8 +110,8 @@ MonoBehaviour:
   npcTargetPosition: {x: 0, y: 0}
   hitEffect: {fileID: 5256010638576052616, guid: 31639f70382bfa14384898c3380ca06f, type: 3}
   entityData: {fileID: 11400000, guid: 2e3ad54b29d3b974ca64d0eaff936e5e, type: 2}
---- !u!70 &1089037339924331623
-CapsuleCollider2D:
+--- !u!61 &5851525456866129957
+BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -140,10 +140,19 @@ CapsuleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Size: {x: 2.49, y: 1.44}
-  m_Direction: 0
+  m_Offset: {x: 0.11536661, y: -0.002563715}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 2.51, y: 1.44}
+    newSize: {x: 1.27, y: 1.23}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1.1620016, y: 0.24531412}
+  m_EdgeRadius: 0
