@@ -1,68 +1,50 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
-using TMPro; // Nếu dùng TextMeshPro
+using TMPro;
+using System.Collections.Generic;
 
 public class UI_inGame : MonoBehaviour
 {
     [SerializeField] private Slider slider;
     private Entity_Health playerHealth;
     public Player player;
-    
+
     [Header("UI Gun Display")]
-    public GameObject gun_UI;    // UI hiển thị icon gun
-    public TextMeshProUGUI gun_Text; // Text hiển thị số đạn (hoặc dùng Text nếu không dùng TMP)
+    public GameObject gun_UI;
+    public TextMeshProUGUI gun_Text;
+
     [Header("UI Bomb Display")]
-    public GameObject bomb_UI;   // UI hiển thị icon bomb
-    public TextMeshProUGUI bomb_Text; // Text hiển thị số bomb (nếu cần)
+    public GameObject bomb_UI;
+    public TextMeshProUGUI bomb_Text;
 
     [Header("Player Weapon References")]
-    private GameObject playerGun;   // Gun thực tế của Player
-    private GameObject playerBomb;  // Bomb thực tế của Player
-    private SpawnBullet spawnBullet; // Component quản lý đạn
-    
-    void Start()
+    private GameObject playerGun;
+    private GameObject playerBomb;
+    private SpawnBullet spawnBullet;
+
+    [Header("Armor")]
+    public List<Image> amorImages;
+
+    private void Start()
     {
-        // Tìm Player và lấy Entity_Health component
         if (player != null)
         {
             playerHealth = player.GetComponent<Entity_Health>();
-            
-            // Tìm Gun và Bomb thực tế từ Player
+
             Transform gunTransform = player.transform.Find("Gun");
             if (gunTransform != null)
             {
                 playerGun = gunTransform.gameObject;
-                
-                // Tìm SpawnBullet component trong Gun
                 spawnBullet = gunTransform.GetComponent<SpawnBullet>();
                 if (spawnBullet == null)
-                {
-                    // Thử tìm trong children
                     spawnBullet = gunTransform.GetComponentInChildren<SpawnBullet>();
-                }
-                
             }
-            else
-            {
-                Debug.LogWarning("⚠️ Gun object not found under Player!");
-            }
-            
+
             Transform bombTransform = player.transform.Find("Bomb");
             if (bombTransform != null)
-            {
                 playerBomb = bombTransform.gameObject;
-            }
-            else
-            {
-                Debug.LogWarning("⚠️ Bomb object not found under Player!");
-            }
         }
-        else
-        {
-            Debug.LogError("Player not found in scene!");
-        }
-        
-        // Khởi tạo slider
+
         if (slider != null)
         {
             slider.minValue = 0f;
@@ -73,70 +55,65 @@ public class UI_inGame : MonoBehaviour
 
     private void Update()
     {
-        // Cập nhật slider mỗi frame theo HP của Player
-        if (playerHealth != null && slider != null)
-        {
-            // Lấy HP percent từ Entity_Health
-            float healthPercent = playerHealth.GetHealthPercent();
-            
-            // Cập nhật slider (0-1 → 0-100)
-            slider.value = healthPercent * 100f;
-        }
-        
-        // ✅ ĐỒNG BỘ UI VỚI TRẠNG THÁI WEAPON CỦA PLAYER
+        UpdateHealth();
+        UpdateArmor();
         SyncWeaponUI();
-        
         UpdateAmmoText();
         UpdateBombText();
     }
-    
-    private void SyncWeaponUI()
+
+    private void UpdateHealth()
     {
-        // Nếu Player Gun đang active → Gun UI cũng active
-        if (playerGun != null && gun_UI != null)
+        if (playerHealth == null || slider == null) return;
+        slider.value = playerHealth.GetHealthPercent() * 100f;
+    }
+
+    private void UpdateArmor()
+    {
+        if (PlayerStat.instance == null || amorImages == null || amorImages.Count == 0)
+            return;
+
+        int armorSegments = Mathf.Clamp(Mathf.FloorToInt(PlayerStat.instance.maxAmor.GetValue() / 10f), 0, amorImages.Count);
+
+        for (int i = amorImages.Count - 1; i >= 0 ; i--)
         {
-            gun_UI.SetActive(playerGun.activeSelf);
-        }
-        
-        // Nếu Player Bomb đang active → Bomb UI cũng active
-        if (playerBomb != null && bomb_UI != null)
-        {
-            bomb_UI.SetActive(playerBomb.activeSelf);
+            if (amorImages[i] != null)
+                amorImages[i].enabled = i < armorSegments;
         }
     }
-    
+
+    private void SyncWeaponUI()
+    {
+        if (gun_UI != null && playerGun != null)
+            gun_UI.SetActive(playerGun.activeSelf);
+
+        if (bomb_UI != null && playerBomb != null)
+            bomb_UI.SetActive(playerBomb.activeSelf);
+    }
+
     private void UpdateAmmoText()
     {
-        // Chỉ cập nhật khi có SpawnBullet và gun_Text
-        if (spawnBullet != null && gun_Text != null)
+        if (gun_Text == null) return;
+        if (spawnBullet == null)
         {
-            if (spawnBullet.IsReloading)
-            {
-                gun_Text.text = "RELOADING";
-            }
-            else
-            {
-                gun_Text.text = $"{spawnBullet.bulletsCnt}/∞";
-            }
+            gun_Text.text = "--/--";
+            return;
         }
-        else
-        {
-            Debug.LogWarning("⚠️ SpawnBullet component or gun_Text is missing!");
-        }
+
+        gun_Text.text = spawnBullet.IsReloading
+            ? "RELOADING"
+            : $"{spawnBullet.bulletsCnt}/∞";
     }
 
     private void UpdateBombText()
     {
-        // Chỉ cập nhật khi có Bomb_Text
-        if (bomb_Text != null)
+        if (bomb_Text == null) return;
+        if (PlayerStat.instance == null)
         {
-            bomb_Text.text =  $"{PlayerStat.instance.CntBomb.GetValue()}/∞";
+            bomb_Text.text = "--";
+            return;
         }
-        else
-        {
-            Debug.LogWarning("⚠️ SpawnBullet component or gun_Text is missing!");
-        }
+
+        bomb_Text.text = $"{PlayerStat.instance.CntBomb.GetValue()}/∞";
     }
-
-
 }
