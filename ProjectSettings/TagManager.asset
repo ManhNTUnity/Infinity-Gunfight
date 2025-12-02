@@ -10,6 +10,7 @@ TagManager:
   - Wall
   - FxTemporaire
   - Undefined
+  - EnemyBullet
   layers:
   - Default
   - TransparentFX
