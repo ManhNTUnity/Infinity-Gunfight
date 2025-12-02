@@ -7,7 +7,10 @@ public class PlayerHealth : Entity_Health
 
     [Header("Health regen")]
     [SerializeField] private float regenInterval = 1; // thời gian giữa các lần hồi máu
-    
+    // số lần hồi máu
+    public int regenTickMax = 5;
+    public int currentRegenTicks = 0;
+
     protected override void Awake()
     {
         base.Awake();
@@ -29,11 +32,19 @@ public class PlayerHealth : Entity_Health
 
     public void BuffHealth()
     {
+        CancelInvoke(nameof(RegenerateHealth));
+        currentRegenTicks = 0;
         InvokeRepeating(nameof(RegenerateHealth), 0, regenInterval);  // Bắt đầu hồi máu định kỳ
     }
 
     public void RegenerateHealth()
     {
+        if (isDead || currentHealth >= 100f || currentRegenTicks >= regenTickMax) // Kiểm tra trước khi hồi máu
+        {
+            CancelInvoke(nameof(RegenerateHealth));
+            return;
+        }
+        currentRegenTicks++;
         float regenAmount = 20f;
         IncreaseHealth(regenAmount);
     }
@@ -48,8 +59,11 @@ public class PlayerHealth : Entity_Health
 
         currentHealth = Mathf.Min(newHealth, maxHealth); // Đảm bảo không vượt quá máu tối đa
         UpdateHealthBar();
-        if(currentHealth == maxHealth)
+        if(currentHealth >= maxHealth)
+        {
+            currentRegenTicks = 0;
             CancelInvoke("RegenerateHealth");
+        }
     }
 
     public void ColorChanger()
@@ -91,5 +105,5 @@ public class PlayerHealth : Entity_Health
             }
         }
     }
-
+    
 }

@@ -9,8 +9,7 @@ public class Bullet : MonoBehaviour
 
     public Vector2 directionBullet;
     public SpawnBullet spawnBullet;
-    private RotationEntity rotationEntity;
-    private Player player;
+    public RotationEntity rotationEntity;
 
     [Header("NPC Settings")]
     public bool isNPC;
@@ -24,7 +23,6 @@ public class Bullet : MonoBehaviour
     {
         spawnBullet = FindAnyObjectByType<SpawnBullet>();
         rotationEntity = FindAnyObjectByType<RotationEntity>();
-        player = FindAnyObjectByType<Player>();
     }
 
 
@@ -48,7 +46,7 @@ public class Bullet : MonoBehaviour
     }
 
 
-    public void InitDirection()
+    public virtual void InitDirection()
     {
         Vector3 spawnPos = spawnBullet.positionSpawn.position;
         Vector2 from = new Vector2(spawnPos.x, spawnPos.y);
@@ -58,18 +56,6 @@ public class Bullet : MonoBehaviour
         {
             Transform nearestEnemy = rotationEntity.nearestEnemy;
             to = new Vector2(nearestEnemy.position.x, nearestEnemy.position.y);
-        }
-        else if (player != null)
-        {
-            if (player.facingDir == 1)
-                to = from + Vector2.right;
-            else if (player.facingDir == -1)
-                to = from + Vector2.left;
-            else
-            {
-                Vector3 gunForward = spawnBullet.positionSpawn.right;
-                to = from + new Vector2(gunForward.x, gunForward.y);
-            }
         }
         else
         {
@@ -104,7 +90,7 @@ public class Bullet : MonoBehaviour
     }
 
 
-    private void RotateBulletSprite()
+    public void RotateBulletSprite()
     {
         float angle = Mathf.Atan2(directionBullet.y, directionBullet.x) * Mathf.Rad2Deg;
         transform.rotation = Quaternion.Euler(0f, 0f, angle);

@@ -17,16 +17,15 @@ public class SpawnBullet : MonoBehaviour
     
     [Header("Ammo Settings")]
     public int bulletsCnt = 7; // Số đạn hiện tại
-    [SerializeField] private int maxBullets = 7; // Số đạn tối đa
+    [SerializeField] public int maxBullets = 7; // Số đạn tối đa
     [SerializeField] private float reloadTime = 2f; // Thời gian nạp đạn (2 giây)
-    // Độ lệch (tính bằng độ). Ví dụ: 5 độ
-    public float spreadAngle = 5f;
-    public float randomSpread; 
 
-    private bool isReloading = false; // Đang nạp đạn?
+    public float spreadAngle = 5f;
+    public float randomSpread;
+
+    public bool isReloading = false; // Đang nạp đạn?
     private float reloadStartTime; // Thời điểm bắt đầu nạp
     
-    public InputSystem_Actions input;
     
     // ✅ CONTAINER CHO TẤT CẢ CÁC VIÊN ĐẠN
     private Transform bulletContainer;
@@ -37,10 +36,9 @@ public class SpawnBullet : MonoBehaviour
     [SerializeField] private float recoilForce = 2f; // Lực giật lùi
     private Rigidbody2D playerRb; // RigidBody của Player để áp lực giật
 
-    public void Awake()
+    public virtual void Awake()
     {
-        input = new InputSystem_Actions();
-        input.Enable();
+        
         pool = new List<GameObject>();
         anim = GetComponent<Animator>();
 
@@ -56,9 +54,8 @@ public class SpawnBullet : MonoBehaviour
         bulletContainer = containerObj.transform;
     }
 
-    public void Update()
+    public virtual void Update()
     {
-        CanReload();
         if (isReloading)
         {
             // Đang nạp đạn, đợi đủ 2 giây
@@ -69,35 +66,12 @@ public class SpawnBullet : MonoBehaviour
             return; // Không thể bắn khi đang reload
         }
         
-        if (input.Player.Attack.WasPressedThisFrame())
-        {
-            if (bulletsCnt > 0)
-            {
-                AudioManager.instance.PlaySFX(0); // Phát âm thanh bắn đạn
-                ShotingBullet();
-                PlayMuzzleFlashes();
-            }
-            else
-            {
-                // Hết đạn nhưng chưa reload → Bắt đầu reload
-                if (!isReloading)
-                {
-                    StartReload();
-                }
-            }
-        }
-    }
-
-    private void CanReload()
-    {
-        if (input.Player.ReloadBullet.WasCompletedThisFrame() && bulletsCnt != maxBullets)
-        {
-            StartReload();
-        }
+        
     }
 
 
-    private void ShotingBullet()
+
+    public virtual void ShotingBullet()
     {
         // Spawn bullet và lấy hướng bắn để tính recoil
         GameObject bulletGo = SpawnerPrefab();
@@ -128,7 +102,7 @@ public class SpawnBullet : MonoBehaviour
         }
     }
 
-    private void StartReload()
+    public virtual void StartReload()
     {
         isReloading = true;
         reloadStartTime = Time.time;
@@ -147,7 +121,6 @@ public class SpawnBullet : MonoBehaviour
         GameObject bulletNew = GetObject();
         if (bulletNew == null)
         {
-            // Nếu không lấy được object từ pool và prefab null → không thể spawn
             if (prefab == null) return null;
             bulletNew = Instantiate(prefab);
         }
@@ -161,7 +134,11 @@ public class SpawnBullet : MonoBehaviour
         
         var bulletScript = bulletNew.GetComponent<Bullet>();
         if (bulletScript != null)
+        {
+            // ✅ GÁN spawnBullet ĐÚNG = SCRIPT ĐANG SPAWN
+            bulletScript.spawnBullet = this;
             bulletScript.InitDirection();
+        }
         return bulletNew;
     }
 
