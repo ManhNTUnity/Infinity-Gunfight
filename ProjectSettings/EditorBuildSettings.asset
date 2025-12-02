@@ -11,6 +11,24 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Tutorial.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/Scenes/ChoseMapScreen.unity
+    guid: 88cb89c40f70469449f914f16f0f7a73
+  - enabled: 1
+    path: Assets/Scenes/City.unity
+    guid: 2ab3911f8dbdaf44a9abb88033c26411
+  - enabled: 1
+    path: Assets/Scenes/NpcScene.unity
+    guid: db6176745cc9b8e44a2821cdf7c6d9a0
+  - enabled: 1
+    path: Assets/Scenes/Shop.unity
+    guid: e7b38cf4074774846b5aa0b4cb74d504
+  - enabled: 1
+    path: Assets/Scenes/Villages.unity
+    guid: 47f7aae5e1145ff42847390e21074bd5
+  - enabled: 1
+    path: Assets/Scenes/Volcano.unity
+    guid: e4484ef2c881d8747a6fd897ffd4bd3a
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
