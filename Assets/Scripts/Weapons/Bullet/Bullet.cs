@@ -120,7 +120,7 @@ public class Bullet : MonoBehaviour
 
     public virtual void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("Wall") || collision.CompareTag("Enemy"))
+        if (collision.CompareTag("Wall") )
         {
             Vector2 contactPoint = collision.ClosestPoint(transform.position);
 

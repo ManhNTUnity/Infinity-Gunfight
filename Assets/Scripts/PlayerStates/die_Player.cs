@@ -49,7 +49,7 @@ public class die_Player : PlayerState
         Debug.Log("Player respawning...");
         AudioManager.instance.PlaySFX(3); // Phát âm thanh respawn
         // 1️⃣ TELEPORT VỀ VỊ TRÍ (0, 0)
-        player.transform.position = new Vector3(0, 0, player.transform.position.z);
+        player.transform.position = player.respawnPoint.position;
         Debug.Log("Player teleported to (0, 0)");
         
         // 2️⃣ HỒI LẠI 100 MÁU

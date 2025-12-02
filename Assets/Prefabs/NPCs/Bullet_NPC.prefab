@@ -10,11 +10,11 @@ GameObject:
   m_Component:
   - component: {fileID: 6192335575834723992}
   - component: {fileID: 5438668386292066426}
-  - component: {fileID: -2611785163427594591}
   - component: {fileID: 5851525456866129957}
+  - component: {fileID: -280869757569075959}
   m_Layer: 0
   m_Name: Bullet_NPC
-  m_TagString: Undefined
+  m_TagString: EnemyBullet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -89,27 +89,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &-2611785163427594591
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 410722773607822685}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e7779dacb074c374dafbf165c02d0124, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  speed: 20
-  damage: 1
-  timeDelayShot: 2
-  directionBullet: {x: 0, y: 0}
-  spawnBullet: {fileID: 0}
-  isNPC: 0
-  npcTargetPosition: {x: 0, y: 0}
-  hitEffect: {fileID: 5256010638576052616, guid: 31639f70382bfa14384898c3380ca06f, type: 3}
-  entityData: {fileID: 11400000, guid: 2e3ad54b29d3b974ca64d0eaff936e5e, type: 2}
 --- !u!61 &5851525456866129957
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -140,7 +119,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -156,3 +135,24 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.1620016, y: 0.24531412}
   m_EdgeRadius: 0
+--- !u!114 &-280869757569075959
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 410722773607822685}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05ffd5fca7b36b74cab59df23d30ead2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  speed: 20
+  damage: 1
+  timeDelayShot: 2
+  directionBullet: {x: 0, y: 0}
+  spawnBullet: {fileID: 0}
+  isNPC: 0
+  npcTargetPosition: {x: 0, y: 0}
+  hitEffect: {fileID: 5256010638576052616, guid: 31639f70382bfa14384898c3380ca06f, type: 3}
+  entityData: {fileID: 11400000, guid: 6f9e5b932519dc3499df180bf71818e0, type: 2}

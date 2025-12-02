@@ -20,6 +20,15 @@ public class Bullet_Player : Bullet
     public override void OnTriggerEnter2D(Collider2D collision)
     {
         base.OnTriggerEnter2D(collision);
+        if (collision.CompareTag("Enemy"))
+        {
+            Vector2 contactPoint = collision.ClosestPoint(transform.position);
+
+            if (hitEffect != null)
+                Instantiate(hitEffect, contactPoint, Quaternion.identity);
+
+            ReturnObject(gameObject);
+        }
     }
 
 }

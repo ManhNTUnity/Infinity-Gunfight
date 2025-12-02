@@ -23,6 +23,9 @@ public class Player : Entity
     [Header("VFX")]
     public ParticleSystem dust;
 
+    [Header("Position Respawn")]
+    public Transform respawnPoint;
+
     protected override void Awake()
     {
         base.Awake();

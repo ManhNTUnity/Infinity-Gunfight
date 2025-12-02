@@ -4,6 +4,7 @@ using UnityEngine.UI;
 public class PlayerHealth : Entity_Health
 {
     static public PlayerHealth instance;
+
     [Header("Health regen")]
     [SerializeField] private float regenInterval = 1; // thời gian giữa các lần hồi máu
     
@@ -75,4 +76,20 @@ public class PlayerHealth : Entity_Health
             }
         }
     }
+
+    // lOGIC nhận sát thương từ đạn địch
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("EnemyBullet"))
+        {
+            Bullet_Enemy enemyBullet = collision.GetComponent<Bullet_Enemy>();
+            int damage = Mathf.RoundToInt(enemyBullet.damage);
+            if (enemyBullet != null)
+            {
+                ReduceHealth(PlayerStat.instance.GetDamageBullet(damage));
+                Destroy(collision.gameObject);
+            }
+        }
+    }
+
 }
