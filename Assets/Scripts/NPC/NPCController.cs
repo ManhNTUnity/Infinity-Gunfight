@@ -91,7 +91,6 @@ namespace NPC
             {
                 new MoveToWaypoint(this),
                 new WaitNode(1f),
-                new NextWaypoint(this)
             });
 
             // Root

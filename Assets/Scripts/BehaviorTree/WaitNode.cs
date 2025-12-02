@@ -6,7 +6,6 @@ namespace BehaviorTree
     {
         private float waitTime;
         private float startTime;
-        private bool started;
 
         public WaitNode(float waitTime)
         {
@@ -15,23 +14,17 @@ namespace BehaviorTree
 
         public override NodeState Tick()
         {
-            if (!started)
+            if (_state != NodeState.Running)
             {
-                started = true;
                 startTime = Time.time;
+                _state = NodeState.Running; 
             }
 
-            if (Time.time - startTime >= waitTime)
-            {
-                started = false;
-                _state = NodeState.Success;
-            }
-            else
-            {
-                _state = NodeState.Running;
-            }
+            if (!(Time.time - startTime >= waitTime)) return _state;
+            
+            _state = NodeState.Ready; 
+            return NodeState.Success;
 
-            return _state;
         }
     }
 }

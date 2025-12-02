@@ -14,10 +14,11 @@ namespace BehaviorTree
 
         public override NodeState Tick()
         {
-            float distance = Vector2.Distance(npc.transform.position, npc.CurrentWaypoint);
+            var distance = Vector2.Distance(npc.transform.position, npc.CurrentWaypoint);
 
             if (distance < 0.5f)
             {
+                npc.NextWaypoint();
                 return NodeState.Success;
             }
 

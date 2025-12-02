@@ -1,6 +1,6 @@
 namespace BehaviorTree
 {
-    public enum NodeState { Success, Failure, Running }
+    public enum NodeState { Success, Failure, Running, Ready }
 
     public abstract class Node
     {
