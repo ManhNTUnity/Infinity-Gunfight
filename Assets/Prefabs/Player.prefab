@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 640641064471507779}
   - component: {fileID: 2533770150572654722}
   - component: {fileID: 3426890726598454380}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Point (8)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -86,7 +86,7 @@ GameObject:
   - component: {fileID: 3826145095322898560}
   - component: {fileID: 2358744683833087768}
   - component: {fileID: 1100707232163047709}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -161,7 +161,7 @@ GameObject:
   - component: {fileID: 4785343627439398687}
   - component: {fileID: 1248790676787964371}
   - component: {fileID: 1552742363137543162}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Point (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -235,7 +235,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3210426429014910292}
   - component: {fileID: 7895278182517666505}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: BombSkill_Holder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -284,7 +284,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2467755793175729552}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Fill Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -322,7 +322,7 @@ GameObject:
   - component: {fileID: 5909062438147419643}
   - component: {fileID: 5486968897546726544}
   - component: {fileID: 4944650515088035503}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Amor_bar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -407,7 +407,7 @@ GameObject:
   - component: {fileID: 6074454552329553774}
   - component: {fileID: 9212393917889924789}
   - component: {fileID: 5535900599677904448}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Health
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -482,7 +482,7 @@ GameObject:
   - component: {fileID: 9021980897432560731}
   - component: {fileID: 9094236830111725758}
   - component: {fileID: 7775006486159793967}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Animator
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -567,9 +567,9 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 494922997
-  m_SortingLayer: 2
-  m_SortingOrder: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 3
   m_Sprite: {fileID: -3561858456799500357, guid: 7ea55b1db22170f42880cccaa127ea00, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -592,7 +592,7 @@ GameObject:
   - component: {fileID: 3709964381422537117}
   - component: {fileID: 7825631857611726256}
   - component: {fileID: 4018981490381175579}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Point (7)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -667,7 +667,7 @@ GameObject:
   - component: {fileID: 9009380000232849773}
   - component: {fileID: 8980390941482946157}
   - component: {fileID: 7711931494017799409}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Point (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -805,9 +805,9 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 1089039829
-  m_SortingLayer: 4
-  m_SortingOrder: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 4
   m_Sprite: {fileID: -4330178988378108865, guid: 1dd79d90ce15cf54ebc255afdd76c1a0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -856,7 +856,7 @@ GameObject:
   - component: {fileID: 7911494183000561676}
   - component: {fileID: 6033175412036942188}
   - component: {fileID: 4745064141241613245}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -906,6 +906,7 @@ MonoBehaviour:
   lastDashTime: -Infinity
   dashCooldown: 1
   dust: {fileID: 1939317064980662247}
+  respawnPoint: {fileID: 0}
 --- !u!50 &8853079121792006335
 Rigidbody2D:
   serializedVersion: 5
@@ -982,9 +983,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49824605519ef6542829081ca513c52c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  healthBar: {fileID: 1780536158441764066}
   currentHealth: 0
   entityVFX: {fileID: 4745064141241613245}
   regenInterval: 1
+  regenTickMax: 5
+  currentRegenTicks: 0
 --- !u!114 &6033175412036942188
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1034,7 +1038,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2755320834841018858}
   - component: {fileID: 1780536158441764066}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Slider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1124,7 +1128,7 @@ GameObject:
   - component: {fileID: 4036011815857153043}
   - component: {fileID: 4415658148776463856}
   - component: {fileID: 4690256482336773670}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Point (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1197,7 +1201,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4980081741312473989}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: CheckEnemyPos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1232,7 +1236,7 @@ GameObject:
   - component: {fileID: 1111124186456216084}
   - component: {fileID: 218813210825896843}
   - component: {fileID: 7260993453852214381}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: HealthBar_UI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1345,11 +1349,11 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1325048090960738848}
-  - component: {fileID: 5784580809384841319}
   - component: {fileID: 1378292600311796399}
   - component: {fileID: 2427314645895941749}
-  m_Layer: 0
-  m_Name: SpawnPostion
+  - component: {fileID: 230505201723124521}
+  m_Layer: 7
+  m_Name: SpawnPostionPlayer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1370,29 +1374,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8423940863209056107}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 31.193}
---- !u!114 &5784580809384841319
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5930351335271970878}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 862082104a65cd34f9d137720526d321, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  anim: {fileID: 0}
-  positionSpawn: {fileID: 1325048090960738848}
-  prefab: {fileID: 410722773607822685, guid: e4ddf0518f9addb418d231834256b2c6, type: 3}
-  pool: []
-  bulletsCnt: 15
-  maxBullets: 15
-  reloadTime: 2
-  spreadAngle: 5
-  randomSpread: 0
-  containerObj: {fileID: 0}
-  recoilForce: 2
 --- !u!95 &1378292600311796399
 Animator:
   serializedVersion: 7
@@ -1456,9 +1437,9 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 1118460497
-  m_SortingLayer: 7
-  m_SortingOrder: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 10
   m_Sprite: {fileID: 21300000, guid: 4262847956a2aa341a56a8b71fe6a536, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -1470,6 +1451,30 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &230505201723124521
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5930351335271970878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d55983e38e98c41bb0d02ca8d8b4a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  anim: {fileID: 0}
+  positionSpawn: {fileID: 1325048090960738848}
+  prefab: {fileID: 410722773607822685, guid: e4ddf0518f9addb418d231834256b2c6, type: 3}
+  pool: []
+  bulletsCnt: 15
+  maxBullets: 15
+  reloadTime: 2
+  spreadAngle: 5
+  randomSpread: 0
+  isReloading: 0
+  containerObj: {fileID: 0}
+  recoilForce: 2
 --- !u!1 &6231516880332094208
 GameObject:
   m_ObjectHideFlags: 0
@@ -1480,7 +1485,7 @@ GameObject:
   m_Component:
   - component: {fileID: 416428500827202262}
   - component: {fileID: 7097993516235196244}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Shadown
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1543,11 +1548,11 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -1659542093
-  m_SortingLayer: 1
-  m_SortingOrder: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 2
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 0, g: 0, b: 0, a: 0.41568628}
+  m_Color: {r: 0, g: 0, b: 0, a: 0.5294118}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -1568,7 +1573,7 @@ GameObject:
   - component: {fileID: 5757316749038547408}
   - component: {fileID: 6094546745085445307}
   - component: {fileID: 1154433248252455629}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Point (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1643,7 +1648,7 @@ GameObject:
   - component: {fileID: 2625701352439209560}
   - component: {fileID: 4115768779337453734}
   - component: {fileID: 2319405439919108277}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Point (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1718,7 +1723,7 @@ GameObject:
   - component: {fileID: 5290076418391672377}
   - component: {fileID: 2183948045201412532}
   - component: {fileID: 743677097141273820}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Point (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1793,7 +1798,7 @@ GameObject:
   - component: {fileID: 5790680340290139352}
   - component: {fileID: 2181661092429488079}
   - component: {fileID: 6299857040360262296}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1868,7 +1873,7 @@ GameObject:
   - component: {fileID: 4776281403222118257}
   - component: {fileID: 5653763047020244068}
   - component: {fileID: 5298118501924002994}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Point
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1943,7 +1948,7 @@ GameObject:
   - component: {fileID: 5895035677138256302}
   - component: {fileID: 4239402560253261500}
   - component: {fileID: 7268592182556151504}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Point (9)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2017,8 +2022,8 @@ GameObject:
   m_Component:
   - component: {fileID: 8423940863209056107}
   - component: {fileID: 7094368490019025240}
-  - component: {fileID: 1382517764940144612}
-  m_Layer: 0
+  - component: {fileID: 4182534586976721433}
+  m_Layer: 7
   m_Name: Gun
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2082,9 +2087,9 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -806884237
-  m_SortingLayer: 5
-  m_SortingOrder: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 5
   m_Sprite: {fileID: -1060479, guid: 44598c3ae2f46924b99046f2f3300073, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -2096,7 +2101,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &1382517764940144612
+--- !u!114 &4182534586976721433
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2105,18 +2110,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 8717380780528244389}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9ff0d9f34864a7c469f1fa5e8f73101d, type: 3}
+  m_Script: {fileID: 11500000, guid: 158a2a20670145f794b187f2f4f8c6a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radiusCheckEnemy: 15
-  targetLayer:
+  player: {fileID: 6827201138920352211}
+  firePoint: {fileID: 1325048090960738848}
+  detectRadius: 15
+  enemyLayer:
     serializedVersion: 2
     m_Bits: 64
-  enemiesList: []
-  useTagFilter: 0
-  enemyTag: Enemy
-  rotateOffset: -30
-  checkEnemy: {fileID: 4980081741312473989}
+  fireRate: 0.2
+  spriteRenderer: {fileID: 7094368490019025240}
 --- !u!1001 &379726263109237725
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2135,11 +2139,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2282438384830233659, guid: 7697a49ea05824642b45a2fab61c81c4, type: 3}
       propertyPath: m_SortingLayer
-      value: 1
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2282438384830233659, guid: 7697a49ea05824642b45a2fab61c81c4, type: 3}
+      propertyPath: m_SortingOrder
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2282438384830233659, guid: 7697a49ea05824642b45a2fab61c81c4, type: 3}
       propertyPath: m_SortingLayerID
-      value: -1659542093
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2282438384830233660, guid: 7697a49ea05824642b45a2fab61c81c4, type: 3}
       propertyPath: m_LocalScale.x
@@ -2221,6 +2229,10 @@ PrefabInstance:
       value: Bomb
       objectReference: {fileID: 0}
     - target: {fileID: 2709274364507501276, guid: 40852a1613003d241a52c5e982146f1c, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2709274364507501276, guid: 40852a1613003d241a52c5e982146f1c, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
@@ -2271,6 +2283,18 @@ PrefabInstance:
     - target: {fileID: 5789707439050815672, guid: 40852a1613003d241a52c5e982146f1c, type: 3}
       propertyPath: m_Size.y
       value: 0.26
+      objectReference: {fileID: 0}
+    - target: {fileID: 5789707439050815672, guid: 40852a1613003d241a52c5e982146f1c, type: 3}
+      propertyPath: m_SortingLayer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5789707439050815672, guid: 40852a1613003d241a52c5e982146f1c, type: 3}
+      propertyPath: m_SortingOrder
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5789707439050815672, guid: 40852a1613003d241a52c5e982146f1c, type: 3}
+      propertyPath: m_SortingLayerID
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
