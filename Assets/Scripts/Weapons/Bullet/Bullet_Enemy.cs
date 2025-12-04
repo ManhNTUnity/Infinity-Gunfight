@@ -3,6 +3,8 @@
 public class Bullet_Enemy : Bullet
 {
     public EntityData entityData;
+    [SerializeField] private bool isPlayerTeam;
+    
     public override void Awake()
     {
         base.Awake();
@@ -19,14 +21,31 @@ public class Bullet_Enemy : Bullet
     public override void OnTriggerEnter2D(Collider2D collision)
     {
         base.OnTriggerEnter2D(collision);
-        if (collision.CompareTag("Player"))
+
+        if (!isPlayerTeam)
         {
-            Vector2 contactPoint = collision.ClosestPoint(transform.position);
+            if (collision.CompareTag("Player"))
+            {
+                Vector2 contactPoint = collision.ClosestPoint(transform.position);
 
-            if (hitEffect != null)
-                Instantiate(hitEffect, contactPoint, Quaternion.identity);
+                if (hitEffect != null)
+                    Instantiate(hitEffect, contactPoint, Quaternion.identity);
 
-            ReturnObject(gameObject);
+                ReturnObject(gameObject);
+            }
         }
+        else
+        {
+            if (collision.CompareTag("Enemy"))
+            {
+                Vector2 contactPoint = collision.ClosestPoint(transform.position);
+
+                if (hitEffect != null)
+                    Instantiate(hitEffect, contactPoint, Quaternion.identity);
+
+                ReturnObject(gameObject);
+            }
+        }
+        
     }
 }
