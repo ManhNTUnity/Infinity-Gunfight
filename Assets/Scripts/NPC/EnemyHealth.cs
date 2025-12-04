@@ -16,6 +16,7 @@ public class EnemyHealth : Entity_Health
             int damage = Mathf.RoundToInt(playerBullet.damage);
             if (playerBullet != null)
             {
+                entityVFX.PlayOnDamageVfx();
                 ReduceHealth(enemy_Stat.GetDamageBullet(damage));
                 Destroy(collision.gameObject);
             }

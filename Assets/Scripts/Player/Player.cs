@@ -22,6 +22,7 @@ public class Player : Entity
 
     [Header("VFX")]
     public ParticleSystem dust;
+    public Entity_VFX dieVFX;
 
     [Header("Position Respawn")]
     public Transform respawnPoint;
@@ -36,6 +37,7 @@ public class Player : Entity
         dashState = new dash_Player(this, stateMachine, "dash");
         throwBombState = new throwBomb_Player(this, stateMachine, "throwBomb");
         dieState = new die_Player(this, stateMachine, "die");
+        dieVFX = GetComponent<Entity_VFX>();
     }
     
     protected override void Start()
@@ -60,6 +62,9 @@ public class Player : Entity
     public override void EntityDeath()
     {
         base.EntityDeath();
+        dieVFX.PlayDieVFX();
+        GameManager.Instance.killEnemyScore++;
+        Debug.Log("Player Died! Total Kills: " + GameManager.Instance.killEnemyScore);
         stateMachine.ChangeState(dieState);
     }
 }

@@ -5,7 +5,8 @@ public class die_Player : PlayerState
     private GameObject gun;
     private GameObject bomb;
     private float deathTime;
-    private float respawnDelay = 3f; // Thời gian chờ 3 giây
+    private float respawnDelay = 3f; // ✅ Thời gian chờ 3 giây
+    private bool hasRespawned = false; // ✅ Flag để đảm bảo chỉ respawn 1 lần
     
     public die_Player(Player player, StateMachine stateMachine, string animBoolName) : base(player, stateMachine, animBoolName)
     {
@@ -15,42 +16,76 @@ public class die_Player : PlayerState
     {
         base.Enter();
         
+        // ✅ RESET FLAG KHI VÀO STATE
+        hasRespawned = false;
+        
+        // Play death VFX
+        if (Player.Instance != null && Player.Instance.dieVFX != null)
+        {
+            Player.Instance.dieVFX.PlayDieVFX();
+        }
+
         // Tìm Gun và Bomb
-        gun = player.transform.Find("Gun").gameObject;
-        bomb = player.transform.Find("Bomb").gameObject;
+        gun = player.transform.Find("Gun")?.gameObject;
+        bomb = player.transform.Find("Bomb")?.gameObject;
         
         // Ẩn Gun và Bomb
-        gun.SetActive(false);
-        bomb.SetActive(false);
+        if (gun != null) gun.SetActive(false);
+        if (bomb != null) bomb.SetActive(false);
         
         // Vô hiệu hóa input và physics
         input.Disable();
         rb.simulated = false;
         player.SetVelocity(0, 0);
-        
-        // Lưu thời điểm chết
+
+        // ✅ LƯU THỜI ĐIỂM CHẾT
         deathTime = Time.time;
         
-        Debug.Log("Player died! Will respawn in 3 seconds...");
+        Debug.Log($"Player died at {deathTime:F2}s. Will respawn in {respawnDelay}s");
     }
 
     public override void Update()
     {
         base.Update();
-        // Kiểm tra đã qua 3 giây chưa
-        if (Time.time >= deathTime + respawnDelay)
+        
+        // ✅ KIỂM TRA NẾU ĐÃ QUA 3 GIÂY VÀ CHƯA RESPAWN
+        if (!hasRespawned && Time.time >= deathTime + respawnDelay)
         {
+            float timeSinceDeath = Time.time - deathTime;
+            Debug.Log($"Respawn triggered! Time since death: {timeSinceDeath:F2}s");
+            
+            hasRespawned = true; // ✅ Đánh dấu đã respawn
             Respawn();
         }
+    }
+
+    public override void Exit()
+    {
+        base.Exit();
+        // Reset flag khi thoát state
+        hasRespawned = false;
     }
 
     private void Respawn()
     {
         Debug.Log("Player respawning...");
-        AudioManager.instance.PlaySFX(3); // Phát âm thanh respawn
-        // 1️⃣ TELEPORT VỀ VỊ TRÍ (0, 0)
-        player.transform.position = player.respawnPoint.position;
-        Debug.Log("Player teleported to (0, 0)");
+        
+        // Phát âm thanh respawn
+        if (AudioManager.instance != null)
+        {
+            AudioManager.instance.PlaySFX(3);
+        }
+        
+        // 1️⃣ TELEPORT VỀ VỊ TRÍ RESPAWN
+        if (player.respawnPoint != null)
+        {
+            player.transform.position = player.respawnPoint.position;
+            Debug.Log($"Player teleported to {player.respawnPoint.position}");
+        }
+        else
+        {
+            Debug.LogWarning("Respawn point is not set!");
+        }
         
         // 2️⃣ HỒI LẠI 100 MÁU
         Entity_Health health = player.GetComponent<Entity_Health>();
@@ -84,6 +119,6 @@ public class die_Player : PlayerState
         // 7️⃣ CHUYỂN VỀ IDLE STATE
         stateMachine.ChangeState(player.idleState);
         
-        Debug.Log("Player respawned at (0, 0)! Back to idle state.");
+        Debug.Log("Player respawned successfully!");
     }
 }

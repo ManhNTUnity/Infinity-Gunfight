@@ -12,7 +12,7 @@ public abstract class PlayerState : EntityState
         rb = player.rb;
         input = player.input;
     }
-       
+
     public override void Update()
     {
         base.Update();

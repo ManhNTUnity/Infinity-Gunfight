@@ -6994,6 +6994,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a5e3a65a7ad48b4c8a3da33e1f63bce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  healthBar: {fileID: 0}
   currentHealth: 0
   entityVFX: {fileID: 986152682}
 --- !u!114 &986152681
@@ -7031,6 +7032,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   srBody: {fileID: 1574302090}
   srHead: {fileID: 1062571865}
+  dieVFX: {fileID: 0}
   onDamageMaterial: {fileID: 2100000, guid: 8d73cb4504589d6488cd5f7436830570, type: 2}
   onDamageVfxDuration: 0.2
 --- !u!1 &1002986733
@@ -11652,10 +11654,6 @@ MonoBehaviour:
   - {fileID: 3493301850685492118, guid: 6487f26aeda66954a9cd3309baa05552, type: 3}
   - {fileID: 3493301850685492118, guid: 4e34b8e3f05bfef4689da1e6972333cd, type: 3}
   - {fileID: 3493301850685492118, guid: d54e4b3639053c944a6ecafa281e912b, type: 3}
-  spawnArea: {fileID: 1977612640}
-  obstacleLayer:
-    serializedVersion: 2
-    m_Bits: 256
   initialItemCount: 3
   maxItemsOnMap: 10
   spawnInterval: 3
@@ -12104,6 +12102,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 230505201723124521, guid: 6a163b1651aa2004d90e87f5809ade43, type: 3}
+      propertyPath: containerObj
+      value: 
+      objectReference: {fileID: 1656360172}
     - target: {fileID: 4816863858346567209, guid: 6a163b1651aa2004d90e87f5809ade43, type: 3}
       propertyPath: m_Name
       value: Player

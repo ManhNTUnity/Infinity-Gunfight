@@ -10,13 +10,12 @@ public abstract class EntityState
 
     public float timeInGame;
 
+
     public EntityState(StateMachine stateMachine, string animBoolName)
     {
         this.stateMachine = stateMachine;
         this.animBoolName = animBoolName;
     }
-
-
 
     public virtual void Enter()
     {

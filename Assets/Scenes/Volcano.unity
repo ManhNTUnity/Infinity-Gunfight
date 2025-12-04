@@ -675,7 +675,7 @@ Transform:
   m_GameObject: {fileID: 54072786}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -18.6, y: 37.8, z: -9.785715}
+  m_LocalPosition: {x: 28.79, y: 21.38, z: -9.785715}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2101,7 +2101,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 770af45bba5e2a342bbec121b3476dde, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  slider: {fileID: 558803026}
   player: {fileID: 153470857}
   gun_UI: {fileID: 1092264806}
   gun_Text: {fileID: 31207592}
@@ -2118,6 +2117,8 @@ MonoBehaviour:
   - {fileID: 1667206841}
   - {fileID: 1837685342}
   - {fileID: 177520315}
+  kdaEnemybar: {fileID: 558803026}
+  textKdaEnemy: {fileID: 1085256185}
 --- !u!114 &415448440
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2688,6 +2689,28 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 488019857}
   m_CullTransparentMesh: 1
+--- !u!1 &520212977 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6628518205837823646, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
+  m_PrefabInstance: {fileID: 767271583}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &520212985
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 520212977}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 130a4cce38366bd498b7129a972da9ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  srBody: {fileID: 892350803}
+  srHead: {fileID: 1723218110}
+  dieVFX: {fileID: 5985634496115995773, guid: 463cf9f7af4680240898f6aeba3fe3e6, type: 3}
+  onDamageMaterial: {fileID: 2100000, guid: 8d73cb4504589d6488cd5f7436830570, type: 2}
+  onDamageVfxDuration: 0.2
 --- !u!1 &520912499
 GameObject:
   m_ObjectHideFlags: 0
@@ -3340,7 +3363,7 @@ MonoBehaviour:
   m_MinValue: 0
   m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 1
+  m_Value: 0
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -3646,6 +3669,10 @@ PrefabInstance:
       propertyPath: containerObj
       value: 
       objectReference: {fileID: 1512439251}
+    - target: {fileID: 4745064141241613245, guid: 6a163b1651aa2004d90e87f5809ade43, type: 3}
+      propertyPath: dieVFX
+      value: 
+      objectReference: {fileID: 5985634496115995773, guid: 463cf9f7af4680240898f6aeba3fe3e6, type: 3}
     - target: {fileID: 4816863858346567209, guid: 6a163b1651aa2004d90e87f5809ade43, type: 3}
       propertyPath: m_Name
       value: Player
@@ -3664,11 +3691,11 @@ PrefabInstance:
       objectReference: {fileID: 143253251}
     - target: {fileID: 7427361451312149927, guid: 6a163b1651aa2004d90e87f5809ade43, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -18.6
+      value: 28.79
       objectReference: {fileID: 0}
     - target: {fileID: 7427361451312149927, guid: 6a163b1651aa2004d90e87f5809ade43, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 37.8
+      value: 21.38
       objectReference: {fileID: 0}
     - target: {fileID: 7427361451312149927, guid: 6a163b1651aa2004d90e87f5809ade43, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4652,10 +4679,14 @@ PrefabInstance:
       propertyPath: entityVFX
       value: 
       objectReference: {fileID: 153470858}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2907994308587533889, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6628518205837823646, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 520212985}
   m_SourcePrefab: {fileID: 100100000, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
 --- !u!1 &792961759
 GameObject:
@@ -65966,6 +65997,11 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!212 &892350803 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 1460756584972925684, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
+  m_PrefabInstance: {fileID: 767271583}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &921904094
 GameObject:
   m_ObjectHideFlags: 0
@@ -66840,7 +66876,7 @@ GameObject:
   - component: {fileID: 1085256186}
   - component: {fileID: 1085256185}
   m_Layer: 5
-  m_Name: KDA_Enemy
+  m_Name: Text_KDA_Enemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -68248,7 +68284,7 @@ Transform:
   m_GameObject: {fileID: 1298128451}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -18.6, y: 37.8, z: -9.785715}
+  m_LocalPosition: {x: 28.79, y: 21.38, z: -9.785715}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -68402,7 +68438,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: -7.179699, y: 0}
+  m_AnchoredPosition: {x: -7.1797028, y: 0}
   m_SizeDelta: {x: -8.3693, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1310881898
@@ -69008,7 +69044,7 @@ MonoBehaviour:
   m_MinValue: 0
   m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 1
+  m_Value: 0
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -70250,9 +70286,14 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.25}
   m_AnchorMax: {x: 1, y: 0.75}
-  m_AnchoredPosition: {x: 22.7, y: 0}
-  m_SizeDelta: {x: -20, y: 0}
+  m_AnchoredPosition: {x: 22.7225, y: 0}
+  m_SizeDelta: {x: -20.045, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!212 &1723218110 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 4676893641985292952, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
+  m_PrefabInstance: {fileID: 767271583}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1731666792
 GameObject:
   m_ObjectHideFlags: 0
@@ -73891,6 +73932,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1999588122}
   m_CullTransparentMesh: 1
+--- !u!1 &2025445914
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2025445915}
+  m_Layer: 0
+  m_Name: --- System ------------------------------
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2025445915
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2025445914}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 24.919762, y: 8.761329, z: -0.19538374}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2030395330
 GameObject:
   m_ObjectHideFlags: 0
@@ -73903,7 +73975,7 @@ GameObject:
   - component: {fileID: 2030395333}
   - component: {fileID: 2030395332}
   m_Layer: 5
-  m_Name: KDA_Allies
+  m_Name: Text_KDA_Allies
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -74415,6 +74487,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c49ed83c11d4ae348ae938b6e092866c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  killEnemyScore: 0
+  killPlayerScore: 0
 --- !u!4 &2138561976
 Transform:
   m_ObjectHideFlags: 0
@@ -74844,17 +74918,18 @@ Rigidbody2D:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 1512439252}
+  - {fileID: 1505009519}
+  - {fileID: 535209239}
+  - {fileID: 1041207923}
+  - {fileID: 487587838}
   - {fileID: 1052976128}
+  - {fileID: 2025445915}
   - {fileID: 1105801327}
   - {fileID: 688430601}
-  - {fileID: 1041207923}
+  - {fileID: 143253251}
   - {fileID: 415448443}
-  - {fileID: 487587838}
   - {fileID: 2138561976}
   - {fileID: 767271583}
-  - {fileID: 1512439252}
-  - {fileID: 535209239}
   - {fileID: 1332140834}
-  - {fileID: 1505009519}
-  - {fileID: 143253251}
   - {fileID: 835353692}

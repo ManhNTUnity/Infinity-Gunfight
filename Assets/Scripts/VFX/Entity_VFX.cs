@@ -6,6 +6,7 @@ public class Entity_VFX : MonoBehaviour
 {
     public SpriteRenderer srBody;
     public SpriteRenderer srHead;
+    public GameObject dieVFX;
 
     [Header("On Damage VFX")]
     [SerializeField] private Material onDamageMaterial;
@@ -19,6 +20,7 @@ public class Entity_VFX : MonoBehaviour
     {
         originalMaterialBody = srBody.material;
         originalMaterialHead = srHead.material;
+
     }
 
     // 0 references
@@ -41,5 +43,10 @@ public class Entity_VFX : MonoBehaviour
         srBody.material = originalMaterialBody;
         srHead.material = originalMaterialHead;
 
+    }
+
+    public void PlayDieVFX()
+    {
+        Instantiate(dieVFX, transform.position, Quaternion.identity);
     }
 }

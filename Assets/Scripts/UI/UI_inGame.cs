@@ -5,8 +5,6 @@ using System.Collections.Generic;
 
 public class UI_inGame : MonoBehaviour
 {
-    [SerializeField] private Slider slider;
-    private Entity_Health playerHealth;
     public Player player;
 
     [Header("UI Gun Display")]
@@ -25,11 +23,14 @@ public class UI_inGame : MonoBehaviour
     [Header("Armor")]
     public List<Image> amorImages;
 
+    [Header("UI KDA")]
+    public Slider kdaEnemybar;
+    public TextMeshProUGUI textKdaEnemy;
+
     private void Start()
     {
         if (player != null)
         {
-            playerHealth = player.GetComponent<Entity_Health>();
 
             Transform gunTransform = player.transform.Find("Gun");
             if (gunTransform != null)
@@ -45,27 +46,16 @@ public class UI_inGame : MonoBehaviour
                 playerBomb = bombTransform.gameObject;
         }
 
-        if (slider != null)
-        {
-            slider.minValue = 0f;
-            slider.maxValue = 100f;
-            slider.value = 100f;
-        }
     }
 
     private void Update()
     {
-        UpdateHealth();
         UpdateArmor();
         SyncWeaponUI();
         UpdateAmmoText();
         UpdateBombText();
-    }
+        UpdateTextBarKDAEnemy();
 
-    private void UpdateHealth()
-    {
-        if (playerHealth == null || slider == null) return;
-        slider.value = playerHealth.GetHealthPercent() * 100f;
     }
 
     private void UpdateArmor()
@@ -116,4 +106,12 @@ public class UI_inGame : MonoBehaviour
 
         bomb_Text.text = $"{PlayerStat.instance.CntBomb.GetValue()}/∞";
     }
+
+    private void UpdateTextBarKDAEnemy()
+    {
+        kdaEnemybar.value = (float)GameManager.Instance.killEnemyScore / 20f;
+        textKdaEnemy.text = GameManager.Instance.killEnemyScore.ToString() + "/20";
+    }
+
+    
 }

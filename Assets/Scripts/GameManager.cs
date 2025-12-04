@@ -2,15 +2,23 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    static public GameManager Instance { get; private set; }
+
+    public int killEnemyScore;
+    public int killPlayerScore;
+
+    private void Awake()
     {
-        
+        Instance = this;
+        killEnemyScore = 0;
+        killPlayerScore = 0;
     }
 
-    // Update is called once per frame
-    void Update()
+    public void ResetScores()
     {
-        
+        killEnemyScore = 0;
+        killPlayerScore = 0;
     }
+
+
 }

@@ -6,7 +6,7 @@ public class Entity_Health : MonoBehaviour
     public Slider healthBar;
     private Entity entity;
 
-    [SerializeField] protected float currentHealth;
+    [SerializeField] public float currentHealth;
     
     public float lastDamageTaken { get; private set; }
     public bool isDead { get; private set; }
@@ -17,6 +17,7 @@ public class Entity_Health : MonoBehaviour
 
     protected virtual void Awake()
     {
+        entityVFX = GetComponent<Entity_VFX>();
         entity = GetComponent<Entity>();
         healthBar = GetComponentInChildren<Slider>();
         SetupHealth();
@@ -67,8 +68,5 @@ public class Entity_Health : MonoBehaviour
 
         healthBar.value = currentHealth / 100f;
     }
-
-    
-
 
 }
