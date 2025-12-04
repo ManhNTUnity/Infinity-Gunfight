@@ -3666,6 +3666,14 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 1382517764940144612, guid: 6a163b1651aa2004d90e87f5809ade43, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1382517764940144612, guid: 6a163b1651aa2004d90e87f5809ade43, type: 3}
+      propertyPath: spriteRenderer
+      value: 
+      objectReference: {fileID: 688430606}
     - target: {fileID: 1780536158441764066, guid: 6a163b1651aa2004d90e87f5809ade43, type: 3}
       propertyPath: m_Value
       value: 1
@@ -3705,6 +3713,10 @@ PrefabInstance:
     - target: {fileID: 3293919128996797309, guid: 6a163b1651aa2004d90e87f5809ade43, type: 3}
       propertyPath: m_Layer
       value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3293919128996797309, guid: 6a163b1651aa2004d90e87f5809ade43, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3378782062135217795, guid: 6a163b1651aa2004d90e87f5809ade43, type: 3}
       propertyPath: m_Layer
@@ -3782,6 +3794,10 @@ PrefabInstance:
       propertyPath: respawnPoint
       value: 
       objectReference: {fileID: 143253251}
+    - target: {fileID: 6827201138920352211, guid: 6a163b1651aa2004d90e87f5809ade43, type: 3}
+      propertyPath: SpriteRenderer
+      value: 
+      objectReference: {fileID: 688430603}
     - target: {fileID: 7094368490019025240, guid: 6a163b1651aa2004d90e87f5809ade43, type: 3}
       propertyPath: m_SortingLayer
       value: 0
@@ -3907,10 +3923,67 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8717380780528244389, guid: 6a163b1651aa2004d90e87f5809ade43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 688430605}
+    - targetCorrespondingSourceObject: {fileID: 8717380780528244389, guid: 6a163b1651aa2004d90e87f5809ade43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 688430604}
     - targetCorrespondingSourceObject: {fileID: 5930351335271970878, guid: 6a163b1651aa2004d90e87f5809ade43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1945517844}
   m_SourcePrefab: {fileID: 100100000, guid: 6a163b1651aa2004d90e87f5809ade43, type: 3}
+--- !u!1 &688430602 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8717380780528244389, guid: 6a163b1651aa2004d90e87f5809ade43, type: 3}
+  m_PrefabInstance: {fileID: 688430601}
+  m_PrefabAsset: {fileID: 0}
+--- !u!212 &688430603 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 7775006486159793967, guid: 6a163b1651aa2004d90e87f5809ade43, type: 3}
+  m_PrefabInstance: {fileID: 688430601}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &688430604
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 688430602}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 158a2a20670145f794b187f2f4f8c6a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 153470857}
+  firePoint: {fileID: 1945517841}
+  bulletPrefab: {fileID: 410722773607822685, guid: e4ddf0518f9addb418d231834256b2c6, type: 3}
+  detectRadius: 15
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  fireRate: 0.2
+  spriteRenderer: {fileID: 688430606}
+--- !u!114 &688430605
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 688430602}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1529372f6ddbfb0429260b50bc9d1aa8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  axis: {x: 0, y: 1, z: 0}
+  center: {x: 0, y: 0, z: 0}
+  speed: 1
+--- !u!212 &688430606 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 7094368490019025240, guid: 6a163b1651aa2004d90e87f5809ade43, type: 3}
+  m_PrefabInstance: {fileID: 688430601}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &701100034
 GameObject:
   m_ObjectHideFlags: 0
