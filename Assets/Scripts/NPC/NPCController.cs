@@ -7,7 +7,7 @@ namespace NPC
 {
     public class NPCController : MonoBehaviour
     {
-        [SerializeField] private Transform player;
+        [SerializeField] private Transform[] targets;
         [SerializeField] private float visionRange;
         [SerializeField] private float attackRange;
         [SerializeField] private float speed = 2f;
@@ -35,7 +35,9 @@ namespace NPC
         public float Speed => speed;
         public float VisionRange => visionRange;
         public float AttackRange => attackRange;
-        public Transform Player => player;
+
+        private Transform nearestTarget;
+        public Transform Player => nearestTarget;
 
         private Rigidbody2D rb;
         [SerializeField] private SpriteRenderer sr;
@@ -297,8 +299,23 @@ namespace NPC
         {
             if (!IsReadyToShoot()) return;
             
-            gun?.NPCShooting(player.position);
+            gun?.NPCShooting(nearestTarget.position);
             lastShotTime = Time.time;
+        }
+
+        private void FindNearestTarget()
+        {
+            var minDistance = Mathf.Infinity;
+
+            foreach (var target in targets)
+            {
+                var distance = Vector2.Distance(target.position, transform.position);
+
+                if (distance >= minDistance) return;
+                
+                minDistance = distance;
+                nearestTarget = target;
+            }
         }
 
         public bool IsReadyToShoot()
