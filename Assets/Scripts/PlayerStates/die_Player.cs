@@ -87,18 +87,18 @@ public class die_Player : PlayerState
             Debug.LogWarning("Respawn point is not set!");
         }
         
-        // 2️⃣ HỒI LẠI 100 MÁU
+        // 2️⃣ HỒI LẠI 100 MÁU VÀ RESET DEATH STATE
         Entity_Health health = player.GetComponent<Entity_Health>();
         if (health != null) 
         {
             health.SetHealthToPercent(1f); // 100% máu
+            health.ResetDeathState(); // ✅ Dùng method mới thay vì Reflection
             
-            // Reset isDead flag
-            typeof(Entity_Health)
-                .GetField("isDead", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
-                ?.SetValue(health, false);
-            
-            Debug.Log("Player health restored to 100!");
+            Debug.Log("Player health restored to 100% and death state reset");
+        }
+        else
+        {
+            Debug.LogError("Player: Entity_Health component not found!");
         }
         
         // 3️⃣ BẬT LẠI INPUT VÀ PHYSICS

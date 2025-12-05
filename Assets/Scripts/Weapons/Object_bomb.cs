@@ -5,6 +5,7 @@ public class Object_bomb : MonoBehaviour
     public Rigidbody2D rb;
     public Animator anim;
     public GameObject vfxBang;
+    public float damageBomb = 100f;
 
     private bool exploded;
 

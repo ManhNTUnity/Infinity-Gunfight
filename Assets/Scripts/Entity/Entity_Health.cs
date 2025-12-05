@@ -26,7 +26,6 @@ public class Entity_Health : MonoBehaviour
     protected virtual void Update()
     {
         UpdateHealthBar();
-        
     }
 
     protected virtual void SetupHealth()
@@ -39,18 +38,51 @@ public class Entity_Health : MonoBehaviour
 
     public void ReduceHealth(float damage)
     {
-        entityVFX.PlayOnDamageVfx();
+        // ? KI?M TRA N?U ?Ã CH?T HO?C KHÔNG TH? NH?N DAMAGE
+        if (isDead || !canTakeDamage)
+        {
+            Debug.LogWarning($"{gameObject.name}: Cannot take damage (isDead: {isDead}, canTakeDamage: {canTakeDamage})");
+            return;
+        }
+        
+        if (entityVFX != null)
+        {
+            entityVFX.PlayOnDamageVfx();
+        }
+        
         currentHealth = currentHealth - damage;
         UpdateHealthBar();
 
-        if (currentHealth <= 0)
+        Debug.Log($"{gameObject.name}: Took {damage} damage. Current HP: {currentHealth}/{100}");
+
+        // ? CH? G?I DIE N?U CH?A CH?T VÀ MÁU <= 0
+        if (currentHealth <= 0 && !isDead)
+        {
+            Debug.Log($"{gameObject.name}: Health <= 0, calling Die()");
             Die();
+        }
     }
 
     protected virtual void Die()
     {
+        // ? KI?M TRA N?U ?Ã CH?T THÌ RETURN
+        if (isDead)
+        {
+            Debug.LogWarning($"{gameObject.name}: Die() called but already dead!");
+            return;
+        }
+        
         isDead = true;
+        Debug.Log($"{gameObject.name}: Die() - isDead set to true");
         entity?.EntityDeath();
+    }
+
+    // ? PUBLIC METHOD ?? RESET DEATH STATE KHI RESPAWN
+    public void ResetDeathState()
+    {
+        isDead = false;
+        canTakeDamage = true;
+        Debug.Log($"{gameObject.name}: Death state reset - isDead = false, canTakeDamage = true");
     }
 
     public float GetHealthPercent() => currentHealth / 100f;
@@ -68,5 +100,4 @@ public class Entity_Health : MonoBehaviour
 
         healthBar.value = currentHealth / 100f;
     }
-
 }
