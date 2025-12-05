@@ -906,6 +906,7 @@ MonoBehaviour:
   lastDashTime: -Infinity
   dashCooldown: 1
   dust: {fileID: 1939317064980662247}
+  dieVFX: {fileID: 0}
   respawnPoint: {fileID: 0}
 --- !u!50 &8853079121792006335
 Rigidbody2D:
@@ -1026,6 +1027,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   srBody: {fileID: 7775006486159793967}
   srHead: {fileID: 5646094068218187029}
+  dieVFX: {fileID: 5985634496115995773, guid: 463cf9f7af4680240898f6aeba3fe3e6, type: 3}
   onDamageMaterial: {fileID: 2100000, guid: 8d73cb4504589d6488cd5f7436830570, type: 2}
   onDamageVfxDuration: 0.2
 --- !u!1 &4874357725945814872
@@ -2236,6 +2238,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2709274364507501276, guid: 40852a1613003d241a52c5e982146f1c, type: 3}
+      propertyPath: m_TagString
+      value: Bomb
+      objectReference: {fileID: 0}
     - target: {fileID: 5576368994523984198, guid: 40852a1613003d241a52c5e982146f1c, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.451
@@ -2419,6 +2425,7 @@ MonoBehaviour:
   rb: {fileID: 0}
   anim: {fileID: 0}
   vfxBang: {fileID: 8194992990867289339, guid: 99bc28c0d45f51c4fbac01080b73edc7, type: 3}
+  damageBomb: 100
 --- !u!4 &8808909573209383474 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5576368994523984198, guid: 40852a1613003d241a52c5e982146f1c, type: 3}

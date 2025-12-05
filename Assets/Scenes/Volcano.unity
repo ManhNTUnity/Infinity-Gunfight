@@ -3659,14 +3659,6 @@ PrefabInstance:
       propertyPath: containerObj
       value: 
       objectReference: {fileID: 1512439251}
-    - target: {fileID: 1352751377566065064, guid: 6a163b1651aa2004d90e87f5809ade43, type: 3}
-      propertyPath: m_TagString
-      value: Bomb
-      objectReference: {fileID: 0}
-    - target: {fileID: 4745064141241613245, guid: 6a163b1651aa2004d90e87f5809ade43, type: 3}
-      propertyPath: dieVFX
-      value: 
-      objectReference: {fileID: 5985634496115995773, guid: 463cf9f7af4680240898f6aeba3fe3e6, type: 3}
     - target: {fileID: 4816863858346567209, guid: 6a163b1651aa2004d90e87f5809ade43, type: 3}
       propertyPath: m_Name
       value: Player
@@ -4573,10 +4565,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 307157840247067930, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
-      propertyPath: m_IsTrigger
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 336921839409538229, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -4623,18 +4611,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4052338095612612792, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4770733901389841882, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
-      propertyPath: m_BodyType
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4770733901389841882, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
-      propertyPath: m_Constraints
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 4770733901389841882, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
-      propertyPath: m_GravityScale
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5092762556524019676, guid: c63f3d1ad764b954a8dd8d43bf1eed39, type: 3}
