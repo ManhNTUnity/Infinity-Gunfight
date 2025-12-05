@@ -3,91 +3,72 @@
 public class EnemyHealth : Entity_Health
 {
     private Enemy_Stat enemy_Stat;
-    private NPC.NPCController npcController; // ✅ Thêm reference đến NPCController
+    private NPC.NPCController npcController;
+
+    [SerializeField] private bool isPlayerTeam;
+    
+    private const string BulletPlayerTag = "PlayerBullet";
+    private const string BulletEnemyTag = "EnemyBullet";
+    private const string BombObjectTag = "Bomb";
+    
+    private const float BulletDamage = 20f;
     
     protected override void Awake()
     {
         base.Awake();
         enemy_Stat = GetComponent<Enemy_Stat>();
-        npcController = GetComponent<NPC.NPCController>(); // ✅ Lấy NPCController component
+        npcController = GetComponent<NPC.NPCController>(); 
     }
     
-    // ✅ OVERRIDE DIE() ĐỂ GỌI NPCCONTROLLER KHI CHẾT
     protected override void Die()
     {
-        // ✅ Kiểm tra nếu đã chết thì return
-        if (isDead)
-        {
-            Debug.LogWarning($"{gameObject.name}: Die() called but already dead!");
-            return;
-        }
+        if (isDead) return;
         
-        // ✅ Gọi base.Die() để set isDead = true
         base.Die();
         
-        // ✅ Gọi NPCController để chuyển sang state Dead và xử lý respawn
-        if (npcController != null)
-        {
-            Debug.Log($"{gameObject.name}: Enemy died, calling HandleDeath()");
-            npcController.HandleDeath(); // ← Chuyển sang Dead state, sẽ respawn sau 3s
-        }
-        else
-        {
-            Debug.LogError($"{gameObject.name}: NPCController not found! Cannot trigger death state.");
-        }
+        Debug.Log("Manh --- Check Died");
+        npcController?.HandleDeath();
+        if (isPlayerTeam) GameManager.Instance.killEnemyScore++;
+        else GameManager.Instance.killPlayerScore++;
     }
     
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("PlayerBullet"))
+        if (!isPlayerTeam)
         {
-            Bullet_Player playerBullet = collision.GetComponent<Bullet_Player>();
-            if (playerBullet != null)
+            if (collision.CompareTag(BulletPlayerTag))
             {
-                int damage = Mathf.RoundToInt(playerBullet.damage);
-                
-                // ✅ Play damage VFX
-                if (entityVFX != null)
-                {
-                    entityVFX.PlayOnDamageVfx();
-                }
-                
-                // ✅ Tính damage qua Enemy_Stat
-                float finalDamage = enemy_Stat != null 
-                    ? enemy_Stat.GetDamageBullet(damage) 
-                    : damage;
-                
-                Debug.Log($"{gameObject.name}: Took {finalDamage} damage (raw: {damage}). Current HP: {currentHealth}");
-                
-                // ✅ Giảm máu
-                ReduceHealth(finalDamage);
-                
-                // ✅ Destroy bullet
-                Destroy(collision.gameObject);
+                HandleTakeDamaged(collision, BulletDamage);
+            }
+        }
+        else
+        {
+            if (collision.CompareTag(BulletEnemyTag))
+            {
+                HandleTakeDamaged(collision, BulletDamage);
             }
         }
 
-        if(collision.CompareTag("Bomb"))
+        if (collision.CompareTag(BombObjectTag))
         {
-            Object_bomb bombPlayer = collision.GetComponent<Object_bomb>();
-            if (bombPlayer != null)
-            {
-                int damage = Mathf.RoundToInt(bombPlayer.damageBomb);
-
-                // ✅ Play damage VFX
-                if (entityVFX != null)
-                {
-                    entityVFX.PlayOnDamageVfx();
-                }
-
-                // ✅ Tính damage qua Enemy_Stat
-                float finalDamage = enemy_Stat != null
-                    ? enemy_Stat.GetDamageBullet(damage)
-                    : damage;
-
-                // ✅ Giảm máu
-                ReduceHealth(finalDamage);
-            }
+            var bombPlayer = collision.GetComponent<Object_bomb>();
+            
+            if (!bombPlayer) return;
+            
+            var damage = Mathf.RoundToInt(bombPlayer.damageBomb);
+            HandleTakeDamaged(collision, damage);
         }
+    }
+
+    private void HandleTakeDamaged(Collider2D collision, float damage)
+    {
+        entityVFX?.PlayOnDamageVfx();
+                
+        var finalDamage = enemy_Stat != null 
+            ? enemy_Stat.GetDamageBullet(damage) 
+            : damage;
+                
+        ReduceHealth(finalDamage);
+        Destroy(collision.gameObject);
     }
 }

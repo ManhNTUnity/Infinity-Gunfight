@@ -26,6 +26,10 @@ public class UI_inGame : MonoBehaviour
     [Header("UI KDA")]
     public Slider kdaEnemybar;
     public TextMeshProUGUI textKdaEnemy;
+    
+    [Header("UI KDA")]
+    public Slider kdaPlayerbar;
+    public TextMeshProUGUI textKdaPlayer;
 
     private void Start()
     {
@@ -55,7 +59,7 @@ public class UI_inGame : MonoBehaviour
         UpdateAmmoText();
         UpdateBombText();
         UpdateTextBarKDAEnemy();
-
+        UpdateTextBarKDAPlayer();
     }
 
     private void UpdateArmor()
@@ -113,5 +117,10 @@ public class UI_inGame : MonoBehaviour
         textKdaEnemy.text = GameManager.Instance.killEnemyScore.ToString() + "/20";
     }
 
+    private void UpdateTextBarKDAPlayer()
+    {
+        kdaPlayerbar.value = (float)GameManager.Instance.killPlayerScore / 20f;
+        textKdaPlayer.text = GameManager.Instance.killPlayerScore.ToString() + "/20";
+    }
     
 }

@@ -24,12 +24,11 @@ namespace NPC
 
         private Node behaviorTree;
         
-        // ✅ THÊM RESPAWN SETTINGS
         [Header("Respawn Settings")]
-        [SerializeField] private bool canRespawn = true; // Có thể hồi sinh hay không
-        [SerializeField] private float respawnDelay = 3f; // Thời gian chờ trước khi respawn (3 giây)
-        [SerializeField] private Transform respawnPoint; // Vị trí respawn (optional)
-        private Vector3 originalSpawnPosition; // Lưu vị trí spawn ban đầu
+        [SerializeField] private bool canRespawn = true; 
+        [SerializeField] private float respawnDelay = 3f; 
+        [SerializeField] private Transform respawnPoint; 
+        private Vector3 originalSpawnPosition; 
 
         public Vector2 CurrentWaypoint => waypoints != null && waypoints.Length > 0 ? waypoints[waypointIndex].position : transform.position;
         public float Speed => speed;
@@ -58,7 +57,6 @@ namespace NPC
             rb = GetComponent<Rigidbody2D>();
             health = GetComponent<EnemyHealth>();
             
-            // ✅ Lưu vị trí spawn ban đầu
             originalSpawnPosition = transform.position;
         }
 
@@ -69,10 +67,9 @@ namespace NPC
 
         private void Update()
         {
-            // ✅ KIỂM TRA NẾU ĐÃ CHẾT THÌ KHÔNG CHẠY BEHAVIOR TREE
-            if (CurrentState == EnpcState.Dead)
-                return;
+            if (CurrentState == EnpcState.Dead) return;
                 
+            FindNearestTarget();
             behaviorTree?.Tick();
         }
 
@@ -118,11 +115,9 @@ namespace NPC
 
         public void SetState(EnpcState state)
         {
-            // ✅ Không thay đổi nếu state giống nhau
             if (CurrentState == state)
                 return;
             
-            // ✅ Không cho chuyển từ Dead sang state khác (trừ khi respawn)
             if (CurrentState == EnpcState.Dead && state != EnpcState.Dead && state != EnpcState.Idle)
             {
                 Debug.LogWarning($"{gameObject.name}: Cannot change state from Dead to {state}");
@@ -133,10 +128,8 @@ namespace NPC
             CurrentState = state;
         }
         
-        // ✅ PUBLIC METHOD ĐỂ ENEMYHEALTH GỌI KHI CHẾT
         public void HandleDeath()
         {
-            // ✅ Kiểm tra nếu đã ở trạng thái Dead thì return
             if (CurrentState == EnpcState.Dead)
             {
                 Debug.LogWarning($"{gameObject.name}: Already in Dead state!");
@@ -145,26 +138,20 @@ namespace NPC
             
             Debug.Log($"{gameObject.name} is dying...");
             
-            // ✅ Chuyển sang Dead state
             SetState(EnpcState.Dead);
             
-            // ✅ Dừng di chuyển
             StopMoving();
             
-            // ✅ Vô hiệu hóa gun
             if (gun != null)
                 gun.enabled = false;
             
-            // ✅ Vô hiệu hóa collider để không tương tác nữa
             Collider2D col = GetComponent<Collider2D>();
             if (col != null)
                 col.enabled = false;
             
-            // ✅ Vô hiệu hóa rigidbody physics
             if (rb != null)
                 rb.simulated = false;
             
-            // ✅ KIỂM TRA CÓ RESPAWN HAY KHÔNG
             if (canRespawn)
             {
                 Debug.Log($"{gameObject.name} will respawn in {respawnDelay}s");
@@ -177,24 +164,19 @@ namespace NPC
             }
         }
         
-        // ✅ COROUTINE RESPAWN SAU 3 GIÂY
         private IEnumerator RespawnAfterDelay()
         {
-            // Chờ 3 giây (hoặc respawnDelay)
             yield return new WaitForSeconds(respawnDelay);
             
             Debug.Log($"{gameObject.name} is respawning...");
             
-            // Respawn NPC
             Respawn();
         }
         
-        // ✅ METHOD RESPAWN
         private void Respawn()
         {
             Debug.Log($"{gameObject.name} === STARTING RESPAWN SEQUENCE ===");
             
-            // 1️⃣ TELEPORT VỀ VỊ TRÍ RESPAWN
             if (respawnPoint != null)
             {
                 transform.position = respawnPoint.position;
@@ -202,16 +184,14 @@ namespace NPC
             }
             else
             {
-                // Nếu không có respawn point, dùng vị trí spawn ban đầu
                 transform.position = originalSpawnPosition;
                 Debug.Log($"{gameObject.name} respawned at original position {originalSpawnPosition}");
             }
             
-            // 2️⃣ HỒI LẠI 100% MÁU VÀ RESET DEATH STATE
             if (health != null)
             {
-                health.SetHealthToPercent(1f); // 100% máu
-                health.ResetDeathState(); // ✅ Dùng method public thay vì Reflection
+                health.SetHealthToPercent(1f); 
+                health.ResetDeathState(); 
                 
                 Debug.Log($"{gameObject.name} health restored to 100% and death state reset");
             }
@@ -220,7 +200,6 @@ namespace NPC
                 Debug.LogError($"{gameObject.name}: EnemyHealth component is null!");
             }
             
-            // 3️⃣ BẬT LẠI COLLIDER
             Collider2D col = GetComponent<Collider2D>();
             if (col != null)
             {
@@ -228,28 +207,23 @@ namespace NPC
                 Debug.Log($"{gameObject.name} collider enabled");
             }
             
-            // 4️⃣ BẬT LẠI PHYSICS
             if (rb != null)
             {
                 rb.simulated = true;
                 Debug.Log($"{gameObject.name} physics enabled");
             }
             
-            // 5️⃣ BẬT LẠI GUN
             if (gun != null)
             {
                 gun.enabled = true;
                 Debug.Log($"{gameObject.name} gun enabled");
             }
             
-            // 6️⃣ RESET VELOCITY
             if (rb != null)
                 rb.linearVelocity = Vector2.zero;
             
-            // 7️⃣ CHUYỂN VỀ IDLE STATE
             SetState(EnpcState.Idle);
             
-            // 8️⃣ REBUILD BEHAVIOR TREE (reset AI)
             BuildBehaviorTree();
             
             Debug.Log($"{gameObject.name} === RESPAWN COMPLETE ===");

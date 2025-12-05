@@ -2119,6 +2119,8 @@ MonoBehaviour:
   - {fileID: 177520315}
   kdaEnemybar: {fileID: 558803026}
   textKdaEnemy: {fileID: 1085256185}
+  kdaPlayerbar: {fileID: 1430090185}
+  textKdaPlayer: {fileID: 2030395332}
 --- !u!114 &415448440
 MonoBehaviour:
   m_ObjectHideFlags: 0
