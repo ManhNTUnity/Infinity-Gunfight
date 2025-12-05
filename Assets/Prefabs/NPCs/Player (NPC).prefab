@@ -125,6 +125,7 @@ GameObject:
   - component: {fileID: 3815643353715950086}
   - component: {fileID: 1540273636617085507}
   - component: {fileID: 2032996380972582685}
+  - component: {fileID: 7872497459214342150}
   m_Layer: 7
   m_Name: Player (NPC)
   m_TagString: Player
@@ -283,7 +284,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 352f8be0200041e09e6a6dc273482446, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  player: {fileID: 0}
+  targets:
+  - {fileID: 0}
+  - {fileID: 0}
   visionRange: 15
   attackRange: 13
   speed: 2
@@ -320,7 +323,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   healthBar: {fileID: 2167095660779954032}
   currentHealth: 0
-  entityVFX: {fileID: 0}
+  entityVFX: {fileID: 7872497459214342150}
   isPlayerTeam: 1
 --- !u!114 &2032996380972582685
 MonoBehaviour:
@@ -343,6 +346,23 @@ MonoBehaviour:
     baseValue: 20
   damageBomb:
     baseValue: 0
+--- !u!114 &7872497459214342150
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1305948457667167192}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 130a4cce38366bd498b7129a972da9ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  srBody: {fileID: 6731851613154526634}
+  srHead: {fileID: 3431373344611926499}
+  dieVFX: {fileID: 5985634496115995773, guid: 463cf9f7af4680240898f6aeba3fe3e6, type: 3}
+  onDamageMaterial: {fileID: 2100000, guid: 8d73cb4504589d6488cd5f7436830570, type: 2}
+  onDamageVfxDuration: 0.2
 --- !u!1 &1778445281414372224
 GameObject:
   m_ObjectHideFlags: 0

@@ -38,7 +38,7 @@ public class Entity_Health : MonoBehaviour
 
     public void ReduceHealth(float damage)
     {
-        // ? KI?M TRA N?U ?Ã CH?T HO?C KHÔNG TH? NH?N DAMAGE
+        // ? KI?M TRA N?U ?ï¿½ CH?T HO?C KHï¿½NG TH? NH?N DAMAGE
         if (isDead || !canTakeDamage)
         {
             Debug.LogWarning($"{gameObject.name}: Cannot take damage (isDead: {isDead}, canTakeDamage: {canTakeDamage})");
@@ -55,7 +55,7 @@ public class Entity_Health : MonoBehaviour
 
         Debug.Log($"{gameObject.name}: Took {damage} damage. Current HP: {currentHealth}/{100}");
 
-        // ? CH? G?I DIE N?U CH?A CH?T VÀ MÁU <= 0
+        // ? CH? G?I DIE N?U CH?A CH?T Vï¿½ Mï¿½U <= 0
         if (currentHealth <= 0 && !isDead)
         {
             Debug.Log($"{gameObject.name}: Health <= 0, calling Die()");
@@ -65,7 +65,7 @@ public class Entity_Health : MonoBehaviour
 
     protected virtual void Die()
     {
-        // ? KI?M TRA N?U ?Ã CH?T THÌ RETURN
+        // ? KI?M TRA N?U ?ï¿½ CH?T THï¿½ RETURN
         if (isDead)
         {
             Debug.LogWarning($"{gameObject.name}: Die() called but already dead!");
